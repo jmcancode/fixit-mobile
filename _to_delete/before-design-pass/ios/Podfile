@@ -1,0 +1,66 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+
+# Stripe's iOS SDK now ships only through Swift Package Manager, which needs
+# dynamic frameworks (pod install stops otherwise). React Native Firebase
+# stays a static framework, like the Firebase pods themselves, so Firebase is
+# linked once, into the app.
+$RNFirebaseAsStaticFramework = true
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS'] || 'dynamic'
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'FixIt' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # Xcode 27 refuses pod targets set below iOS 15. Lift any older ones to
+    # the app's own minimum.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |bc|
+        current = bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current.nil? || Gem::Version.new(current) < Gem::Version.new('15.1')
+          bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+    end
+
+    # Xcode 26.4 and later ship an Apple clang that rejects fmt 11.0.2's
+    # consteval format strings ("call to consteval function ... is not a
+    # constant expression"). fmt already turns consteval off for Apple clang
+    # older than 14; widen that check to every Apple clang. Every pod that
+    # uses fmt reads this header, and this runs on each pod install.
+    fmt_base = File.join(installer.sandbox.root.to_s, 'fmt', 'include', 'fmt', 'base.h')
+    old_gate = '#elif defined(__apple_build_version__) && __apple_build_version__ < 14000029L'
+    if File.exist?(fmt_base) && File.read(fmt_base).include?(old_gate)
+      # CocoaPods unpacks fmt read-only; make the header writable first.
+      File.chmod(File.stat(fmt_base).mode | 0o200, fmt_base)
+      File.write(fmt_base, File.read(fmt_base).sub(old_gate, '#elif defined(__apple_build_version__)'))
+      Pod::UI.puts 'fmt: consteval turned off for Apple clang (Xcode 26.4 and later)'
+    end
+  end
+end

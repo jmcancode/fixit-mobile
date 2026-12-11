@@ -1,0 +1,89 @@
+import React from 'react';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import Icon from '@react-native-vector-icons/ionicons';
+import {useColors} from '@/theme';
+import {HomeScreen} from '@/features/customer/HomeScreen';
+import {RequestsScreen} from '@/features/customer/RequestsScreen';
+import {PlansScreen} from '@/features/customer/PlansScreen';
+import {NewRequestScreen} from '@/features/customer/NewRequestScreen';
+import {RequestDetailScreen} from '@/features/customer/RequestDetailScreen';
+import {HomeDetailsScreen} from '@/features/customer/HomeDetailsScreen';
+import {AccountScreen} from '@/features/shared/AccountScreen';
+import {EditProfileScreen} from '@/features/shared/EditProfileScreen';
+import {DeleteAccountScreen} from '@/features/shared/DeleteAccountScreen';
+import {stackHeader} from './navTheme';
+import type {CustomerStackParamList, CustomerTabParamList} from './types';
+
+const Tab = createBottomTabNavigator<CustomerTabParamList>();
+const Stack = createNativeStackNavigator<CustomerStackParamList>();
+
+const TAB_ICON: Record<keyof CustomerTabParamList, [string, string]> = {
+  Home: ['home', 'home-outline'],
+  Requests: ['construct', 'construct-outline'],
+  Plans: ['pricetags', 'pricetags-outline'],
+  Account: ['person-circle', 'person-circle-outline'],
+};
+
+function CustomerTabs() {
+  const c = useColors();
+  return (
+    <Tab.Navigator
+      screenOptions={({route}) => ({
+        headerShown: false,
+        tabBarActiveTintColor: c.brandInk,
+        tabBarInactiveTintColor: c.textMuted,
+        tabBarStyle: {backgroundColor: c.surface, borderTopColor: c.border},
+        tabBarIcon: ({focused, color, size}) => (
+          <Icon
+            name={TAB_ICON[route.name][focused ? 0 : 1] as never}
+            size={size}
+            color={color}
+          />
+        ),
+      })}>
+      <Tab.Screen name='Home' component={HomeScreen} />
+      <Tab.Screen name='Requests' component={RequestsScreen} />
+      <Tab.Screen name='Plans' component={PlansScreen} />
+      <Tab.Screen name='Account' component={AccountScreen} />
+    </Tab.Navigator>
+  );
+}
+
+export function CustomerNavigator() {
+  const c = useColors();
+  return (
+    <Stack.Navigator screenOptions={stackHeader(c)}>
+      <Stack.Screen
+        name='CustomerTabs'
+        component={CustomerTabs}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name='NewRequest'
+        component={NewRequestScreen}
+        options={{title: 'Request a fix'}}
+      />
+      <Stack.Screen
+        name='RequestDetail'
+        component={RequestDetailScreen}
+        options={{title: 'Visit'}}
+      />
+      <Stack.Screen
+        name='EditProfile'
+        component={EditProfileScreen}
+        options={{title: 'Your details'}}
+      />
+      <Stack.Screen
+        name='HomeDetails'
+        component={HomeDetailsScreen}
+        options={{title: 'Your home'}}
+      />
+      <Stack.Screen
+        name='DeleteAccount'
+        component={DeleteAccountScreen}
+        options={{title: 'Delete account'}}
+      />
+    </Stack.Navigator>
+  );
+}

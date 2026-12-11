@@ -246,7 +246,67 @@ moves to a newer React Native.
 - Essential is a real-world service, so it's paid with Stripe, not in-app
   purchase (guideline 3.1.3(e)).
 
+## Appearance
+Account › **Appearance** offers System, Light and Dark. Admin mode has it under
+More, and guests see it under the sign-in buttons on the Account tab. System
+follows the phone and is the default. The choice is saved on the device
+(`fixit.appearance`) and applied with `Appearance.setColorScheme` in
+`src/lib/appearance.ts`, so `useColors()`, `makeStyles`, the navigation theme
+and native views (alerts, Stripe's payment sheet) all follow it. The splash
+stays up until the saved choice is applied.
+
+## Release builds
+**Server.** Debug builds use `API_BASE_URL` from `.env`, else fixit-server on
+this Mac. Release builds always use the live server, `LIVE_API` in
+`src/config/env.ts`, so a localhost value in `.env` can't ship. Stripe's test or
+live mode follows the keys set on Heroku: the app gets the publishable key and
+the mode from the server, so going live is a Heroku change, not an app update.
+
+**Versions.** iOS: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` (Xcode ›
+FixIt target › General). Android: `versionName` and `versionCode` in
+`android/app/build.gradle`. Both are 1.0.1, build 1. Raise the build number for
+every upload. After a store release goes live, enter the version in the admin
+(Mobile app) so the update prompts work.
+
+**iOS**
+1. `npm run pods`, then `npm run xcode`.
+2. Scheme FixIt, destination Any iOS Device (arm64), Product › Archive.
+3. Organizer › Distribute App › App Store Connect.
+
+- Release builds sign with `FixItRelease.entitlements` (push set to
+  production). Debug keeps `FixIt.entitlements` (development).
+- Push in release builds needs the APNs auth key in Firebase › Project
+  settings › Cloud Messaging › Apple app configuration.
+- `ITSAppUsesNonExemptEncryption` is NO (the app only uses HTTPS), so uploads
+  skip the export compliance question.
+- `npm run ios:release` runs a Release build on the simulator, against the
+  live server.
+
+**Android**
+1. Create the upload key once, in `android/app`:
+   ```
+   keytool -genkeypair -v -storetype PKCS12 -keystore xtm-home-plan-upload.keystore \
+     -alias xtm-home-plan -keyalg RSA -keysize 2048 -validity 10000
+   ```
+   Keep the keystore and its passwords in your password manager. `*.keystore`
+   is gitignored.
+2. Copy `android/keystore.properties.example` to `android/keystore.properties`
+   and fill in the passwords. Without that file, release builds fall back to
+   debug signing, and Play rejects them.
+3. `npm run aab` writes `android/app/build/outputs/bundle/release/app-release.aab`.
+   Upload it in Play Console with Play App Signing on.
+4. Google sign-in in release builds: add two SHA-1 fingerprints to Firebase ›
+   Project settings › XTM Construction Android app, then download
+   `google-services.json` again:
+   - the upload key's: `keytool -list -v -keystore android/app/xtm-home-plan-upload.keystore -alias xtm-home-plan`
+   - after the first upload, Play's app signing key: Play Console › App
+     integrity › App signing.
+   Without them, Google sign-in fails with DEVELOPER_ERROR in store builds.
+
+- `npm run android:release` installs a release build on a phone or emulator.
+
 ## Scripts
-`npm run ios`, `npm run ios:duo`, `npm run pods`, `npm test`, `npm run typecheck`,
+`npm run ios`, `npm run ios:duo`, `npm run ios:release`, `npm run android`,
+`npm run android:release`, `npm run pods`, `npm test`, `npm run typecheck`,
 `npm run lint`, `npm run xcode`, `npm run apk`, `npm run aab`.
 # fixit-mobile

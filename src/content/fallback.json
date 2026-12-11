@@ -1,0 +1,472 @@
+{
+  "config": {
+    "brandName": "Fix It San Antonio",
+    "operatedBy": "XTM Construction",
+    "minAppVersion": "1.0.0",
+    "latestAppVersion": {
+      "ios": null,
+      "android": null
+    },
+    "guaranteeDays": 90,
+    "support": {
+      "phone": "210-485-9831",
+      "email": "xtmcon@gmail.com"
+    },
+    "links": {
+      "site": "https://fixitsanantonio.com",
+      "terms": "https://fixitsanantonio.com/terms",
+      "privacy": "https://fixitsanantonio.com/privacy",
+      "deleteAccount": "https://fixitsanantonio.com/delete-account",
+      "xtm": "https://xtm-construction.com",
+      "appStore": null,
+      "playStore": null
+    },
+    "features": {
+      "crewMode": true,
+      "barcodeScan": false,
+      "reopenUnderGuarantee": true
+    },
+    "announcement": null,
+    "scheduling": {
+      "timezone": "America/Chicago",
+      "workDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "daysAhead": 14,
+      "windows": [
+        {
+          "id": "w0800",
+          "label": "8 to 10 AM",
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "id": "w1000",
+          "label": "10 AM to 12",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "id": "w1300",
+          "label": "1 to 3 PM",
+          "start": "13:00",
+          "end": "15:00"
+        },
+        {
+          "id": "w1500",
+          "label": "3 to 5 PM",
+          "start": "15:00",
+          "end": "17:00"
+        }
+      ]
+    }
+  },
+  "checklist": {
+    "title": "What does your home need?",
+    "subtitle": "Tick what keeps coming back. One-time fixes get a quote for your first visit.",
+    "threshold": 3,
+    "metMessage": "A plan covers this every year.",
+    "notMetMessage": "Check {remaining} more and a plan makes sense.",
+    "categories": [
+      {
+        "id": "plumbing",
+        "name": "Plumbing",
+        "icon": "drop",
+        "items": [
+          {
+            "id": "leaky-faucet",
+            "label": "Dripping or leaky faucet",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "slow-drain",
+            "label": "Slow or clogged drain",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "running-toilet",
+            "label": "Toilet that keeps running",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "disposal-jammed",
+            "label": "Garbage disposal jammed",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "water-heater-flush",
+            "label": "Water heater not flushed this year",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "faucet-covers",
+            "label": "Outdoor faucets not covered before a freeze",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "walls",
+        "name": "Walls and paint",
+        "icon": "roller",
+        "items": [
+          {
+            "id": "nail-holes",
+            "label": "Nail holes or small dents",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "cracks",
+            "label": "Cracks or nail pops",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "scuffs",
+            "label": "Scuffs that need a paint touch-up",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "caulk",
+            "label": "Cracked caulk around tubs or sinks",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical",
+        "icon": "bolt",
+        "items": [
+          {
+            "id": "ceiling-fan",
+            "label": "Ceiling fan broken or damaged",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "light-switch",
+            "label": "Light switch not working",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "outlet",
+            "label": "Outlet not working",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "light-fixture",
+            "label": "Light fixture flickering or broken",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "detectors",
+            "label": "Smoke or CO detectors not tested lately",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "gfci-test",
+            "label": "GFCI outlets not tested lately",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "name": "Seasonal upkeep",
+        "icon": "house",
+        "items": [
+          {
+            "id": "gutters-clogged",
+            "label": "Gutters clogged with leaves",
+            "kind": "repeat",
+            "estimate": 200
+          },
+          {
+            "id": "gutter-sagging",
+            "label": "Loose or sagging gutter",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "dryer-vent",
+            "label": "Dryer vent not cleaned lately",
+            "kind": "repeat",
+            "estimate": 100
+          },
+          {
+            "id": "ac-filter",
+            "label": "AC filter or drain line overdue",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "name": "Doors and windows",
+        "icon": "door",
+        "items": [
+          {
+            "id": "door-sticks",
+            "label": "Door that sticks or won't latch",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "lock-hinge",
+            "label": "Broken lock or hinge",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "window-stuck",
+            "label": "Window won't open or close",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "screen-seal",
+            "label": "Drafty door or window seal",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "torn-screen",
+            "label": "Torn window screen",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "garage-door",
+            "label": "Garage door noisy or not safety-tested",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      }
+    ],
+    "onceMessage": "We quote one-time fixes for your first visit, at your member rate.",
+    "valueMessage": "Booked one at a time, that list runs about {total} a year.",
+    "onceTag": "One-time fix"
+  },
+  "plans": {
+    "currency": "usd",
+    "disclaimer": "Plan terms, visit limits and exclusions apply. Not insurance or a home warranty.",
+    "includedInEvery": [
+      "One call. We show up.",
+      "One flat monthly price",
+      "Licensed where required and insured",
+      "90-day workmanship guarantee"
+    ],
+    "tiers": [
+      {
+        "id": "essential",
+        "name": "Essential",
+        "blurb": "For a short list of small fixes.",
+        "priceMonthly": 75,
+        "priceAnnual": 900,
+        "maintenanceVisitsPerYear": 2,
+        "maintenanceHoursPerVisit": 2,
+        "repairVisitsPerYear": 2,
+        "laborHoursPerVisit": 1.5,
+        "emergencyResponseHours": 24,
+        "emergencyResponseText": null,
+        "outsideWorkDiscountPercent": 10,
+        "features": [
+          "All five categories covered"
+        ],
+        "available": true,
+        "visitsPerYear": 4
+      },
+      {
+        "id": "plus",
+        "name": "Plus",
+        "blurb": "For homes that always have something.",
+        "priceMonthly": 100,
+        "priceAnnual": 1200,
+        "maintenanceVisitsPerYear": 2,
+        "maintenanceHoursPerVisit": 2.5,
+        "repairVisitsPerYear": 4,
+        "laborHoursPerVisit": 2,
+        "emergencyResponseHours": 12,
+        "emergencyResponseText": null,
+        "outsideWorkDiscountPercent": 15,
+        "features": [
+          "Everything in Essential"
+        ],
+        "available": false,
+        "visitsPerYear": 6
+      },
+      {
+        "id": "premier",
+        "name": "Premier",
+        "blurb": "For the whole house, all year.",
+        "priceMonthly": 149,
+        "priceAnnual": 1788,
+        "maintenanceVisitsPerYear": 4,
+        "maintenanceHoursPerVisit": 2.5,
+        "repairVisitsPerYear": 6,
+        "laborHoursPerVisit": 2,
+        "emergencyResponseHours": null,
+        "emergencyResponseText": "Same day",
+        "outsideWorkDiscountPercent": 20,
+        "features": [
+          "Everything in Plus"
+        ],
+        "available": false,
+        "visitsPerYear": 10
+      }
+    ],
+    "serviceLimits": [
+      {
+        "id": "plumbing",
+        "service": "Faucets and drains",
+        "limit": "Up to 2 fixtures"
+      },
+      {
+        "id": "drywall",
+        "service": "Drywall patches",
+        "limit": "Up to 2 patches, each no larger than 24 inches"
+      },
+      {
+        "id": "paint",
+        "service": "Paint touch-ups",
+        "limit": "Up to 250 square feet, with up to 1 gallon of paint included"
+      },
+      {
+        "id": "electrical",
+        "service": "Light fixtures, fans, switches and outlets",
+        "limit": "Up to 2 items. The homeowner supplies the fixture or fan, or it's billed at cost"
+      },
+      {
+        "id": "gutters",
+        "service": "Gutter cleaning",
+        "limit": "The whole house on single-story homes, one cleaning a year"
+      },
+      {
+        "id": "dryer-vent",
+        "service": "Dryer vent cleaning",
+        "limit": "One cleaning a year"
+      },
+      {
+        "id": "doors-windows",
+        "service": "Doors and windows",
+        "limit": "Up to 1 item. Hardware is billed at cost"
+      }
+    ],
+    "outsideWork": {
+      "hourlyRate": 125,
+      "partsMarkupPercent": 2.5,
+      "tripFee": 25,
+      "afterHoursFee": 80
+    },
+    "notIncluded": [
+      "Problems that existed before your plan started. We quote those at your member rate",
+      "Large jobs: drywall damage bigger than 12 by 12 inches, full-room or exterior painting, rewiring, re-piping, and replacing water heaters, panels, windows or doors",
+      "Main line, sewer, septic or well work, and clogs past the first accessible cleanout",
+      "Mold, asbestos, lead paint, pests, or wiring that needs an upgrade",
+      "Storm, fire, flood or freeze damage normally covered by homeowner's insurance",
+      "Misuse, neglect, or damage caused by others",
+      "Code upgrades and permits",
+      "Work at heights or in conditions we judge unsafe, including roofs and gutters over 16 feet",
+      "Parts, fixtures and materials, which we quote before we buy"
+    ],
+    "agreement": {
+      "termMonths": 12,
+      "renewalNoticeDays": 30,
+      "graceDays": 10,
+      "priceNoticeDays": 30,
+      "lateCancelHours": 24,
+      "damageDays": 7,
+      "liabilityMonths": 12,
+      "coolingOffDays": 3,
+      "cancelNoticeDays": 30,
+      "ourNoticeDays": 30,
+      "cureDays": 10,
+      "disputeDays": 30
+    }
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Is this insurance or a home warranty?",
+        "a": "No. It's a maintenance plan for the small repairs every home collects. Plan terms, visit limits and exclusions apply."
+      },
+      {
+        "q": "What counts as the small stuff?",
+        "a": "Everything on the checklist: drips, clogs and water heater care, wall and paint touch-ups, fans, switches, outlets and detectors, gutters, dryer vents and AC filters, and doors and windows that stick."
+      },
+      {
+        "q": "Who does the work?",
+        "a": "An insured XTM Construction crew, licensed where the work requires it. The same crew that builds and remodels homes across San Antonio."
+      },
+      {
+        "q": "How many visits do I get?",
+        "a": "Every plan has seasonal visits, which we schedule with you, and repair visits for whatever comes up. Repair visits unlock a quarter at a time through your plan year, and one you don't use stays available until the year ends. The plan cards show how many visits each plan has and how long each one is. Questions? Call {phone}."
+      },
+      {
+        "q": "What happens on the first visit?",
+        "a": "It's your first seasonal visit and a walkthrough of your home. We note filter sizes, detectors, fixtures and gutters so later visits come prepared, and quote anything that's already broken at your member rate. Repair visits start after it."
+      },
+      {
+        "q": "What isn't covered?",
+        "a": "Big jobs, hazards like mold or asbestos, storm and flood damage, and parts and materials. Problems that were there before you joined aren't part of the plan either; we quote those on your first visit. Work outside the plan is always quoted first, at {hourlyRate} an hour less your plan's discount."
+      },
+      {
+        "q": "What if a fix doesn't hold?",
+        "a": "If something we fixed fails within {days} days because of our work, we come back and fix it again at no charge."
+      },
+      {
+        "q": "Can I cancel?",
+        "a": "Yes. Cancel within {coolingOffDays} business days of signing for a full refund if we haven't done any work yet. After that, give us {cancelNoticeDays} days' notice: email {email} or call {phone}."
+      }
+    ]
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "XTM Construction · San Antonio, TX",
+      "titleLine1": "The small stuff,",
+      "titleLine2": "handled.",
+      "subtitle": "One flat monthly plan for the leaky faucets, sticky doors and flickering lights you keep putting off. You call. We show up.",
+      "primaryCta": "Check my home"
+    },
+    "steps": [
+      {
+        "title": "Check your list",
+        "body": "Tick what keeps coming back. {threshold} or more means a plan fits your home, and anything broken today gets a quote for your first visit."
+      },
+      {
+        "title": "Pick a plan",
+        "body": "One flat monthly price, starting at {price}."
+      },
+      {
+        "title": "Tap or call. We show up.",
+        "body": "Request a fix in the app or call {phone}. An insured XTM crew handles it, licensed where the work requires it."
+      }
+    ],
+    "closing": {
+      "titleLine1": "Ready to check",
+      "titleLine2": "them all off?",
+      "body": "Plans start at {price} a month. One call gets you set up."
+    }
+  }
+}

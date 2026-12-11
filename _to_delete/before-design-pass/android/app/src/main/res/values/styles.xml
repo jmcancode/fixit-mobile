@@ -1,0 +1,10 @@
+<resources>
+
+    <!-- Base application theme. Stripe's PaymentSheet needs a Material
+         Components theme, or it closes as soon as it opens. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+    </style>
+
+</resources>
