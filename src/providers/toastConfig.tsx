@@ -1,7 +1,7 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Pressable, StyleSheet, View} from 'react-native';
 import Icon from '@react-native-vector-icons/ionicons';
-import {BaseToastProps} from 'react-native-toast-message';
+import {ToastConfigParams} from 'react-native-toast-message';
 import {makeStyles, radius, shadow, spacing, useColors} from '@/theme';
 import {Text} from '@/components/ui';
 
@@ -15,19 +15,35 @@ const asText = (v: unknown): string | null => {
 };
 
 type Tone = 'success' | 'danger' | 'brand';
+type Params = ToastConfigParams<{tappable?: boolean} | undefined>;
 
+/**
+ * The library hands every toast an onPress (its own, which just hides it),
+ * so "has onPress" can't say whether a toast opens anything. A toast that
+ * does says so with props.tappable (lib/toast.ts), and only it gets the
+ * chevron. A chevron on a toast that goes nowhere promises a tap that does
+ * nothing.
+ */
 function ToastCard({
   text1,
   text2,
   icon,
   tone,
-}: BaseToastProps & {icon: string; tone: Tone}) {
+  onPress,
+  props,
+}: Params & {icon: string; tone: Tone}) {
   const c = useColors();
   const styles = useStyles();
   const title = asText(text1);
   const message = asText(text2);
+  const tappable = Boolean(props?.tappable);
   return (
-    <View style={styles.card}>
+    <Pressable
+      disabled={!tappable}
+      onPress={onPress}
+      accessibilityRole={tappable ? 'button' : undefined}
+      accessibilityHint={tappable ? 'Opens it' : undefined}
+      style={({pressed}) => [styles.card, pressed && styles.pressed]}>
       <View style={[styles.iconWrap, {backgroundColor: c[tone]}]}>
         <Icon name={icon as never} size={18} color={c.onBrand} />
       </View>
@@ -39,20 +55,22 @@ function ToastCard({
           </Text>
         ) : null}
       </View>
-    </View>
+      {tappable ? (
+        <Icon name='chevron-forward' size={18} color={c.textMuted} />
+      ) : null}
+    </Pressable>
   );
 }
 
 export const toastConfig = {
-  success: (props: BaseToastProps) => (
-    <ToastCard {...props} icon='checkmark-circle' tone='success' />
+  success: (p: Params) => (
+    <ToastCard {...p} icon='checkmark-circle' tone='success' />
   ),
-  error: (props: BaseToastProps) => (
-    <ToastCard {...props} icon='alert-circle' tone='danger' />
+  error: (p: Params) => <ToastCard {...p} icon='alert-circle' tone='danger' />,
+  info: (p: Params) => (
+    <ToastCard {...p} icon='information-circle' tone='brand' />
   ),
-  info: (props: BaseToastProps) => (
-    <ToastCard {...props} icon='information-circle' tone='brand' />
-  ),
+  push: (p: Params) => <ToastCard {...p} icon='notifications' tone='brand' />,
 };
 
 const useStyles = makeStyles((c) => ({
@@ -77,4 +95,5 @@ const useStyles = makeStyles((c) => ({
     justifyContent: 'center',
   },
   body: {flex: 1},
+  pressed: {opacity: 0.85},
 }));

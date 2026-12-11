@@ -4,6 +4,7 @@ export {Button} from './Button';
 export {Card} from './Card';
 export {Input} from './Input';
 export {EmptyState} from './EmptyState';
+export {ActionDialog} from './ActionDialog';
 export {Loader} from './Loader';
 export {
   Skeleton,
@@ -20,7 +21,13 @@ export {
 export {SectionHeader} from './SectionHeader';
 export {Chip} from './Chip';
 export {Segmented} from './Segmented';
-export {StatusPill, STATUS_LABEL} from './StatusPill';
+export {
+  StatusPill,
+  ProjectStatusPill,
+  STATUS_LABEL,
+  PROJECT_STATUS_LABEL,
+} from './StatusPill';
+export {MemberBadge, memberLabel} from './MemberBadge';
 export {ListRow} from './ListRow';
 export {PhotoPicker} from './PhotoPicker';
 export {PhotoStrip} from './PhotoStrip';

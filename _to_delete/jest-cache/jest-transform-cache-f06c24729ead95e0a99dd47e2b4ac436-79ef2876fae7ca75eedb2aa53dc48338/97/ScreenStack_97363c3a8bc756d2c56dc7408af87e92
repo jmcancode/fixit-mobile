@@ -1,0 +1,74 @@
+21c370b76d6309d7292782241774124a
+"use strict";
+'use client';
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _objectWithoutProperties2 = _interopRequireDefault2(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _excluded = ["goBackGesture", "screensRefs", "currentScreenId", "transitionAnimation", "screenEdgeGesture", "onFinishTransitioning", "children"];
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = _interopRequireDefault(require("react"));
+var _contexts = require("../contexts");
+var _warnOnce = _interopRequireDefault(require("warn-once"));
+var _ScreenStackNativeComponent = _interopRequireDefault(require("../fabric/ScreenStackNativeComponent"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+var assertGHProvider = function assertGHProvider(ScreenGestureDetector, goBackGesture) {
+  var isGestureDetectorProviderNotDetected = ScreenGestureDetector.name !== 'GHWrapper' && goBackGesture !== undefined;
+  (0, _warnOnce.default)(isGestureDetectorProviderNotDetected, 'Cannot detect GestureDetectorProvider in a screen that uses `goBackGesture`. Make sure your navigator is wrapped in GestureDetectorProvider.');
+};
+var assertCustomScreenTransitionsProps = function assertCustomScreenTransitionsProps(screensRefs, currentScreenId, goBackGesture) {
+  var isGestureDetectorNotConfiguredProperly = goBackGesture !== undefined && screensRefs === null && currentScreenId === undefined;
+  (0, _warnOnce.default)(isGestureDetectorNotConfiguredProperly, 'Custom Screen Transition require screensRefs and currentScreenId to be provided.');
+};
+function ScreenStack(props) {
+  var _passedScreenRefs$cur;
+  var goBackGesture = props.goBackGesture,
+    passedScreenRefs = props.screensRefs,
+    currentScreenId = props.currentScreenId,
+    transitionAnimation = props.transitionAnimation,
+    screenEdgeGesture = props.screenEdgeGesture,
+    onFinishTransitioning = props.onFinishTransitioning,
+    children = props.children,
+    rest = (0, _objectWithoutProperties2.default)(props, _excluded);
+  var screensRefs = _react.default.useRef((_passedScreenRefs$cur = passedScreenRefs == null ? void 0 : passedScreenRefs.current) != null ? _passedScreenRefs$cur : {});
+  var ref = _react.default.useRef(null);
+  var ScreenGestureDetector = _react.default.useContext(_contexts.GHContext);
+  var gestureDetectorBridge = _react.default.useRef({
+    stackUseEffectCallback: function stackUseEffectCallback(_stackRef) {}
+  });
+  _react.default.useEffect(function () {
+    gestureDetectorBridge.current.stackUseEffectCallback(ref);
+  });
+  assertGHProvider(ScreenGestureDetector, goBackGesture);
+  assertCustomScreenTransitionsProps(screensRefs, currentScreenId, goBackGesture);
+  return _react.default.createElement(_contexts.RNSScreensRefContext.Provider, {
+    value: screensRefs
+  }, _react.default.createElement(ScreenGestureDetector, {
+    gestureDetectorBridge: gestureDetectorBridge,
+    goBackGesture: goBackGesture,
+    transitionAnimation: transitionAnimation,
+    screenEdgeGesture: screenEdgeGesture != null ? screenEdgeGesture : false,
+    screensRefs: screensRefs,
+    currentScreenId: currentScreenId
+  }, _react.default.createElement(_ScreenStackNativeComponent.default, _extends({}, rest, {
+    onFinishTransitioning: onFinishTransitioning,
+    ref: ref
+  }), children)));
+}
+var _default = exports.default = ScreenStack;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0MiIsInJlcXVpcmUiLCJfb2JqZWN0V2l0aG91dFByb3BlcnRpZXMyIiwiX2V4Y2x1ZGVkIiwiT2JqZWN0IiwiZGVmaW5lUHJvcGVydHkiLCJleHBvcnRzIiwidmFsdWUiLCJkZWZhdWx0IiwiX3JlYWN0IiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsIl9jb250ZXh0cyIsIl93YXJuT25jZSIsIl9TY3JlZW5TdGFja05hdGl2ZUNvbXBvbmVudCIsImUiLCJfX2VzTW9kdWxlIiwiX2V4dGVuZHMiLCJhc3NpZ24iLCJiaW5kIiwibiIsImFyZ3VtZW50cyIsImxlbmd0aCIsInQiLCJyIiwiaGFzT3duUHJvcGVydHkiLCJjYWxsIiwiYXBwbHkiLCJhc3NlcnRHSFByb3ZpZGVyIiwiU2NyZWVuR2VzdHVyZURldGVjdG9yIiwiZ29CYWNrR2VzdHVyZSIsImlzR2VzdHVyZURldGVjdG9yUHJvdmlkZXJOb3REZXRlY3RlZCIsIm5hbWUiLCJ1bmRlZmluZWQiLCJhc3NlcnRDdXN0b21TY3JlZW5UcmFuc2l0aW9uc1Byb3BzIiwic2NyZWVuc1JlZnMiLCJjdXJyZW50U2NyZWVuSWQiLCJpc0dlc3R1cmVEZXRlY3Rvck5vdENvbmZpZ3VyZWRQcm9wZXJseSIsIlNjcmVlblN0YWNrIiwicHJvcHMiLCJfcGFzc2VkU2NyZWVuUmVmcyRjdXIiLCJwYXNzZWRTY3JlZW5SZWZzIiwidHJhbnNpdGlvbkFuaW1hdGlvbiIsInNjcmVlbkVkZ2VHZXN0dXJlIiwib25GaW5pc2hUcmFuc2l0aW9uaW5nIiwiY2hpbGRyZW4iLCJyZXN0IiwiUmVhY3QiLCJ1c2VSZWYiLCJjdXJyZW50IiwicmVmIiwidXNlQ29udGV4dCIsIkdIQ29udGV4dCIsImdlc3R1cmVEZXRlY3RvckJyaWRnZSIsInN0YWNrVXNlRWZmZWN0Q2FsbGJhY2siLCJfc3RhY2tSZWYiLCJ1c2VFZmZlY3QiLCJjcmVhdGVFbGVtZW50IiwiUk5TU2NyZWVuc1JlZkNvbnRleHQiLCJQcm92aWRlciIsIl9kZWZhdWx0Il0sInNvdXJjZXMiOlsiLi4vLi4vLi4vc3JjL2NvbXBvbmVudHMvU2NyZWVuU3RhY2sudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiO0FBQUEsWUFBWTs7QUFBQSxJQUFBQSx1QkFBQSxHQUFBQyxPQUFBO0FBQUEsSUFBQUMseUJBQUEsR0FBQUYsdUJBQUEsQ0FBQUMsT0FBQTtBQUFBLElBQUFFLFNBQUE7QUFBQ0MsTUFBQSxDQUFBQyxjQUFBLENBQUFDLE9BQUE7RUFBQUMsS0FBQTtBQUFBO0FBQUFELE9BQUEsQ0FBQUUsT0FBQTtBQUViLElBQUFDLE1BQUEsR0FBQUMsc0JBQUEsQ0FBQVQsT0FBQTtBQVFBLElBQUFVLFNBQUEsR0FBQVYsT0FBQTtBQUNBLElBQUFXLFNBQUEsR0FBQUYsc0JBQUEsQ0FBQVQsT0FBQTtBQUdBLElBQUFZLDJCQUFBLEdBQUFILHNCQUFBLENBQUFULE9BQUE7QUFFOEMsU0FBQVMsdUJBQUFJLENBQUE7RUFBQSxPQUFBQSxDQUFBLElBQUFBLENBQUEsQ0FBQUMsVUFBQSxHQUFBRCxDQUFBO0lBQUFOLE9BQUEsRUFBQU07RUFBQTtBQUFBO0FBQUEsU0FBQUUsU0FBQTtFQUFBLE9BQUFBLFFBQUEsR0FBQVosTUFBQSxDQUFBYSxNQUFBLEdBQUFiLE1BQUEsQ0FBQWEsTUFBQSxDQUFBQyxJQUFBLGVBQUFDLENBQUE7SUFBQSxTQUFBTCxDQUFBLE1BQUFBLENBQUEsR0FBQU0sU0FBQSxDQUFBQyxNQUFBLEVBQUFQLENBQUE7TUFBQSxJQUFBUSxDQUFBLEdBQUFGLFNBQUEsQ0FBQU4sQ0FBQTtNQUFBLFNBQUFTLENBQUEsSUFBQUQsQ0FBQSxPQUFBRSxjQUFBLENBQUFDLElBQUEsQ0FBQUgsQ0FBQSxFQUFBQyxDQUFBLE1BQUFKLENBQUEsQ0FBQUksQ0FBQSxJQUFBRCxDQUFBLENBQUFDLENBQUE7SUFBQTtJQUFBLE9BQUFKLENBQUE7RUFBQSxHQUFBSCxRQUFBLENBQUFVLEtBQUEsT0FBQU4sU0FBQTtBQUFBO0FBRTlDLElBQU1PLGdCQUFnQixHQUFHLFNBQW5CQSxnQkFBZ0JBLENBQ3BCQyxxQkFFc0IsRUFDdEJDLGFBQXdDLEVBQ3JDO0VBQ0gsSUFBTUMsb0NBQW9DLEdBQ3hDRixxQkFBcUIsQ0FBQ0csSUFBSSxLQUFLLFdBQVcsSUFBSUYsYUFBYSxLQUFLRyxTQUFTO0VBRTNFLElBQUFwQixTQUFBLENBQUFKLE9BQVEsRUFDTnNCLG9DQUFvQyxFQUNwQyw4SUFDRixDQUFDO0FBQ0gsQ0FBQztBQUVELElBQU1HLGtDQUFrQyxHQUFHLFNBQXJDQSxrQ0FBa0NBLENBQ3RDQyxXQUE0QyxFQUM1Q0MsZUFBb0QsRUFDcEROLGFBQWdELEVBQzdDO0VBQ0gsSUFBTU8sc0NBQXNDLEdBQzFDUCxhQUFhLEtBQUtHLFNBQVMsSUFDM0JFLFdBQVcsS0FBSyxJQUFJLElBQ3BCQyxlQUFlLEtBQUtILFNBQVM7RUFFL0IsSUFBQXBCLFNBQUEsQ0FBQUosT0FBUSxFQUNONEIsc0NBQXNDLEVBQ3RDLGtGQUNGLENBQUM7QUFDSCxDQUFDO0FBRUQsU0FBU0MsV0FBV0EsQ0FBQ0MsS0FBdUIsRUFBRTtFQUFBLElBQUFDLHFCQUFBO0VBQzVDLElBQ0VWLGFBQWEsR0FRWFMsS0FBSyxDQVJQVCxhQUFhO0lBQ0FXLGdCQUFnQixHQU8zQkYsS0FBSyxDQVBQSixXQUFXO0lBQ1hDLGVBQWUsR0FNYkcsS0FBSyxDQU5QSCxlQUFlO0lBQ2ZNLG1CQUFtQixHQUtqQkgsS0FBSyxDQUxQRyxtQkFBbUI7SUFDbkJDLGlCQUFpQixHQUlmSixLQUFLLENBSlBJLGlCQUFpQjtJQUNqQkMscUJBQXFCLEdBR25CTCxLQUFLLENBSFBLLHFCQUFxQjtJQUNyQkMsUUFBUSxHQUVOTixLQUFLLENBRlBNLFFBQVE7SUFDTEMsSUFBQSxPQUFBM0MseUJBQUEsQ0FBQU0sT0FBQSxFQUNEOEIsS0FBSyxFQUFBbkMsU0FBQTtFQUVULElBQU0rQixXQUFXLEdBQUdZLE1BQUEsQ0FBQXRDLE9BQUssQ0FBQ3VDLE1BQU0sRUFBQVIscUJBQUEsR0FDOUJDLGdCQUFnQixvQkFBaEJBLGdCQUFnQixDQUFFUSxPQUFPLFlBQUFULHFCQUFBLEdBQUksQ0FBQyxDQUNoQyxDQUFDO0VBQ0QsSUFBTVUsR0FBRyxHQUFHSCxNQUFBLENBQUF0QyxPQUFLLENBQUN1QyxNQUFNLENBQUMsSUFBSSxDQUFDO0VBQzlCLElBQU1uQixxQkFBcUIsR0FBR2tCLE1BQUEsQ0FBQXRDLE9BQUssQ0FBQzBDLFVBQVUsQ0FBQ3ZDLFNBQUEsQ0FBQXdDLFNBQVMsQ0FBQztFQUN6RCxJQUFNQyxxQkFBcUIsR0FBR04sTUFBQSxDQUFBdEMsT0FBSyxDQUFDdUMsTUFBTSxDQUF3QjtJQUNoRU0sc0JBQXNCLEVBQUUsU0FBeEJBLHNCQUFzQkEsQ0FBRUMsU0FBUyxFQUFJLENBQ25DO0VBRUosQ0FBQyxDQUFDO0VBRUZSLE1BQUEsQ0FBQXRDLE9BQUssQ0FBQytDLFNBQVMsQ0FBQyxZQUFNO0lBQ3BCSCxxQkFBcUIsQ0FBQ0osT0FBTyxDQUFDSyxzQkFBc0IsQ0FBQ0osR0FBRyxDQUFDO0VBQzNELENBQUMsQ0FBQztFQUVGdEIsZ0JBQWdCLENBQUNDLHFCQUFxQixFQUFFQyxhQUFhLENBQUM7RUFFdERJLGtDQUFrQyxDQUNoQ0MsV0FBVyxFQUNYQyxlQUFlLEVBQ2ZOLGFBQ0YsQ0FBQztFQUVELE9BQ0VwQixNQUFBLENBQUFELE9BQUEsQ0FBQWdELGFBQUEsQ0FBQzdDLFNBQUEsQ0FBQThDLG9CQUFvQixDQUFDQyxRQUFRO0lBQUNuRCxLQUFLLEVBQUUyQjtFQUFZLEdBQ2hEekIsTUFBQSxDQUFBRCxPQUFBLENBQUFnRCxhQUFBLENBQUM1QixxQkFBcUI7SUFDcEJ3QixxQkFBcUIsRUFBRUEscUJBQXNCO0lBQzdDdkIsYUFBYSxFQUFFQSxhQUFjO0lBQzdCWSxtQkFBbUIsRUFBRUEsbUJBQW9CO0lBQ3pDQyxpQkFBaUIsRUFBRUEsaUJBQWlCLFdBQWpCQSxpQkFBaUIsR0FBSSxLQUFNO0lBQzlDUixXQUFXLEVBQUVBLFdBQVk7SUFDekJDLGVBQWUsRUFBRUE7RUFBZ0IsR0FDakMxQixNQUFBLENBQUFELE9BQUEsQ0FBQWdELGFBQUEsQ0FBQzNDLDJCQUFBLENBQUFMLE9BQTBCLEVBQUFRLFFBQUEsS0FDckI2QixJQUFJO0lBTVJGLHFCQUFxQixFQUNuQkEscUJBQ0Q7SUFDRE0sR0FBRyxFQUFFQTtFQUFJLElBQ1JMLFFBQ3lCLENBQ1AsQ0FDTSxDQUFDO0FBRXBDO0FBQUMsSUFBQWUsUUFBQSxHQUFBckQsT0FBQSxDQUFBRSxPQUFBLEdBRWM2QixXQUFXIiwiaWdub3JlTGlzdCI6W119

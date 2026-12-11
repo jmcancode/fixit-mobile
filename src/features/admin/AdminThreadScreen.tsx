@@ -7,20 +7,21 @@ import {
   View,
 } from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {radius, spacing, useColors} from '@/theme';
+import {spacing, useColors} from '@/theme';
 import {useAsync} from '@/hooks/useAsync';
 import {toApiError} from '@/lib/api';
-import {formatDateTime} from '@/lib/format';
 import {toastError} from '@/lib/toast';
 import {getThread, replyToMessage} from '@/services/admin';
 import {
   Button,
   EmptyState,
   Input,
+  MemberBadge,
   Screen,
   Text,
   ThreadSkeleton,
 } from '@/components/ui';
+import {ThreadBubble as Bubble} from '@/features/shared/ThreadBubble';
 import type {AdminStackParamList} from '@/navigation/types';
 
 type Props = NativeStackScreenProps<AdminStackParamList, 'AdminThread'>;
@@ -79,6 +80,7 @@ export function AdminThreadScreen({route}: Props) {
       <Screen scroll>
         <View style={styles.head}>
           <Text variant='h1'>{t.name ?? 'Unknown sender'}</Text>
+          <MemberBadge member={t.member} />
           <Text muted>
             {[t.service, t.email, t.phone].filter(Boolean).join(' · ')}
           </Text>
@@ -156,49 +158,9 @@ export function AdminThreadScreen({route}: Props) {
   );
 }
 
-function Bubble({
-  mine,
-  author,
-  at,
-  body,
-}: {
-  mine: boolean;
-  author: string;
-  at: string | null;
-  body: string;
-}) {
-  const c = useColors();
-  return (
-    <View
-      style={[
-        styles.bubble,
-        mine ? styles.mine : styles.theirs,
-        {
-          backgroundColor: mine ? c.brandSoft : c.surface,
-          borderColor: c.border,
-        },
-      ]}>
-      <Text variant='caption' muted>
-        {author} · {formatDateTime(at)}
-      </Text>
-      <Text>{body}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: {flex: 1},
   head: {gap: spacing.xs, marginTop: spacing.lg, marginBottom: spacing.md},
-  bubble: {
-    maxWidth: '88%',
-    gap: spacing.xs,
-    padding: spacing.md,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: spacing.sm,
-  },
-  mine: {alignSelf: 'flex-end'},
-  theirs: {alignSelf: 'flex-start'},
   composer: {
     gap: spacing.md,
     marginTop: spacing.lg,

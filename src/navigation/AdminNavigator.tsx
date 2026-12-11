@@ -12,9 +12,13 @@ import {AdminFixItScreen} from '@/features/admin/AdminFixItScreen';
 import {AdminXtmScreen} from '@/features/admin/AdminXtmScreen';
 import {AdminMoreScreen} from '@/features/admin/AdminMoreScreen';
 import {AdminRequestScreen} from '@/features/admin/AdminRequestScreen';
+import {AdminMemberScreen} from '@/features/admin/AdminMemberScreen';
 import {AdminQuoteScreen} from '@/features/admin/AdminQuoteScreen';
+import {AdminDocumentScreen} from '@/features/admin/AdminDocumentScreen';
+import {AdminNewDocumentScreen} from '@/features/admin/AdminNewDocumentScreen';
 import {AdminThreadScreen} from '@/features/admin/AdminThreadScreen';
 import {AdminActivityScreen} from '@/features/admin/AdminActivityScreen';
+import {AdminOutreachScreen} from '@/features/admin/AdminOutreachScreen';
 import {EditProfileScreen} from '@/features/shared/EditProfileScreen';
 import {useLayout} from '@/lib/layout';
 import {stackHeader, tabBar} from './navTheme';
@@ -101,14 +105,38 @@ export function AdminNavigator() {
         options={{title: 'Request'}}
       />
       <Stack.Screen
+        name='AdminMember'
+        component={AdminMemberScreen}
+        options={{title: 'Member'}}
+      />
+      <Stack.Screen
         name='AdminQuote'
         component={AdminQuoteScreen}
         options={{title: 'Quote request'}}
       />
       <Stack.Screen
+        name='AdminDocument'
+        component={AdminDocumentScreen}
+        options={({route}) => ({
+          title: route.params.kind === 'quote' ? 'Quote' : 'Invoice',
+        })}
+      />
+      <Stack.Screen
+        name='AdminNewDocument'
+        component={AdminNewDocumentScreen}
+        options={({route}) => ({
+          title: route.params.kind === 'quote' ? 'New quote' : 'New invoice',
+        })}
+      />
+      <Stack.Screen
         name='AdminThread'
         component={AdminThreadScreen}
         options={({route}) => ({title: route.params.name ?? 'Message'})}
+      />
+      <Stack.Screen
+        name='AdminOutreach'
+        component={AdminOutreachScreen}
+        options={{title: 'Outreach'}}
       />
       <Stack.Screen
         name='AdminActivity'

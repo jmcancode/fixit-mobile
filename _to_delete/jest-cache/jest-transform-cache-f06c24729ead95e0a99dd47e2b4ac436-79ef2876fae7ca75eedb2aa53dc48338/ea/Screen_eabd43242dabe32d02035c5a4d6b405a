@@ -1,0 +1,201 @@
+ceaf52669384987685355968dc901627
+"use strict";
+'use client';
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _objectWithoutProperties2 = _interopRequireDefault2(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _excluded = ["enabled", "freezeOnBlur", "shouldFreeze"],
+  _excluded2 = ["active", "activityState", "children", "isNativeStack", "fullScreenSwipeEnabled", "gestureResponseDistance", "scrollEdgeEffects", "onGestureCancel", "style"],
+  _excluded3 = ["active", "activityState", "style", "onComponentRef"];
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = exports.ScreenContext = exports.InnerScreen = void 0;
+var _react = _interopRequireDefault(require("react"));
+var _reactNative = require("react-native");
+var _TransitionProgressContext = _interopRequireDefault(require("../TransitionProgressContext"));
+var _DelayedFreeze = _interopRequireDefault(require("./helpers/DelayedFreeze"));
+var _core = require("../core");
+var _ScreenNativeComponent = _interopRequireDefault(require("../fabric/ScreenNativeComponent"));
+var _ModalScreenNativeComponent = _interopRequireDefault(require("../fabric/ModalScreenNativeComponent"));
+var _usePrevious = require("./helpers/usePrevious");
+var _sheet = require("./helpers/sheet");
+var _utils = require("../utils");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+var AnimatedNativeScreen = _reactNative.Animated.createAnimatedComponent(_ScreenNativeComponent.default);
+var AnimatedNativeModalScreen = _reactNative.Animated.createAnimatedComponent(_ModalScreenNativeComponent.default);
+var InnerScreen = exports.InnerScreen = _react.default.forwardRef(function InnerScreen(props, ref) {
+  var innerRef = _react.default.useRef(null);
+  _react.default.useImperativeHandle(ref, function () {
+    return innerRef.current;
+  }, []);
+  var prevActivityState = (0, _usePrevious.usePrevious)(props.activityState);
+  var setRef = function setRef(ref) {
+    innerRef.current = ref;
+    props.onComponentRef == null || props.onComponentRef(ref);
+  };
+  var closing = _react.default.useRef(new _reactNative.Animated.Value(0)).current;
+  var progress = _react.default.useRef(new _reactNative.Animated.Value(0)).current;
+  var goingForward = _react.default.useRef(new _reactNative.Animated.Value(0)).current;
+  var _props$enabled = props.enabled,
+    enabled = _props$enabled === void 0 ? (0, _core.screensEnabled)() : _props$enabled,
+    _props$freezeOnBlur = props.freezeOnBlur,
+    freezeOnBlur = _props$freezeOnBlur === void 0 ? (0, _core.freezeEnabled)() : _props$freezeOnBlur,
+    shouldFreeze = props.shouldFreeze,
+    rest = (0, _objectWithoutProperties2.default)(props, _excluded);
+  var _rest$sheetAllowedDet = rest.sheetAllowedDetents,
+    sheetAllowedDetents = _rest$sheetAllowedDet === void 0 ? [1.0] : _rest$sheetAllowedDet,
+    _rest$sheetLargestUnd = rest.sheetLargestUndimmedDetentIndex,
+    sheetLargestUndimmedDetentIndex = _rest$sheetLargestUnd === void 0 ? _sheet.SHEET_DIMMED_ALWAYS : _rest$sheetLargestUnd,
+    _rest$sheetGrabberVis = rest.sheetGrabberVisible,
+    sheetGrabberVisible = _rest$sheetGrabberVis === void 0 ? false : _rest$sheetGrabberVis,
+    _rest$sheetCornerRadi = rest.sheetCornerRadius,
+    sheetCornerRadius = _rest$sheetCornerRadi === void 0 ? -1.0 : _rest$sheetCornerRadi,
+    _rest$sheetExpandsWhe = rest.sheetExpandsWhenScrolledToEdge,
+    sheetExpandsWhenScrolledToEdge = _rest$sheetExpandsWhe === void 0 ? true : _rest$sheetExpandsWhe,
+    _rest$sheetElevation = rest.sheetElevation,
+    sheetElevation = _rest$sheetElevation === void 0 ? 24 : _rest$sheetElevation,
+    _rest$sheetInitialDet = rest.sheetInitialDetentIndex,
+    sheetInitialDetentIndex = _rest$sheetInitialDet === void 0 ? 0 : _rest$sheetInitialDet,
+    screenId = rest.screenId,
+    stackPresentation = rest.stackPresentation,
+    onAppear = rest.onAppear,
+    onDisappear = rest.onDisappear,
+    onWillAppear = rest.onWillAppear,
+    onWillDisappear = rest.onWillDisappear;
+  if (enabled && _core.isNativePlatformSupported) {
+    var _gestureResponseDista, _gestureResponseDista2, _gestureResponseDista3, _gestureResponseDista4;
+    var resolvedSheetAllowedDetents = (0, _sheet.resolveSheetAllowedDetents)(sheetAllowedDetents);
+    var resolvedSheetLargestUndimmedDetent = (0, _sheet.resolveSheetLargestUndimmedDetent)(sheetLargestUndimmedDetentIndex, resolvedSheetAllowedDetents.length - 1);
+    var resolvedSheetInitialDetentIndex = (0, _sheet.resolveSheetInitialDetentIndex)(sheetInitialDetentIndex, resolvedSheetAllowedDetents.length - 1);
+    var shouldUseModalScreenComponent = _reactNative.Platform.select({
+      ios: !(stackPresentation === undefined || stackPresentation === 'push' || stackPresentation === 'containedModal' || stackPresentation === 'containedTransparentModal'),
+      android: false,
+      default: false
+    });
+    var AnimatedScreen = shouldUseModalScreenComponent ? AnimatedNativeModalScreen : AnimatedNativeScreen;
+    var active = rest.active,
+      activityState = rest.activityState,
+      children = rest.children,
+      isNativeStack = rest.isNativeStack,
+      fullScreenSwipeEnabled = rest.fullScreenSwipeEnabled,
+      gestureResponseDistance = rest.gestureResponseDistance,
+      scrollEdgeEffects = rest.scrollEdgeEffects,
+      onGestureCancel = rest.onGestureCancel,
+      style = rest.style,
+      _props = (0, _objectWithoutProperties2.default)(rest, _excluded2);
+    if (active !== undefined && activityState === undefined) {
+      console.warn('It appears that you are using old version of react-navigation library. Please update @react-navigation/bottom-tabs, @react-navigation/stack and @react-navigation/drawer to version 5.10.0 or above to take full advantage of new functionality added to react-native-screens');
+      activityState = active !== 0 ? 2 : 0;
+    }
+    if (isNativeStack && prevActivityState !== undefined && activityState !== undefined) {
+      if (prevActivityState > activityState) {
+        throw new Error('[RNScreens] activityState cannot be decreased in NativeStack');
+      }
+    }
+    var handleRef = function handleRef(ref) {
+      var _ref$viewConfig, _ref$_viewConfig, _ref$__viewConfig;
+      if (ref != null && (_ref$viewConfig = ref.viewConfig) != null && (_ref$viewConfig = _ref$viewConfig.validAttributes) != null && _ref$viewConfig.style) {
+        ref.viewConfig.validAttributes.style = Object.assign({}, ref.viewConfig.validAttributes.style, {
+          display: null
+        });
+      } else if (ref != null && (_ref$_viewConfig = ref._viewConfig) != null && (_ref$_viewConfig = _ref$_viewConfig.validAttributes) != null && _ref$_viewConfig.style) {
+        ref._viewConfig.validAttributes.style = Object.assign({}, ref._viewConfig.validAttributes.style, {
+          display: null
+        });
+      } else if (ref != null && (_ref$__viewConfig = ref.__viewConfig) != null && (_ref$__viewConfig = _ref$__viewConfig.validAttributes) != null && _ref$__viewConfig.style) {
+        ref.__viewConfig.validAttributes.style = Object.assign({}, ref.__viewConfig.validAttributes.style, {
+          display: null
+        });
+      }
+      setRef(ref);
+    };
+    var freeze = freezeOnBlur && (shouldFreeze !== undefined ? shouldFreeze : activityState === 0);
+    return _react.default.createElement(_DelayedFreeze.default, {
+      freeze: freeze
+    }, _react.default.createElement(AnimatedScreen, _extends({}, _props, {
+      onAppear: onAppear,
+      onDisappear: onDisappear,
+      onWillAppear: onWillAppear,
+      onWillDisappear: onWillDisappear,
+      onGestureCancel: onGestureCancel != null ? onGestureCancel : function () {},
+      style: [style, {
+        zIndex: undefined
+      }],
+      activityState: activityState,
+      screenId: screenId,
+      sheetAllowedDetents: resolvedSheetAllowedDetents,
+      sheetLargestUndimmedDetent: resolvedSheetLargestUndimmedDetent,
+      sheetElevation: sheetElevation,
+      sheetGrabberVisible: sheetGrabberVisible,
+      sheetCornerRadius: sheetCornerRadius,
+      sheetExpandsWhenScrolledToEdge: sheetExpandsWhenScrolledToEdge,
+      sheetInitialDetent: resolvedSheetInitialDetentIndex,
+      fullScreenSwipeEnabled: (0, _utils.parseBooleanToOptionalBooleanNativeProp)(fullScreenSwipeEnabled),
+      gestureResponseDistance: {
+        start: (_gestureResponseDista = gestureResponseDistance == null ? void 0 : gestureResponseDistance.start) != null ? _gestureResponseDista : -1,
+        end: (_gestureResponseDista2 = gestureResponseDistance == null ? void 0 : gestureResponseDistance.end) != null ? _gestureResponseDista2 : -1,
+        top: (_gestureResponseDista3 = gestureResponseDistance == null ? void 0 : gestureResponseDistance.top) != null ? _gestureResponseDista3 : -1,
+        bottom: (_gestureResponseDista4 = gestureResponseDistance == null ? void 0 : gestureResponseDistance.bottom) != null ? _gestureResponseDista4 : -1
+      },
+      ref: handleRef,
+      onTransitionProgress: !isNativeStack ? undefined : _reactNative.Animated.event([{
+        nativeEvent: {
+          progress: progress,
+          closing: closing,
+          goingForward: goingForward
+        }
+      }], {
+        useNativeDriver: true
+      }),
+      bottomScrollEdgeEffect: scrollEdgeEffects == null ? void 0 : scrollEdgeEffects.bottom,
+      leftScrollEdgeEffect: scrollEdgeEffects == null ? void 0 : scrollEdgeEffects.left,
+      rightScrollEdgeEffect: scrollEdgeEffects == null ? void 0 : scrollEdgeEffects.right,
+      topScrollEdgeEffect: scrollEdgeEffects == null ? void 0 : scrollEdgeEffects.top
+    }), !isNativeStack ? children : _react.default.createElement(_TransitionProgressContext.default.Provider, {
+      value: {
+        progress: progress,
+        closing: closing,
+        goingForward: goingForward
+      }
+    }, children)));
+  } else {
+    var _active = rest.active,
+      _activityState = rest.activityState,
+      _style = rest.style,
+      onComponentRef = rest.onComponentRef,
+      _props2 = (0, _objectWithoutProperties2.default)(rest, _excluded3);
+    if (_active !== undefined && _activityState === undefined) {
+      _activityState = _active !== 0 ? 2 : 0;
+    }
+    return _react.default.createElement(_reactNative.Animated.View, _extends({
+      style: [_style, {
+        display: _activityState !== 0 ? 'flex' : 'none'
+      }],
+      ref: setRef
+    }, _props2));
+  }
+});
+var ScreenContext = exports.ScreenContext = _react.default.createContext(InnerScreen);
+var Screen = _react.default.forwardRef(function (props, ref) {
+  var ScreenWrapper = _react.default.useContext(ScreenContext) || InnerScreen;
+  return _react.default.createElement(ScreenWrapper, _extends({}, props, {
+    ref: ref
+  }));
+});
+Screen.displayName = 'Screen';
+var _default = exports.default = Screen;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0MiIsInJlcXVpcmUiLCJfb2JqZWN0V2l0aG91dFByb3BlcnRpZXMyIiwiX2V4Y2x1ZGVkIiwiX2V4Y2x1ZGVkMiIsIl9leGNsdWRlZDMiLCJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsImV4cG9ydHMiLCJ2YWx1ZSIsImRlZmF1bHQiLCJTY3JlZW5Db250ZXh0IiwiSW5uZXJTY3JlZW4iLCJfcmVhY3QiLCJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0IiwiX3JlYWN0TmF0aXZlIiwiX1RyYW5zaXRpb25Qcm9ncmVzc0NvbnRleHQiLCJfRGVsYXllZEZyZWV6ZSIsIl9jb3JlIiwiX1NjcmVlbk5hdGl2ZUNvbXBvbmVudCIsIl9Nb2RhbFNjcmVlbk5hdGl2ZUNvbXBvbmVudCIsIl91c2VQcmV2aW91cyIsIl9zaGVldCIsIl91dGlscyIsImUiLCJfX2VzTW9kdWxlIiwiX2V4dGVuZHMiLCJhc3NpZ24iLCJiaW5kIiwibiIsImFyZ3VtZW50cyIsImxlbmd0aCIsInQiLCJyIiwiaGFzT3duUHJvcGVydHkiLCJjYWxsIiwiYXBwbHkiLCJBbmltYXRlZE5hdGl2ZVNjcmVlbiIsIkFuaW1hdGVkIiwiY3JlYXRlQW5pbWF0ZWRDb21wb25lbnQiLCJBbmltYXRlZE5hdGl2ZU1vZGFsU2NyZWVuIiwiZm9yd2FyZFJlZiIsInByb3BzIiwicmVmIiwiaW5uZXJSZWYiLCJ1c2VSZWYiLCJ1c2VJbXBlcmF0aXZlSGFuZGxlIiwiY3VycmVudCIsInByZXZBY3Rpdml0eVN0YXRlIiwidXNlUHJldmlvdXMiLCJhY3Rpdml0eVN0YXRlIiwic2V0UmVmIiwib25Db21wb25lbnRSZWYiLCJjbG9zaW5nIiwiVmFsdWUiLCJwcm9ncmVzcyIsImdvaW5nRm9yd2FyZCIsIl9wcm9wcyRlbmFibGVkIiwiZW5hYmxlZCIsInNjcmVlbnNFbmFibGVkIiwiX3Byb3BzJGZyZWV6ZU9uQmx1ciIsImZyZWV6ZU9uQmx1ciIsImZyZWV6ZUVuYWJsZWQiLCJzaG91bGRGcmVlemUiLCJyZXN0IiwiX3Jlc3Qkc2hlZXRBbGxvd2VkRGV0Iiwic2hlZXRBbGxvd2VkRGV0ZW50cyIsIl9yZXN0JHNoZWV0TGFyZ2VzdFVuZCIsInNoZWV0TGFyZ2VzdFVuZGltbWVkRGV0ZW50SW5kZXgiLCJTSEVFVF9ESU1NRURfQUxXQVlTIiwiX3Jlc3Qkc2hlZXRHcmFiYmVyVmlzIiwic2hlZXRHcmFiYmVyVmlzaWJsZSIsIl9yZXN0JHNoZWV0Q29ybmVyUmFkaSIsInNoZWV0Q29ybmVyUmFkaXVzIiwiX3Jlc3Qkc2hlZXRFeHBhbmRzV2hlIiwic2hlZXRFeHBhbmRzV2hlblNjcm9sbGVkVG9FZGdlIiwiX3Jlc3Qkc2hlZXRFbGV2YXRpb24iLCJzaGVldEVsZXZhdGlvbiIsIl9yZXN0JHNoZWV0SW5pdGlhbERldCIsInNoZWV0SW5pdGlhbERldGVudEluZGV4Iiwic2NyZWVuSWQiLCJzdGFja1ByZXNlbnRhdGlvbiIsIm9uQXBwZWFyIiwib25EaXNhcHBlYXIiLCJvbldpbGxBcHBlYXIiLCJvbldpbGxEaXNhcHBlYXIiLCJpc05hdGl2ZVBsYXRmb3JtU3VwcG9ydGVkIiwiX2dlc3R1cmVSZXNwb25zZURpc3RhIiwiX2dlc3R1cmVSZXNwb25zZURpc3RhMiIsIl9nZXN0dXJlUmVzcG9uc2VEaXN0YTMiLCJfZ2VzdHVyZVJlc3BvbnNlRGlzdGE0IiwicmVzb2x2ZWRTaGVldEFsbG93ZWREZXRlbnRzIiwicmVzb2x2ZVNoZWV0QWxsb3dlZERldGVudHMiLCJyZXNvbHZlZFNoZWV0TGFyZ2VzdFVuZGltbWVkRGV0ZW50IiwicmVzb2x2ZVNoZWV0TGFyZ2VzdFVuZGltbWVkRGV0ZW50IiwicmVzb2x2ZWRTaGVldEluaXRpYWxEZXRlbnRJbmRleCIsInJlc29sdmVTaGVldEluaXRpYWxEZXRlbnRJbmRleCIsInNob3VsZFVzZU1vZGFsU2NyZWVuQ29tcG9uZW50IiwiUGxhdGZvcm0iLCJzZWxlY3QiLCJpb3MiLCJ1bmRlZmluZWQiLCJhbmRyb2lkIiwiQW5pbWF0ZWRTY3JlZW4iLCJhY3RpdmUiLCJjaGlsZHJlbiIsImlzTmF0aXZlU3RhY2siLCJmdWxsU2NyZWVuU3dpcGVFbmFibGVkIiwiZ2VzdHVyZVJlc3BvbnNlRGlzdGFuY2UiLCJzY3JvbGxFZGdlRWZmZWN0cyIsIm9uR2VzdHVyZUNhbmNlbCIsInN0eWxlIiwiY29uc29sZSIsIndhcm4iLCJFcnJvciIsImhhbmRsZVJlZiIsIl9yZWYkdmlld0NvbmZpZyIsIl9yZWYkX3ZpZXdDb25maWciLCJfcmVmJF9fdmlld0NvbmZpZyIsInZpZXdDb25maWciLCJ2YWxpZEF0dHJpYnV0ZXMiLCJkaXNwbGF5IiwiX3ZpZXdDb25maWciLCJfX3ZpZXdDb25maWciLCJmcmVlemUiLCJjcmVhdGVFbGVtZW50IiwiekluZGV4Iiwic2hlZXRMYXJnZXN0VW5kaW1tZWREZXRlbnQiLCJzaGVldEluaXRpYWxEZXRlbnQiLCJwYXJzZUJvb2xlYW5Ub09wdGlvbmFsQm9vbGVhbk5hdGl2ZVByb3AiLCJzdGFydCIsImVuZCIsInRvcCIsImJvdHRvbSIsIm9uVHJhbnNpdGlvblByb2dyZXNzIiwiZXZlbnQiLCJuYXRpdmVFdmVudCIsInVzZU5hdGl2ZURyaXZlciIsImJvdHRvbVNjcm9sbEVkZ2VFZmZlY3QiLCJsZWZ0U2Nyb2xsRWRnZUVmZmVjdCIsImxlZnQiLCJyaWdodFNjcm9sbEVkZ2VFZmZlY3QiLCJyaWdodCIsInRvcFNjcm9sbEVkZ2VFZmZlY3QiLCJQcm92aWRlciIsIlZpZXciLCJjcmVhdGVDb250ZXh0IiwiU2NyZWVuIiwiU2NyZWVuV3JhcHBlciIsIlJlYWN0IiwidXNlQ29udGV4dCIsImRpc3BsYXlOYW1lIiwiX2RlZmF1bHQiXSwic291cmNlcyI6WyIuLi8uLi8uLi9zcmMvY29tcG9uZW50cy9TY3JlZW4udHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiO0FBQUEsWUFBWTs7QUFBQSxJQUFBQSx1QkFBQSxHQUFBQyxPQUFBO0FBQUEsSUFBQUMseUJBQUEsR0FBQUYsdUJBQUEsQ0FBQUMsT0FBQTtBQUFBLElBQUFFLFNBQUE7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

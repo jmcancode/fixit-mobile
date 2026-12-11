@@ -15,7 +15,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 import {appleAuth} from '@invertase/react-native-apple-authentication';
 import type {FirebaseAuthTypes} from '@react-native-firebase/auth';
-import {fbAuth, FirebaseUser} from '@/config/firebase';
+import {fbAuth, fbMessaging, FirebaseUser} from '@/config/firebase';
 import {Env} from '@/config/env';
 import type {Role, UserProfile} from '@/types/models';
 import {getMe, updateMe} from '@/services/account';
@@ -405,6 +405,13 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
 
   const signOut = useCallback(async () => {
     clearPendingLink();
+    // This phone stops getting the account's pushes: drop the token from the
+    // profile, then retire it so the next sign-in here gets a fresh one and an
+    // admin push can't reach a phone now signed in as a customer.
+    await updateMe({fcmToken: null}).catch(() => {});
+    await fbMessaging()
+      .deleteToken()
+      .catch(() => {});
     if (Env.googleWebClientId) await GoogleSignin.signOut().catch(() => {});
     await fbAuth().signOut();
   }, [clearPendingLink]);

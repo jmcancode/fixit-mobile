@@ -1,7 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {
   FlatList,
-  Linking,
   RefreshControl,
   StyleSheet,
   View,
@@ -20,15 +19,16 @@ import {
   Chip,
   EmptyState,
   Input,
+  MemberBadge,
   RowsSkeleton,
   Screen,
   Segmented,
   Text,
 } from '@/components/ui';
 import {useTabBarScroll} from '@/navigation/tabBarScroll';
-import {AdminHead, Pill, Row, type Tone} from './parts';
+import {AdminHead, MEMBER_TONE, Pill, Row} from './parts';
 import type {AdminStackParamList, AdminTabParamList} from '@/navigation/types';
-import type {Member, MemberStatus, RequestStatus} from '@/types/models';
+import type {Member, RequestStatus} from '@/types/models';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<AdminTabParamList, 'AdminFixIt'>,
@@ -44,13 +44,6 @@ const STATUSES: {id: RequestStatus; label: string}[] = [
   {id: 'done', label: 'Done'},
   {id: 'canceled', label: 'Canceled'},
 ];
-
-const MEMBER_TONE: Partial<Record<MemberStatus, Tone>> = {
-  active: 'ok',
-  trialing: 'ok',
-  past_due: 'warn',
-  unpaid: 'danger',
-};
 
 /** Fix It requests by status, and members from Stripe. */
 export function AdminFixItScreen({route, navigation}: Props) {
@@ -77,7 +70,11 @@ export function AdminFixItScreen({route, navigation}: Props) {
           onOpen={(id) => navigation.navigate('AdminRequest', {requestId: id})}
         />
       ) : (
-        <Members />
+        <Members
+          onOpen={(m) =>
+            navigation.navigate('AdminMember', {uid: m.uid, name: m.name})
+          }
+        />
       )}
     </Screen>
   );
@@ -146,6 +143,7 @@ function Requests({onOpen}: {onOpen: (id: string) => void}) {
       renderItem={({item: r, index}) => (
         <Row
           title={r.title}
+          badge={<MemberBadge member={r.customer?.member} compact />}
           sub={[
             r.customer?.name ?? 'Account removed',
             r.room,
@@ -187,7 +185,7 @@ const FILTERS: {id: string; label: string; test: (m: Member) => boolean}[] = [
   {id: 'canceled', label: 'Canceled', test: (m) => m.status === 'canceled'},
 ];
 
-function Members() {
+function Members({onOpen}: {onOpen: (m: Member) => void}) {
   const c = useColors();
   const {data, loading, refreshing, error, refresh, reload, revalidate} =
     useAsync(listMembers);
@@ -302,16 +300,10 @@ function Members() {
             />
           }
           last={index === rows.length - 1}
-          onPress={
-            m.phone
-              ? () => Linking.openURL(`tel:${m.phone!.replace(/\D/g, '')}`)
-              : m.email
-              ? () => Linking.openURL(`mailto:${m.email}`)
-              : undefined
-          }
+          onPress={() => onOpen(m)}
           accessibilityLabel={`${m.name ?? 'Member'}, ${
             MEMBER_LABEL[m.status]
-          }. ${m.phone ? 'Call' : 'Email'}`}
+          }. Opens their profile`}
         />
       )}
     />

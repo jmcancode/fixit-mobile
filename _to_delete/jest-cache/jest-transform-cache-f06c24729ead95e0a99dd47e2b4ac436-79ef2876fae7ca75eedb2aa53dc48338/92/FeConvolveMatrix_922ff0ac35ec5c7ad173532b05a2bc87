@@ -1,0 +1,42 @@
+4547d5b314d400a9fbc59688f6cf90d6
+"use strict";
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _classCallCheck2 = _interopRequireDefault2(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault2(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault2(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault2(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault2(require("@babel/runtime/helpers/inherits"));
+var _FeConvolveMatrix;
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _util = require("../../lib/util");
+var _FilterPrimitive = _interopRequireDefault(require("./FilterPrimitive"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+var FeConvolveMatrix = function (_FilterPrimitive$defa) {
+  function FeConvolveMatrix() {
+    (0, _classCallCheck2.default)(this, FeConvolveMatrix);
+    return _callSuper(this, FeConvolveMatrix, arguments);
+  }
+  (0, _inherits2.default)(FeConvolveMatrix, _FilterPrimitive$defa);
+  return (0, _createClass2.default)(FeConvolveMatrix, [{
+    key: "render",
+    value: function render() {
+      (0, _util.warnUnimplementedFilter)();
+      return null;
+    }
+  }]);
+}(_FilterPrimitive.default);
+_FeConvolveMatrix = FeConvolveMatrix;
+FeConvolveMatrix.displayName = 'FeConvolveMatrix';
+FeConvolveMatrix.defaultProps = Object.assign({}, _FeConvolveMatrix.defaultPrimitiveProps);
+exports.default = FeConvolveMatrix;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfdXRpbCIsInJlcXVpcmUiLCJfRmlsdGVyUHJpbWl0aXZlIiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsImUiLCJfX2VzTW9kdWxlIiwiZGVmYXVsdCIsIkZlQ29udm9sdmVNYXRyaXgiLCJfRmlsdGVyUHJpbWl0aXZlJGRlZmEiLCJfY2xhc3NDYWxsQ2hlY2syIiwiX2NhbGxTdXBlciIsImFyZ3VtZW50cyIsIl9pbmhlcml0czIiLCJfY3JlYXRlQ2xhc3MyIiwia2V5IiwidmFsdWUiLCJyZW5kZXIiLCJ3YXJuVW5pbXBsZW1lbnRlZEZpbHRlciIsIl9GZUNvbnZvbHZlTWF0cml4IiwiZGlzcGxheU5hbWUiLCJkZWZhdWx0UHJvcHMiLCJPYmplY3QiLCJhc3NpZ24iLCJkZWZhdWx0UHJpbWl0aXZlUHJvcHMiLCJleHBvcnRzIl0sInNvdXJjZXMiOlsiLi4vLi4vLi4vLi4vc3JjL2VsZW1lbnRzL2ZpbHRlcnMvRmVDb252b2x2ZU1hdHJpeC50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7OztBQUNBLElBQUFBLEtBQUEsR0FBQUMsT0FBQTtBQUNBLElBQUFDLGdCQUFBLEdBQUFDLHNCQUFBLENBQUFGLE9BQUE7QUFBZ0QsU0FBQUUsdUJBQUFDLENBQUE7RUFBQSxPQUFBQSxDQUFBLElBQUFBLENBQUEsQ0FBQUMsVUFBQSxHQUFBRCxDQUFBO0lBQUFFLE9BQUEsRUFBQUY7RUFBQTtBQUFBO0FBQUEsSUFnQjNCRyxnQkFBZ0IsYUFBQUMscUJBQUE7RUFBQSxTQUFBRCxpQkFBQTtJQUFBLElBQUFFLGdCQUFBLENBQUFILE9BQUEsUUFBQUMsZ0JBQUE7SUFBQSxPQUFBRyxVQUFBLE9BQUFILGdCQUFBLEVBQUFJLFNBQUE7RUFBQTtFQUFBLElBQUFDLFVBQUEsQ0FBQU4sT0FBQSxFQUFBQyxnQkFBQSxFQUFBQyxxQkFBQTtFQUFBLFdBQUFLLGFBQUEsQ0FBQVAsT0FBQSxFQUFBQyxnQkFBQTtJQUFBTyxHQUFBO0lBQUFDLEtBQUEsRUFPbkMsU0FBQUMsTUFBTUEsQ0FBQSxFQUFHO01BQ1AsSUFBQWhCLEtBQUEsQ0FBQWlCLHVCQUF1QixFQUFDLENBQUM7TUFDekIsT0FBTyxJQUFJO0lBQ2I7RUFBQTtBQUFBLEVBVjRDZixnQkFBQSxDQUFBSSxPQUFlO0FBQUFZLGlCQUFBLEdBQXhDWCxnQkFBZ0I7QUFBaEJBLGdCQUFnQixDQUM1QlksV0FBVyxHQUFHLGtCQUFrQjtBQURwQlosZ0JBQWdCLENBRzVCYSxZQUFZLEdBQUFDLE1BQUEsQ0FBQUMsTUFBQSxLQUNkSixpQkFBQSxDQUFLSyxxQkFBQTtBQU9YQyxPQUFBLENBQUFsQixPQUFBLEdBQUFDLGdCQUFBIiwiaWdub3JlTGlzdCI6W119

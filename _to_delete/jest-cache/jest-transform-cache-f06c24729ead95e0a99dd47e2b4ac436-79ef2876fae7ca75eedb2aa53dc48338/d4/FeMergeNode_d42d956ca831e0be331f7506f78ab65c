@@ -1,0 +1,49 @@
+37107e8c053000d89da57e715e773bf0
+"use strict";
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _toConsumableArray2 = _interopRequireDefault2(require("@babel/runtime/helpers/toConsumableArray"));
+var _classCallCheck2 = _interopRequireDefault2(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault2(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault2(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault2(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault2(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _FilterPrimitive = _interopRequireDefault(require("./FilterPrimitive"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+var FeMergeNode = function (_FilterPrimitive$defa) {
+  function FeMergeNode() {
+    var _this;
+    (0, _classCallCheck2.default)(this, FeMergeNode);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, FeMergeNode, (0, _toConsumableArray2.default)(args));
+    _this.setNativeProps = function () {
+      var parent = _this.props.parent;
+      if (parent) {
+        parent.forceUpdate();
+      }
+    };
+    return _this;
+  }
+  (0, _inherits2.default)(FeMergeNode, _FilterPrimitive$defa);
+  return (0, _createClass2.default)(FeMergeNode, [{
+    key: "render",
+    value: function render() {
+      return null;
+    }
+  }]);
+}(_FilterPrimitive.default);
+FeMergeNode.displayName = 'FeMergeNode';
+exports.default = FeMergeNode;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfRmlsdGVyUHJpbWl0aXZlIiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsInJlcXVpcmUiLCJlIiwiX19lc01vZHVsZSIsImRlZmF1bHQiLCJGZU1lcmdlTm9kZSIsIl9GaWx0ZXJQcmltaXRpdmUkZGVmYSIsIl90aGlzIiwiX2NsYXNzQ2FsbENoZWNrMiIsIl9sZW4iLCJhcmd1bWVudHMiLCJsZW5ndGgiLCJhcmdzIiwiQXJyYXkiLCJfa2V5IiwiX2NhbGxTdXBlciIsIl90b0NvbnN1bWFibGVBcnJheTIiLCJzZXROYXRpdmVQcm9wcyIsInBhcmVudCIsInByb3BzIiwiZm9yY2VVcGRhdGUiLCJfaW5oZXJpdHMyIiwiX2NyZWF0ZUNsYXNzMiIsImtleSIsInZhbHVlIiwicmVuZGVyIiwiZGlzcGxheU5hbWUiLCJleHBvcnRzIl0sInNvdXJjZXMiOlsiLi4vLi4vLi4vLi4vc3JjL2VsZW1lbnRzL2ZpbHRlcnMvRmVNZXJnZU5vZGUudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7QUFDQSxJQUFBQSxnQkFBQSxHQUFBQyxzQkFBQSxDQUFBQyxPQUFBO0FBQWdELFNBQUFELHVCQUFBRSxDQUFBO0VBQUEsT0FBQUEsQ0FBQSxJQUFBQSxDQUFBLENBQUFDLFVBQUEsR0FBQUQsQ0FBQTtJQUFBRSxPQUFBLEVBQUFGO0VBQUE7QUFBQTtBQUFBLElBTzNCRyxXQUFXLGFBQUFDLHFCQUFBO0VBQUEsU0FBQUQsWUFBQTtJQUFBLElBQUFFLEtBQUE7SUFBQSxJQUFBQyxnQkFBQSxDQUFBSixPQUFBLFFBQUFDLFdBQUE7SUFBQSxTQUFBSSxJQUFBLEdBQUFDLFNBQUEsQ0FBQUMsTUFBQSxFQUFBQyxJQUFBLE9BQUFDLEtBQUEsQ0FBQUosSUFBQSxHQUFBSyxJQUFBLE1BQUFBLElBQUEsR0FBQUwsSUFBQSxFQUFBSyxJQUFBO01BQUFGLElBQUEsQ0FBQUUsSUFBQSxJQUFBSixTQUFBLENBQUFJLElBQUE7SUFBQTtJQUFBUCxLQUFBLEdBQUFRLFVBQUEsT0FBQVYsV0FBQSxNQUFBVyxtQkFBQSxDQUFBWixPQUFBLEVBQUFRLElBQUE7SUFBQUwsS0FBQSxDQUk5QlUsY0FBYyxHQUFHLFlBQU07TUFDckIsSUFBUUMsTUFBQSxHQUFXWCxLQUFBLENBQUtZLEtBQUssQ0FBckJELE1BQUE7TUFDUixJQUFJQSxNQUFNLEVBQUU7UUFDVkEsTUFBTSxDQUFDRSxXQUFXLENBQUMsQ0FBQztNQUN0QjtJQUNGLENBQUM7SUFBQSxPQUFBYixLQUFBO0VBQUE7RUFBQSxJQUFBYyxVQUFBLENBQUFqQixPQUFBLEVBQUFDLFdBQUEsRUFBQUMscUJBQUE7RUFBQSxXQUFBZ0IsYUFBQSxDQUFBbEIsT0FBQSxFQUFBQyxXQUFBO0lBQUFrQixHQUFBO0lBQUFDLEtBQUEsRUFFRCxTQUFBQyxNQUFNQSxDQUFBLEVBQUc7TUFDUCxPQUFPLElBQUk7SUFDYjtFQUFBO0FBQUEsRUFidUMxQixnQkFBQSxDQUFBSyxPQUFlO0FBQW5DQyxXQUFXLENBQ3ZCcUIsV0FBVyxHQUFHLGFBQWE7QUFhbkNDLE9BQUEsQ0FBQXZCLE9BQUEsR0FBQUMsV0FBQSIsImlnbm9yZUxpc3QiOltdfQ==

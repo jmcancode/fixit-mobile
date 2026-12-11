@@ -29,7 +29,7 @@ type Props = CompositeScreenProps<
   NativeStackScreenProps<AdminStackParamList>
 >;
 
-/** Mode, recent admin changes, the web console, appearance and the account. */
+/** Outreach, mode, recent admin changes, the web console, appearance and the account. */
 export function AdminMoreScreen({navigation}: Props) {
   const c = useColors();
   const {profile, signOut} = useAuth();
@@ -53,6 +53,16 @@ export function AdminMoreScreen({navigation}: Props) {
         />
       }>
       <AdminHead overline='Admin' title='More' sub={name} />
+
+      <Card padded={false} style={styles.group}>
+        <ListRow
+          icon='megaphone-outline'
+          label='Outreach'
+          value='Send a push'
+          onPress={() => navigation.navigate('AdminOutreach')}
+          last
+        />
+      </Card>
 
       <SectionHeader title='Open the app as' />
       <ModeSwitcher />

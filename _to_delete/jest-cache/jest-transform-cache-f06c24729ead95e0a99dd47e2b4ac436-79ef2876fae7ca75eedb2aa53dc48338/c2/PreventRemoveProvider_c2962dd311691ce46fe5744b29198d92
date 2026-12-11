@@ -1,0 +1,97 @@
+ec961ec680bc8a0d2d197620be631a21
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.PreventRemoveProvider = PreventRemoveProvider;
+var _toConsumableArray2 = _interopRequireDefault(require("@babel/runtime/helpers/toConsumableArray"));
+var _slicedToArray2 = _interopRequireDefault(require("@babel/runtime/helpers/slicedToArray"));
+var React = _interopRequireWildcard(require("react"));
+var _useLatestCallback = _interopRequireDefault(require("use-latest-callback"));
+var _NavigationHelpersContext = require("./NavigationHelpersContext.js");
+var _NavigationProvider = require("./NavigationProvider.js");
+var _PreventRemoveContext = require("./PreventRemoveContext.js");
+var _jsxRuntime = require("react/jsx-runtime");
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+var transformPreventedRoutes = function transformPreventedRoutes(preventedRoutesMap) {
+  var preventedRoutes = {};
+  for (var routeKey of preventedRoutesMap.values()) {
+    preventedRoutes[routeKey] = {
+      preventRemove: true
+    };
+  }
+  return preventedRoutes;
+};
+function PreventRemoveProvider(_ref) {
+  var children = _ref.children;
+  var parentId = React.useId();
+  var _React$useState = React.useState(function () {
+      return new Map();
+    }),
+    _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
+    preventedRoutesMap = _React$useState2[0],
+    setPreventedRoutesMap = _React$useState2[1];
+  var registry = React.useRef(new Map());
+  var navigation = React.useContext(_NavigationHelpersContext.NavigationHelpersContext);
+  var route = React.useContext(_NavigationProvider.NavigationRouteContext);
+  var preventRemoveContextValue = React.useContext(_PreventRemoveContext.PreventRemoveContext);
+  var setParentPrevented = preventRemoveContextValue == null ? void 0 : preventRemoveContextValue.setPreventRemove;
+  var notifyParentPrevented = preventRemoveContextValue == null ? void 0 : preventRemoveContextValue.notifyPreventRemove;
+  var setPreventRemove = (0, _useLatestCallback.default)(function (id, routeKey, preventRemove) {
+    if (preventRemove && navigation == null) {
+      throw new Error("Couldn't find a navigation object. This is likely a bug in the navigator.\n\nIf you're using a custom navigator, make sure that the navigator content is wrapped by the 'render' function returned by 'useNavigationBuilder'.");
+    }
+    if (preventRemove) {
+      registry.current.set(id, routeKey);
+    } else {
+      registry.current.delete(id);
+    }
+  });
+  var notifyPreventRemove = (0, _useLatestCallback.default)(function () {
+    setPreventedRoutesMap(function (prevPrevented) {
+      var nextPrevented = registry.current;
+      var hasChanged = prevPrevented.size !== nextPrevented.size || (0, _toConsumableArray2.default)(nextPrevented).some(function (_ref2) {
+        var _ref3 = (0, _slicedToArray2.default)(_ref2, 2),
+          id = _ref3[0],
+          routeKey = _ref3[1];
+        return prevPrevented.get(id) !== routeKey;
+      });
+      if (!hasChanged) {
+        return prevPrevented;
+      }
+      return new Map(nextPrevented);
+    });
+  });
+  React.useEffect(function () {
+    notifyPreventRemove();
+    notifyParentPrevented == null || notifyParentPrevented();
+    return function () {
+      notifyParentPrevented == null || notifyParentPrevented();
+    };
+  });
+  var isPrevented = preventedRoutesMap.size > 0;
+  React.useInsertionEffect(function () {
+    if ((route == null ? void 0 : route.key) !== undefined && setParentPrevented !== undefined) {
+      setParentPrevented(parentId, route.key, isPrevented);
+      return function () {
+        setParentPrevented(parentId, route.key, false);
+      };
+    }
+    return;
+  }, [parentId, isPrevented, route == null ? void 0 : route.key, setParentPrevented]);
+  var value = React.useMemo(function () {
+    return {
+      setPreventRemove: setPreventRemove,
+      notifyPreventRemove: notifyPreventRemove,
+      preventedRoutes: transformPreventedRoutes(preventedRoutesMap)
+    };
+  }, [setPreventRemove, notifyPreventRemove, preventedRoutesMap]);
+  return (0, _jsxRuntime.jsx)(_PreventRemoveContext.PreventRemoveContext.Provider, {
+    value: value,
+    children: children
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl91c2VMYXRlc3RDYWxsYmFjayIsIl9pbnRlcm9wUmVxdWlyZURlZmF1bHQiLCJfTmF2aWdhdGlvbkhlbHBlcnNDb250ZXh0IiwiX05hdmlnYXRpb25Qcm92aWRlciIsIl9QcmV2ZW50UmVtb3ZlQ29udGV4dCIsIl9qc3hSdW50aW1lIiwiY2FjaGUiLCJlIiwidCIsIl9fZXNNb2R1bGUiLCJyIiwiYyIsImEiLCJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsIm4iLCJfX3Byb3RvX18iLCJkZWZhdWx0IiwiV2Vha01hcCIsImhhcyIsImdldCIsInNldCIsImhhc093blByb3BlcnR5IiwiY2FsbCIsImdldE93blByb3BlcnR5RGVzY3JpcHRvciIsInRyYW5zZm9ybVByZXZlbnRlZFJvdXRlcyIsInByZXZlbnRlZFJvdXRlc01hcCIsInByZXZlbnRlZFJvdXRlcyIsInJvdXRlS2V5IiwidmFsdWVzIiwicHJldmVudFJlbW92ZSIsIlByZXZlbnRSZW1vdmVQcm92aWRlciIsImNoaWxkcmVuIiwiX3JlZiIsInBhcmVudElkIiwidXNlSWQiLCJfUmVhY3QkdXNlU3RhdGUiLCJ1c2VTdGF0ZSIsIk1hcCIsIl9SZWFjdCR1c2VTdGF0ZTIiLCJfc2xpY2VkVG9BcnJheTIiLCJzZXRQcmV2ZW50ZWRSb3V0ZXNNYXAiLCJyZWdpc3RyeSIsInVzZVJlZiIsIm5hdmlnYXRpb24iLCJ1c2VDb250ZXh0IiwiTmF2aWdhdGlvbkhlbHBlcnNDb250ZXh0Iiwicm91dGUiLCJOYXZpZ2F0aW9uUm91dGVDb250ZXh0IiwicHJldmVudFJlbW92ZUNvbnRleHRWYWx1ZSIsIlByZXZlbnRSZW1vdmVDb250ZXh0Iiwic2V0UGFyZW50UHJldmVudGVkIiwic2V0UHJldmVudFJlbW92ZSIsIm5vdGlmeVBhcmVudFByZXZlbnRlZCIsIm5vdGlmeVByZXZlbnRSZW1vdmUiLCJ1c2VMYXRlc3RDYWxsYmFjayIsImlkIiwiRXJyb3IiLCJjdXJyZW50IiwiZGVsZXRlIiwicHJldlByZXZlbnRlZCIsIm5leHRQcmV2ZW50ZWQiLCJoYXNDaGFuZ2VkIiwic2l6ZSIsIl90b0NvbnN1bWFibGVBcnJheTIiLCJzb21lIiwiX3JlZjIiLCJfcmVmMyIsInVzZUVmZmVjdCIsImlzUHJldmVudGVkIiwidXNlSW5zZXJ0aW9uRWZmZWN0Iiwia2V5IiwidW5kZWZpbmVkIiwidmFsdWUiLCJ1c2VNZW1vIiwiX2pzeCIsIlByb3ZpZGVyIl0sInNvdXJjZXMiOlsiLi4vLi4vc3JjL1ByZXZlbnRSZW1vdmVQcm92aWRlci50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7OztBQUFBLElBQUFBLEtBQUEsR0FBQUMsdUJBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFDLGtCQUFBLEdBQUFDLHNCQUFBLENBQUFGLE9BQUE7QUFFQSxJQUFBRyx5QkFBQSxHQUFBSCxPQUFBO0FBQ0EsSUFBQUksbUJBQUEsR0FBQUosT0FBQTtBQUNBLElBQUFLLHFCQUFBLEdBQUFMLE9BQUE7QUFHZ0MsSUFBQU0sV0FBQSxHQUFBTixPQUFBO0FBQUEsSUFBQU8sS0FBQTtBQUFBLFNBQUFSLHdCQUFBUyxDQUFBLEVBQUFDLENBQUEsU0FBQUEsQ0FBQSxJQUFBRCxDQUFBLElBQUFBLENBQUEsQ0FBQUUsVUFBQSxTQUFBRixDQUFBLE1BQUFHLENBQUEsRUFBQUMsQ0FBQSxFQUFBQyxDQUFBLEdBQUFDLE1BQUEsQ0FBQUMsY0FBQSxFQUFBQyxDQUFBLEtBQUFDLFNBQUEsUUFBQUMsT0FBQSxFQUFBVixDQUFBLFFBQUFNLE1BQUEsQ0FBQU4sQ0FBQSxNQUFBQSxDQUFBLFNBQUFRLENBQUEsTUFBQVQsS0FBQSx5QkFBQVksT0FBQSxLQUFBWixLQUFBLE9BQUFZLE9BQUEsS0FBQVosS0FBQSxRQUFBQSxLQUFBLENBQUFhLEdBQUEsQ0FBQVosQ0FBQSxVQUFBRCxLQUFBLENBQUFjLEdBQUEsQ0FBQWIsQ0FBQSxHQUFBRCxLQUFBLENBQUFlLEdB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

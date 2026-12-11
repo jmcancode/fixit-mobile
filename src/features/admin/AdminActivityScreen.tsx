@@ -44,6 +44,8 @@ export function describeAudit(a: AuditEntry): string {
       return 'canceled a request';
     case 'xtm.quote.status':
       return `moved a quote to ${String(d.after ?? '').replace('_', ' ')}`;
+    case 'outreach.send':
+      return `sent a push${d.title ? `: “${String(d.title)}”` : ''}`;
     default:
       return a.label;
   }

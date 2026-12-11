@@ -1,0 +1,15 @@
+8aae46540e5ead2d0a915f55bf1a84cc
+"use strict";
+'use client';
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _codegenNativeComponent = _interopRequireDefault(require("react-native/Libraries/Utilities/codegenNativeComponent"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+var _default = exports.default = (0, _codegenNativeComponent.default)('RNSBottomTabsScreen', {});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsImV4cG9ydHMiLCJ2YWx1ZSIsImRlZmF1bHQiLCJfY29kZWdlbk5hdGl2ZUNvbXBvbmVudCIsIl9pbnRlcm9wUmVxdWlyZURlZmF1bHQiLCJyZXF1aXJlIiwiZSIsIl9fZXNNb2R1bGUiLCJfZGVmYXVsdCJdLCJzb3VyY2VzIjpbIi4uLy4uLy4uLy4uL3NyYy9mYWJyaWMvYm90dG9tLXRhYnMvQm90dG9tVGFic1NjcmVlbk5hdGl2ZUNvbXBvbmVudC50cyJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6IjtBQUFBLFlBQVk7QUFFWkEsTUFBQSxDQUFBQyxjQUFBLENBQUFDLE9BQUE7RUFBQUMsS0FBQTtBQUFBO0FBQUFELE9BQUEsQ0FBQUUsT0FBQTtBQUNBLElBQUFDLHVCQUFBLEdBQUFDLHNCQUFBLENBQUFDLE9BQUE7QUFBNkYsU0FBQUQsdUJBQUFFLENBQUE7RUFBQSxPQUFBQSxDQUFBLElBQUFBLENBQUEsQ0FBQUMsVUFBQSxHQUFBRCxDQUFBO0lBQUFKLE9BQUEsRUFBQUk7RUFBQTtBQUFBO0FBbUI3RixJQUFBRSxRQUFBLEdBQUFSLE9BQUEsQ0FBQUUsT0FBQSxHQWlKZSxJQUFBQyx1QkFBQSxDQUFBRCxPQUFzQixFQUFjLHFCQUFxQixFQUFFLENBQUMsQ0FBQyxDQUFDIiwiaWdub3JlTGlzdCI6W119

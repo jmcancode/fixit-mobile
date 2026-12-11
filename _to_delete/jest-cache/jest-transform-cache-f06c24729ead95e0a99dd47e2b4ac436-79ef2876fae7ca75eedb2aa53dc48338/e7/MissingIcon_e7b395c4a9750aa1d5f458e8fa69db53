@@ -1,0 +1,28 @@
+dad66feef4c687ec8eb3389110e8e680
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.MissingIcon = MissingIcon;
+var _reactNative = require("react-native");
+var _Text = require("./Text.js");
+var _jsxRuntime = require("react/jsx-runtime");
+function MissingIcon(_ref) {
+  var color = _ref.color,
+    size = _ref.size,
+    style = _ref.style;
+  return (0, _jsxRuntime.jsx)(_Text.Text, {
+    style: [styles.icon, {
+      color: color,
+      fontSize: size
+    }, style],
+    children: "\u23F7"
+  });
+}
+var styles = _reactNative.StyleSheet.create({
+  icon: {
+    backgroundColor: 'transparent'
+  }
+});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3ROYXRpdmUiLCJyZXF1aXJlIiwiX1RleHQiLCJfanN4UnVudGltZSIsIk1pc3NpbmdJY29uIiwiY29sb3IiLCJfcmVmIiwic2l6ZSIsInN0eWxlIiwiX2pzeCIsIlRleHQiLCJzdHlsZXMiLCJpY29uIiwiZm9udFNpemUiLCJjaGlsZHJlbiIsIlN0eWxlU2hlZXQiLCJjcmVhdGUiLCJiYWNrZ3JvdW5kQ29sb3IiXSwic291cmNlcyI6WyIuLi8uLi9zcmMvTWlzc2luZ0ljb24udHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7QUFBQSxJQUFBQSxZQUFBLEdBQUFDLE9BQUE7QUFFQSxJQUFBQyxLQUFBLEdBQUFELE9BQUE7QUFBOEIsSUFBQUUsV0FBQSxHQUFBRixPQUFBO0FBUXZCLFNBQVNHLFdBQVdBLEtBQUEsRUFBZ0M7RUFBQSxJQUE3QkMsS0FBSyxHQUFBQyxJQUFBLENBQUxELEtBQUs7SUFBRUUsSUFBSSxHQUFBRCxJQUFBLENBQUpDLElBQUk7SUFBRUMsS0FBQSxHQUFBRixJQUFBLENBQUFFLEtBQUE7RUFDekMsT0FBTyxJQUFBQyxlQUFBLEVBQUNDLFVBQUk7SUFBQ0YsS0FBSyxFQUFFLENBQUNHLE1BQU0sQ0FBQ0MsSUFBSSxFQUFFO01BQUVQLEtBQUssRUFBTEEsS0FBSztNQUFFUSxRQUFRLEVBQUVOO0lBQUssQ0FBQyxFQUFFQyxLQUFLLENBQUU7SUFBQU0sUUFBQSxFQUFDO0VBQUMsQ0FBTSxDQUFDO0FBQy9FO0FBRUEsSUFBTUgsTUFBTSxHQUFHSSx1QkFBVSxDQUFDQyxNQUFNLENBQUM7RUFDL0JKLElBQUksRUFBRTtJQUNKSyxlQUFlLEVBQUU7RUFDbkI7QUFDRixDQUFDLENBQUMiLCJpZ25vcmVMaXN0IjpbXX0=

@@ -13,6 +13,7 @@ import {
   Card,
   DashboardSkeleton,
   EmptyState,
+  MemberBadge,
   Screen,
   SectionHeader,
   Segmented,
@@ -204,6 +205,7 @@ export function AdminTodayScreen({navigation}: Props) {
                   <Row
                     key={w.id}
                     title={w.title}
+                    badge={<MemberBadge member={w.member} compact />}
                     sub={[w.who, w.detail].filter(Boolean).join(' · ')}
                     right={
                       <Text variant='caption' muted>
@@ -251,6 +253,9 @@ export function AdminTodayScreen({navigation}: Props) {
                     <Row
                       key={r.id}
                       title={r.title}
+                      badge={
+                        <MemberBadge member={r.customer?.member} compact />
+                      }
                       sub={`${clock(r.scheduledStart, s.timezone)}${
                         r.scheduledEnd
                           ? ` to ${clock(r.scheduledEnd, s.timezone)}`
@@ -291,6 +296,7 @@ export function AdminTodayScreen({navigation}: Props) {
                   <Row
                     key={`${w.type}-${w.id}`}
                     title={w.title}
+                    badge={<MemberBadge member={w.member} compact />}
                     sub={[
                       w.who,
                       w.type === 'message' ? 'Message' : w.detail,

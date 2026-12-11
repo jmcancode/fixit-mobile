@@ -8,7 +8,9 @@ import Icon from '@react-native-vector-icons/ionicons';
 import {useColors} from '@/theme';
 import {TechJobsScreen} from '@/features/technician/TechJobsScreen';
 import {TechJobDetailScreen} from '@/features/technician/TechJobDetailScreen';
+import {TechStartScreen} from '@/features/technician/TechStartScreen';
 import {TechCompleteScreen} from '@/features/technician/TechCompleteScreen';
+import {TechDocumentScreen} from '@/features/technician/TechDocumentScreen';
 import {AccountScreen} from '@/features/shared/AccountScreen';
 import {EditProfileScreen} from '@/features/shared/EditProfileScreen';
 import {DeleteAccountScreen} from '@/features/shared/DeleteAccountScreen';
@@ -78,9 +80,21 @@ export function TechnicianNavigator() {
         options={{title: 'Job'}}
       />
       <Stack.Screen
+        name='TechStart'
+        component={TechStartScreen}
+        options={{title: 'Start the visit'}}
+      />
+      <Stack.Screen
         name='TechComplete'
         component={TechCompleteScreen}
-        options={{title: 'Visit report'}}
+        options={{title: 'Finish the report'}}
+      />
+      <Stack.Screen
+        name='TechDocument'
+        component={TechDocumentScreen}
+        options={({route}) => ({
+          title: route.params.kind === 'quote' ? 'Quote' : 'Invoice',
+        })}
       />
       <Stack.Screen
         name='EditProfile'

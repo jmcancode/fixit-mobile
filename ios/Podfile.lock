@@ -2532,7 +2532,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - RNScreens (4.16.0):
+  - RNScreens (4.18.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -2560,10 +2560,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNScreens/common (= 4.16.0)
+    - RNScreens/common (= 4.18.0)
     - SocketRocket
     - Yoga
-  - RNScreens/common (4.16.0):
+  - RNScreens/common (4.18.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -3148,7 +3148,7 @@ SPEC CHECKSUMS:
   RNGoogleSignin: b2fe6d4a168fec4a7cecb796b240a55ec6621849
   RNPermissions: 3f45af0ae0c9bdfba91e92dead34460e0620fc97
   RNReactNativeHapticFeedback: cd3ef2cbe21e569345a6f0e487d54c8b0d2a9607
-  RNScreens: 8132b09d1edf29ba411894b19bb05f25277b2c64
+  RNScreens: 3a4adfb50193d3353332caff8a186d67db75e367
   RNSVG: ce8672dee470e1af3fbdaf1351d36d15e89b3d92
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   stripe-react-native: 5a0b3f890dbf9caa2bdb0c92c2fc99f6f0917679

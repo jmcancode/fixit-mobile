@@ -11,6 +11,7 @@ import {ago, QUOTE_STATUSES, quoteLabel} from '@/lib/adminFormat';
 import {
   Chip,
   EmptyState,
+  MemberBadge,
   RowsSkeleton,
   Screen,
   Segmented,
@@ -159,7 +160,16 @@ function Quotes({onOpen}: {onOpen: (id: string) => void}) {
       renderItem={({item: q, index}) => (
         <Row
           title={q.title || q.serviceType || 'Quote request'}
-          sub={[q.name, q.serviceType, q.budget, ago(q.createdAt)]
+          badge={<MemberBadge member={q.member} compact />}
+          sub={[
+            q.name,
+            q.visit?.when
+              ? `Visit ${q.visit.when}${
+                  q.visit.techName ? ` with ${q.visit.techName}` : ''
+                }`
+              : q.serviceType,
+            ago(q.createdAt),
+          ]
             .filter(Boolean)
             .join(' · ')}
           right={
@@ -220,6 +230,7 @@ function Messages({onOpen}: {onOpen: (m: XtmMessage) => void}) {
       renderItem={({item: m, index}) => (
         <Row
           title={m.name ?? 'Unknown sender'}
+          badge={<MemberBadge member={m.member} compact />}
           sub={[m.service, m.preview].filter(Boolean).join(' · ')}
           right={
             <Pill

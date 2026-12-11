@@ -1,0 +1,19 @@
+778729c09311bd842cb0a90e51c80c59
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.bottomTabsDebugLog = bottomTabsDebugLog;
+exports.internalEnableDetailedBottomTabsLogging = internalEnableDetailedBottomTabsLogging;
+var isDetailedLoggingEnabled = false;
+function bottomTabsDebugLog() {
+  if (isDetailedLoggingEnabled) {
+    var _console;
+    (_console = console).log.apply(_console, arguments);
+  }
+}
+function internalEnableDetailedBottomTabsLogging() {
+  isDetailedLoggingEnabled = true;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJpc0RldGFpbGVkTG9nZ2luZ0VuYWJsZWQiLCJib3R0b21UYWJzRGVidWdMb2ciLCJfY29uc29sZSIsImNvbnNvbGUiLCJsb2ciLCJhcHBseSIsImFyZ3VtZW50cyIsImludGVybmFsRW5hYmxlRGV0YWlsZWRCb3R0b21UYWJzTG9nZ2luZyJdLCJzb3VyY2VzIjpbIi4uLy4uLy4uL3NyYy9wcml2YXRlL2xvZ2dpbmcudHMiXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7QUFBQSxJQUFJQSx3QkFBd0IsR0FBRyxLQUFLO0FBRTdCLFNBQVNDLGtCQUFrQkEsQ0FBQSxFQUVoQztFQUNBLElBQUlELHdCQUF3QixFQUFFO0lBQUEsSUFBQUUsUUFBQTtJQUM1QixDQUFBQyxRQUFBLEdBQUFBLE9BQU8sRUFBQ0MsR0FBRyxDQUFBQyxLQUFBLENBQUFILFFBQUEsRUFBQUksU0FBUSxDQUFDO0VBQ3RCO0FBQ0Y7QUFFTyxTQUFTQyx1Q0FBdUNBLENBQUEsRUFBRztFQUN4RFAsd0JBQXdCLEdBQUcsSUFBSTtBQUNqQyIsImlnbm9yZUxpc3QiOltdfQ==

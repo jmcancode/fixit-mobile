@@ -6,11 +6,13 @@ import {useAuth} from '@/lib/auth';
 import {getItem, setItem, StorageKeys} from '@/lib/storage';
 import {restoreAppearance} from '@/lib/appearance';
 import {usePushToken} from '@/hooks/usePushToken';
+import {usePushRouting} from '@/hooks/usePushRouting';
 import {useDeviceSync} from '@/hooks/useDeviceSync';
 import {SplashOverlay} from '@/components/splash/SplashOverlay';
 import {OnboardingScreen} from '@/features/onboarding/OnboardingScreen';
 import {AppUpdateGate} from '@/features/update/AppUpdate';
 import {navThemeFor} from './navTheme';
+import {navigationRef} from './navigationRef';
 import {AuthNavigator} from './AuthNavigator';
 import {CustomerNavigator} from './CustomerNavigator';
 import {TechnicianNavigator} from './TechnicianNavigator';
@@ -31,7 +33,9 @@ export function RootNavigator() {
   const [splash, setSplash] = useState(true);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const [themed, setThemed] = useState(false);
+  const [navReady, setNavReady] = useState(false);
   usePushToken();
+  usePushRouting(navReady);
   useDeviceSync();
 
   useEffect(() => {
@@ -57,7 +61,10 @@ export function RootNavigator() {
       {!ready ? null : !onboarded ? (
         <OnboardingScreen onDone={finishOnboarding} />
       ) : (
-        <NavigationContainer theme={navThemeFor(c, dark)}>
+        <NavigationContainer
+          ref={navigationRef}
+          onReady={() => setNavReady(true)}
+          theme={navThemeFor(c, dark)}>
           {!user ? (
             // Guests check eligibility and see plans without an account (App
             // Review 5.1.1(v)). Requests and Account ask them to sign in.

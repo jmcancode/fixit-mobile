@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useId, useState} from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,11 +8,12 @@ import {
   ViewStyle,
 } from 'react-native';
 import Icon from '@react-native-vector-icons/ionicons';
-import {radius, spacing, TAP, useColors} from '@/theme';
+import Svg, {Defs, LinearGradient, Rect, Stop} from 'react-native-svg';
+import {palette, radius, spacing, TAP, useColors} from '@/theme';
 import {haptic} from '@/lib/haptics';
 import {Text} from './Text';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'onInk';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'onInk' | 'cta';
 type Size = 'sm' | 'md' | 'lg';
 
 interface ButtonProps {
@@ -30,6 +31,15 @@ interface ButtonProps {
 }
 
 const HEIGHT: Record<Size, number> = {sm: 40, md: TAP, lg: 54};
+
+/**
+ * The `cta` gradient: steel at its deepest to a brighter steel, the same in
+ * light and dark. Both ends keep white text above 4.5:1 (WCAG AA), so the
+ * label reads at every point. Use it for the one action a screen is asking
+ * for (an empty state's way forward), never for several on one screen.
+ */
+const CTA_FROM = palette.steelHover; // #2b4060
+const CTA_TO = '#5276ad';
 
 export function Button({
   label,
@@ -76,8 +86,24 @@ export function Button({
       border: 'rgba(255,255,255,0.22)',
       pressed: 'rgba(255,255,255,0.08)',
     },
+    // The gradient is drawn under the label; see CTA_FROM.
+    // A solid base under it gives Android's elevation something to cast from.
+    cta: {
+      fg: c.onBrand,
+      bg: CTA_FROM,
+      border: 'transparent',
+      pressed: CTA_FROM,
+    },
   };
   const v = look[variant];
+  const cta = variant === 'cta';
+  // The pill's measured size. The gradient is drawn at these exact numbers,
+  // never at '100%': Yoga resolves a percentage size on an absolute child
+  // against the parent's padded inner box (so a full-width pill drew short),
+  // or against the available width when the pill hugs its label (so it ran
+  // off the edge). Until the first layout the solid base shows instead.
+  const [box, setBox] = useState<{width: number; height: number} | null>(null);
+  const gradientId = `cta${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
   return (
     <Pressable
@@ -91,6 +117,18 @@ export function Button({
         haptic('impactLight');
         onPress?.();
       }}
+      onLayout={
+        cta
+          ? (e) => {
+              const {width, height} = e.nativeEvent.layout;
+              setBox((prev) =>
+                prev && prev.width === width && prev.height === height
+                  ? prev
+                  : {width, height},
+              );
+            }
+          : undefined
+      }
       style={({pressed}) => [
         styles.base,
         {
@@ -100,9 +138,35 @@ export function Button({
           borderColor: v.border,
         },
         fullWidth ? styles.fullWidth : styles.autoWidth,
+        cta && styles.ctaBase,
+        cta && !isDisabled && styles.ctaGlow,
+        cta && pressed && !isDisabled && styles.ctaPressed,
         isDisabled && styles.disabled,
         style,
       ]}>
+      {cta && box ? (
+        <Svg
+          style={styles.gradient}
+          width={box.width}
+          height={box.height}
+          pointerEvents='none'>
+          <Defs>
+            <LinearGradient id={gradientId} x1='0' y1='0' x2='1' y2='1'>
+              <Stop offset='0' stopColor={CTA_FROM} />
+              <Stop offset='1' stopColor={CTA_TO} />
+            </LinearGradient>
+          </Defs>
+          <Rect
+            x={0}
+            y={0}
+            width={box.width}
+            height={box.height}
+            rx={box.height / 2}
+            ry={box.height / 2}
+            fill={`url(#${gradientId})`}
+          />
+        </Svg>
+      ) : null}
       {loading ? (
         <ActivityIndicator color={v.fg} />
       ) : (
@@ -134,4 +198,16 @@ const styles = StyleSheet.create({
   fullWidth: {alignSelf: 'stretch'},
   autoWidth: {alignSelf: 'flex-start'},
   disabled: {opacity: 0.5},
+  // A soft steel glow under the gradient, so the one call to action lifts
+  // off the page (Von Restorff).
+  ctaBase: {borderWidth: 0},
+  gradient: {position: 'absolute', top: 0, left: 0},
+  ctaGlow: {
+    shadowColor: palette.steel,
+    shadowOffset: {width: 0, height: 8},
+    shadowOpacity: 0.4,
+    shadowRadius: 16,
+    elevation: 6,
+  },
+  ctaPressed: {opacity: 0.88, transform: [{scale: 0.98}]},
 });

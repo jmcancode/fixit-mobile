@@ -1,0 +1,263 @@
+3a461c359f32ca4cb5e564e374511ec7
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+var _exportNames = {
+  enableScreens: true,
+  enableFreeze: true,
+  screensEnabled: true,
+  freezeEnabled: true,
+  Screen: true,
+  InnerScreen: true,
+  ScreenContext: true,
+  ScreenStackHeaderConfig: true,
+  ScreenStackHeaderSubview: true,
+  ScreenStackHeaderLeftView: true,
+  ScreenStackHeaderCenterView: true,
+  ScreenStackHeaderRightView: true,
+  ScreenStackHeaderBackButtonImage: true,
+  ScreenStackHeaderSearchBarView: true,
+  SearchBar: true,
+  ScreenContainer: true,
+  ScreenStack: true,
+  ScreenStackItem: true,
+  FullWindowOverlay: true,
+  ScreenFooter: true,
+  ScreenContentWrapper: true,
+  isSearchBarAvailableForCurrentPlatform: true,
+  executeNativeBackPress: true,
+  compatibilityFlags: true,
+  featureFlags: true,
+  useTransitionProgress: true,
+  BottomTabs: true,
+  BottomTabsScreen: true
+};
+Object.defineProperty(exports, "BottomTabs", {
+  enumerable: true,
+  get: function get() {
+    return _BottomTabs.default;
+  }
+});
+Object.defineProperty(exports, "BottomTabsScreen", {
+  enumerable: true,
+  get: function get() {
+    return _BottomTabsScreen.default;
+  }
+});
+Object.defineProperty(exports, "FullWindowOverlay", {
+  enumerable: true,
+  get: function get() {
+    return _FullWindowOverlay.default;
+  }
+});
+Object.defineProperty(exports, "InnerScreen", {
+  enumerable: true,
+  get: function get() {
+    return _Screen.InnerScreen;
+  }
+});
+Object.defineProperty(exports, "Screen", {
+  enumerable: true,
+  get: function get() {
+    return _Screen.default;
+  }
+});
+Object.defineProperty(exports, "ScreenContainer", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenContainer.default;
+  }
+});
+Object.defineProperty(exports, "ScreenContentWrapper", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenContentWrapper.default;
+  }
+});
+Object.defineProperty(exports, "ScreenContext", {
+  enumerable: true,
+  get: function get() {
+    return _Screen.ScreenContext;
+  }
+});
+Object.defineProperty(exports, "ScreenFooter", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenFooter.default;
+  }
+});
+Object.defineProperty(exports, "ScreenStack", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStack.default;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderBackButtonImage", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderBackButtonImage;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderCenterView", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderCenterView;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderConfig", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderConfig;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderLeftView", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderLeftView;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderRightView", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderRightView;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderSearchBarView", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderSearchBarView;
+  }
+});
+Object.defineProperty(exports, "ScreenStackHeaderSubview", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackHeaderConfig.ScreenStackHeaderSubview;
+  }
+});
+Object.defineProperty(exports, "ScreenStackItem", {
+  enumerable: true,
+  get: function get() {
+    return _ScreenStackItem.default;
+  }
+});
+Object.defineProperty(exports, "SearchBar", {
+  enumerable: true,
+  get: function get() {
+    return _SearchBar.default;
+  }
+});
+Object.defineProperty(exports, "compatibilityFlags", {
+  enumerable: true,
+  get: function get() {
+    return _flags.compatibilityFlags;
+  }
+});
+Object.defineProperty(exports, "enableFreeze", {
+  enumerable: true,
+  get: function get() {
+    return _core.enableFreeze;
+  }
+});
+Object.defineProperty(exports, "enableScreens", {
+  enumerable: true,
+  get: function get() {
+    return _core.enableScreens;
+  }
+});
+Object.defineProperty(exports, "executeNativeBackPress", {
+  enumerable: true,
+  get: function get() {
+    return _utils.executeNativeBackPress;
+  }
+});
+Object.defineProperty(exports, "featureFlags", {
+  enumerable: true,
+  get: function get() {
+    return _flags.featureFlags;
+  }
+});
+Object.defineProperty(exports, "freezeEnabled", {
+  enumerable: true,
+  get: function get() {
+    return _core.freezeEnabled;
+  }
+});
+Object.defineProperty(exports, "isSearchBarAvailableForCurrentPlatform", {
+  enumerable: true,
+  get: function get() {
+    return _utils.isSearchBarAvailableForCurrentPlatform;
+  }
+});
+Object.defineProperty(exports, "screensEnabled", {
+  enumerable: true,
+  get: function get() {
+    return _core.screensEnabled;
+  }
+});
+Object.defineProperty(exports, "useTransitionProgress", {
+  enumerable: true,
+  get: function get() {
+    return _useTransitionProgress.default;
+  }
+});
+require("./fabric/NativeScreensModule");
+var _types = require("./types");
+Object.keys(_types).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
+  if (key in exports && exports[key] === _types[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _types[key];
+    }
+  });
+});
+var _core = require("./core");
+var _Screen = _interopRequireWildcard(require("./components/Screen"));
+var _ScreenStackHeaderConfig = require("./components/ScreenStackHeaderConfig");
+var _SearchBar = _interopRequireDefault(require("./components/SearchBar"));
+var _ScreenContainer = _interopRequireDefault(require("./components/ScreenContainer"));
+var _ScreenStack = _interopRequireDefault(require("./components/ScreenStack"));
+var _ScreenStackItem = _interopRequireDefault(require("./components/ScreenStackItem"));
+var _FullWindowOverlay = _interopRequireDefault(require("./components/FullWindowOverlay"));
+var _ScreenFooter = _interopRequireDefault(require("./components/ScreenFooter"));
+var _ScreenContentWrapper = _interopRequireDefault(require("./components/ScreenContentWrapper"));
+var _utils = require("./utils");
+var _flags = require("./flags");
+var _useTransitionProgress = _interopRequireDefault(require("./useTransitionProgress"));
+var _BottomTabs = _interopRequireDefault(require("./components/bottom-tabs/BottomTabs"));
+var _BottomTabsScreen = _interopRequireDefault(require("./components/bottom-tabs/BottomTabsScreen"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+function _getRequireWildcardCache(e) {
+  if ("function" != typeof WeakMap) return null;
+  var r = new WeakMap(),
+    t = new WeakMap();
+  return (_getRequireWildcardCache = function _getRequireWildcardCache(e) {
+    return e ? t : r;
+  })(e);
+}
+function _interopRequireWildcard(e, r) {
+  if (!r && e && e.__esModule) return e;
+  if (null === e || "object" != typeof e && "function" != typeof e) return {
+    default: e
+  };
+  var t = _getRequireWildcardCache(r);
+  if (t && t.has(e)) return t.get(e);
+  var n = {
+      __proto__: null
+    },
+    a = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) {
+    var i = a ? Object.getOwnPropertyDescriptor(e, u) : null;
+    i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u];
+  }
+  return n.default = e, t && t.set(e, n), n;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJyZXF1aXJlIiwiX3R5cGVzIiwiT2JqZWN0Iiwia2V5cyIsImZvckVhY2giLCJrZXkiLCJwcm90b3R5cGUiLCJoYXNPd25Qcm9wZXJ0eSIsImNhbGwiLCJfZXhwb3J0TmFtZXMiLCJleHBvcnRzIiwiZGVmaW5lUHJvcGVydHkiLCJlbnVtZXJhYmxlIiwiZ2V0IiwiX2NvcmUiLCJfU2NyZWVuIiwiX2ludGVyb3BSZXF1aXJlV2lsZGNhcmQiLCJfU2NyZWVuU3RhY2tIZWFkZXJDb25maWciLCJfU2VhcmNoQmFyIiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsIl9TY3JlZW5Db250YWluZXIiLCJfU2NyZWVuU3RhY2siLCJfU2NyZWVuU3RhY2tJdGVtIiwiX0Z1bGxXaW5kb3dPdmVybGF5IiwiX1NjcmVlbkZvb3RlciIsIl9TY3JlZW5Db250ZW50V3JhcHBlciIsIl91dGlscyIsIl9mbGFncyIsIl91c2VUcmFuc2l0aW9uUHJvZ3Jlc3MiLCJfQm90dG9tVGFicyIsIl9Cb3R0b21UYWJzU2NyZWVuIiwiZSIsIl9fZXNNb2R1bGUiLCJkZWZhdWx0IiwiX2dldFJlcXVpcmVXaWxkY2FyZENhY2hlIiwiV2Vha01hcCIsInIiLCJ0IiwiaGFzIiwibiIsIl9fcHJvdG9fXyIsImEiLCJnZXRPd25Qcm9wZXJ0eURlc2NyaXB0b3IiLCJ1IiwiaSIsInNldCJdLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9pbmRleC50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBRUFBLE9BQUE7QUFFQSxJQUFBQyxNQUFBLEdBQUFELE9BQUE7QUFBQUUsTUFBQSxDQUFBQyxJQUFBLENBQUFGLE1BQUEsRUFBQUcsT0FBQSxXQUFBQyxHQUFBO0VBQUEsSUFBQUEsR0FBQSxrQkFBQUEsR0FBQTtFQUFBLElBQUFILE1BQUEsQ0FBQUksU0FBQSxDQUFBQyxjQUFBLENBQUFDLElBQUEsQ0FBQUMsWUFBQSxFQUFBSixHQUFBO0VBQUEsSUFBQUEsR0FBQSxJQUFBSyxPQUFBLElBQUFBLE9BQUEsQ0FBQUwsR0FBQSxNQUFBSixNQUFBLENBQUFJLEdBQUE7RUFBQUgsTUFBQSxDQUFBUyxjQUFBLENBQUFELE9BQUEsRUFBQUwsR0FBQTtJQUFBTyxVQUFBO0lBQUFDLEdBQUEsV0FBQUEsSUFBQTtNQUFBLE9BQUFaLE1BQUEsQ0FBQUksR0FBQTtJQUFBO0VBQUE7QUFBQTtBQUtBLElBQUFTLEtBQUEsR0FBQWQsT0FBQTtBQVVBLElBQUFlLE9BQUEsR0FBQUMsdUJBQUEsQ0FBQWhCLE9BQUE7QUFNQSxJQUFBaUIsd0JBQUEsR0FBQWpCLE9BQUE7QUFVQSxJQUFBa0IsVUFBQSxHQUFBQyxzQkFBQSxDQUFBbkIsT0FBQTtBQUNBLElBQUFvQixnQkFBQSxHQUFBRCxzQkFBQSxDQUFBbkIsT0FBQTtBQUNBLElBQUFxQixZQUFBLEdBQUFGLHNCQUFBLENBQUFuQixPQUFBO0FBQ0EsSUFBQXNCLGdCQUFBLEdBQUFILHNCQUFBLENBQUFuQixPQUFBO0FBQ0EsSUFBQXVCLGtCQUFBLEdBQUFKLHNCQUFBLENBQUFuQixPQUFBO0FBQ0EsSUFBQXdCLGFBQUEsR0FBQUwsc0JBQUEsQ0FBQW5CLE9BQUE7QUFDQSxJQUFBeUIscUJBQUEsR0FBQU4sc0JBQUEsQ0FBQW5CLE9BQUE7QUFLQSxJQUFBMEIsTUFBQSxHQUFBMUIsT0FBQTtBQVFBLElBQUEyQixNQUFBLEdBQUEzQixPQUFBO0FBS0EsSUFBQTRCLHNCQUFBLEdBQUFULHNCQUFBLENBQUFuQixPQUFBO0FBS0EsSUFBQTZCLFdBQUEsR0FBQVYsc0JBQUEsQ0FBQW5CLE9BQUE7QUFDQSxJQUFBOEIsaUJBQUEsR0FBQVgsc0JBQUEsQ0FBQW5CLE9BQUE7QUFBd0YsU0FBQW1CLHVCQUFBWSxDQUFBO0VBQUEsT0FBQUEsQ0FBQSxJQUFBQSxDQUFBLENBQUFDLFVBQUEsR0FBQUQsQ0FBQTtJQUFBRSxPQUFBLEVBQUFGO0VBQUE7QUFBQTtBQUFBLFNBQUFHLHlCQUFBSCxDQUFBO0VBQUEseUJBQUFJLE9BQUE7RUFBQSxJQUFBQyxDQUFBLE9BQUFELE9BQUE7SUFBQUUsQ0FBQSxPQUFBRixPQUFBO0VBQUEsUUFBQUQsd0JBQUEsWUFBQUEseUJBQUFILENBQUE7SUFBQSxPQUFBQSxDQUFBLEdBQUFNLENBQUEsR0FBQUQsQ0FBQTtFQUFBLEdBQUFMLENBQUE7QUFBQTtBQUFBLFNBQUFmLHdCQUFBZSxDQUFBLEVBQUFLLENBQUE7RUFBQSxLQUFBQSxDQUFBLElBQUFMLENBQUEsSUFBQUEsQ0FBQSxDQUFBQyxVQUFBLFNBQUFELENBQUE7RUFBQSxhQUFBQSxDQUFBLHVCQUFBQSxDQUFBLHlCQUFBQSxDQUFBO0lBQUFFLE9BQUEsRUFBQUY7RUFBQTtFQUFBLElBQUFNLENBQUEsR0FBQUgsd0JBQUEsQ0FBQUUsQ0FBQTtFQUFBLElBQUFDLENBQUEsSUFBQUEsQ0FBQSxDQUFBQyxHQUFBLENBQUFQLENBQUEsVUFBQU0sQ0FBQSxDQUFBeEIsR0FBQSxDQUFBa0IsQ0FBQTtFQUFBLElBQUFRLENBQUE7TUFBQUMsU0FBQTtJQUFBO0lBQUFDLENBQUEsR0FBQXZDLE1BQUEsQ0FBQVMsY0FBQSxJQUFBVCxNQUFBLENBQUF3Qyx3QkFBQTtFQUFBLFNBQUFDLENBQUEsSUFBQVosQ0FBQSxvQkFBQVksQ0FBQSxPQUFBcEMsY0FBQSxDQUFBQyxJQUFBLENBQUF1QixDQUFBLEVBQUFZLENBQUE7SUFBQSxJQUFBQyxDQUFBLEdBQUFILENBQUEsR0FBQXZDLE1BQUEsQ0FBQXdDLHdCQUFBLENBQUFYLENBQUEsRUFBQVksQ0FBQTtJQUFBQyxDQUFBLEtBQUFBLENBQUEsQ0FBQS9CLEdBQUEsSUFBQStCLENBQUEsQ0FBQUMsR0FBQSxJQUFBM0MsTUFBQSxDQUFBUyxjQUFBLENBQUE0QixDQUFBLEVBQUFJLENBQUEsRUFBQUMsQ0FBQSxJQUFBTCxDQUFBLENBQUFJLENBQUEsSUFBQVosQ0FBQSxDQUFBWSxDQUFBO0VBQUE7RUFBQSxPQUFBSixDQUFBLENBQUFOLE9BQUEsR0FBQUYsQ0FBQSxFQUFBTSxDQUFBLElBQUFBLENBQUEsQ0FBQVEsR0FBQSxDQUFBZCxDQUFBLEVBQUFRLENBQUEsR0FBQUEsQ0FBQTtBQUFBIiwiaWdub3JlTGlzdCI6W119

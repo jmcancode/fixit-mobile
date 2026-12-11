@@ -77,7 +77,8 @@ this account has, and the choice is remembered on the device:
   xtm-construction.com's console uses. Account also shows an **Admin
   dashboard** card that opens it. Tabs: Today (what's waiting across both
   businesses, today's visits), Schedule (crew openings and booked visits by
-  day), Fix It (requests and booking a visit; members from Stripe), XTM
+  day), Fix It (requests and booking a visit; members from Stripe, each
+  opening a member screen: contact, plan, home, requests, phones), XTM
   (quote requests and statuses; messages and replies), More (mode, admin log,
   links to the web console, sign out).
 

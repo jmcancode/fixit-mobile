@@ -1,0 +1,5 @@
+0efb5806afbdfc9fc8ddde4b2b037488
+module.exports = {
+      testUri:
+        "../../../src/assets/splash/subtitle.png"
+    };

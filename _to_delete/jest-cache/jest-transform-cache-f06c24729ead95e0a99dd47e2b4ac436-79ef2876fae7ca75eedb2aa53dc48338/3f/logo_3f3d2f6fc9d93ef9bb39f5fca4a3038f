@@ -1,0 +1,5 @@
+7e014a3868aa6fba81937f56e9360967
+module.exports = {
+      testUri:
+        "../../../assets/bootsplash/logo.png"
+    };

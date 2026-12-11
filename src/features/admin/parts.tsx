@@ -3,6 +3,7 @@ import {Pressable, StyleSheet, View} from 'react-native';
 import Icon from '@react-native-vector-icons/ionicons';
 import {radius, spacing, TAP, useColors} from '@/theme';
 import {Text} from '@/components/ui';
+import type {MemberStatus} from '@/types/models';
 
 /** Admin mode header: overline, title, optional line under it. */
 export function AdminHead({
@@ -94,6 +95,14 @@ export function Biz({business}: {business: 'fix' | 'xtm'}) {
 
 export type Tone = 'ok' | 'warn' | 'info' | 'muted' | 'danger';
 
+/** Pill colors for a member's Stripe status. Anything else is muted. */
+export const MEMBER_TONE: Partial<Record<MemberStatus, Tone>> = {
+  active: 'ok',
+  trialing: 'ok',
+  past_due: 'warn',
+  unpaid: 'danger',
+};
+
 export function Pill({label, tone = 'muted'}: {label: string; tone?: Tone}) {
   const c = useColors();
   const t = {
@@ -112,10 +121,14 @@ export function Pill({label, tone = 'muted'}: {label: string; tone?: Tone}) {
   );
 }
 
-/** One row in an admin list: title, a line under it, something on the right. */
+/**
+ * One row in an admin list: title, a line under it, something on the right.
+ * `badge` sits after the title (the member badge).
+ */
 export function Row({
   title,
   sub,
+  badge,
   right,
   onPress,
   last,
@@ -123,6 +136,7 @@ export function Row({
 }: {
   title: string;
   sub?: string;
+  badge?: React.ReactNode;
   right?: React.ReactNode;
   onPress?: () => void;
   last?: boolean;
@@ -144,9 +158,18 @@ export function Row({
         pressed && styles.pressed,
       ]}>
       <View style={styles.flex}>
-        <Text variant='bodyStrong' numberOfLines={1}>
-          {title}
-        </Text>
+        {badge ? (
+          <View style={styles.titleLine}>
+            <Text variant='bodyStrong' numberOfLines={1} style={styles.shrink}>
+              {title}
+            </Text>
+            {badge}
+          </View>
+        ) : (
+          <Text variant='bodyStrong' numberOfLines={1}>
+            {title}
+          </Text>
+        )}
         {sub ? (
           <Text variant='small' muted numberOfLines={2}>
             {sub}
@@ -208,6 +231,8 @@ export function Option({
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
+  shrink: {flexShrink: 1},
+  titleLine: {flexDirection: 'row', alignItems: 'center', gap: spacing.sm},
   head: {
     flexDirection: 'row',
     alignItems: 'flex-start',

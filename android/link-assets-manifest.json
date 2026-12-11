@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/MrsSaintDelafield-OFL.txt",
+      "sha1": "7f7e26b5797e41774f4cbbce71415d3ab049fc3d"
+    },
+    {
+      "path": "src/assets/fonts/MrsSaintDelafield-Regular.ttf",
+      "sha1": "45e20374e236e61c846fdaed28a59b4b9793bd29"
+    }
+  ]
+}

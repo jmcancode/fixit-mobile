@@ -1,0 +1,37 @@
+b992d33522fc7e07d51fe8287a96ffbb
+"use strict";
+'use client';
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _objectWithoutProperties2 = _interopRequireDefault2(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _excluded = ["enabled", "hasTwoStates"];
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _reactNative = require("react-native");
+var _react = _interopRequireDefault(require("react"));
+var _core = require("../core");
+var _ScreenContainerNativeComponent = _interopRequireDefault(require("../fabric/ScreenContainerNativeComponent"));
+var _ScreenNavigationContainerNativeComponent = _interopRequireDefault(require("../fabric/ScreenNavigationContainerNativeComponent"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+function ScreenContainer(props) {
+  var _props$enabled = props.enabled,
+    enabled = _props$enabled === void 0 ? (0, _core.screensEnabled)() : _props$enabled,
+    hasTwoStates = props.hasTwoStates,
+    rest = (0, _objectWithoutProperties2.default)(props, _excluded);
+  if (enabled && _core.isNativePlatformSupported) {
+    if (hasTwoStates) {
+      var ScreenNavigationContainer = _reactNative.Platform.OS === 'ios' ? _ScreenNavigationContainerNativeComponent.default : _ScreenContainerNativeComponent.default;
+      return _react.default.createElement(ScreenNavigationContainer, rest);
+    }
+    return _react.default.createElement(_ScreenContainerNativeComponent.default, rest);
+  }
+  return _react.default.createElement(_reactNative.View, rest);
+}
+var _default = exports.default = ScreenContainer;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0MiIsInJlcXVpcmUiLCJfb2JqZWN0V2l0aG91dFByb3BlcnRpZXMyIiwiX2V4Y2x1ZGVkIiwiT2JqZWN0IiwiZGVmaW5lUHJvcGVydHkiLCJleHBvcnRzIiwidmFsdWUiLCJkZWZhdWx0IiwiX3JlYWN0TmF0aXZlIiwiX3JlYWN0IiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsIl9jb3JlIiwiX1NjcmVlbkNvbnRhaW5lck5hdGl2ZUNvbXBvbmVudCIsIl9TY3JlZW5OYXZpZ2F0aW9uQ29udGFpbmVyTmF0aXZlQ29tcG9uZW50IiwiZSIsIl9fZXNNb2R1bGUiLCJTY3JlZW5Db250YWluZXIiLCJwcm9wcyIsIl9wcm9wcyRlbmFibGVkIiwiZW5hYmxlZCIsInNjcmVlbnNFbmFibGVkIiwiaGFzVHdvU3RhdGVzIiwicmVzdCIsImlzTmF0aXZlUGxhdGZvcm1TdXBwb3J0ZWQiLCJTY3JlZW5OYXZpZ2F0aW9uQ29udGFpbmVyIiwiUGxhdGZvcm0iLCJPUyIsImNyZWF0ZUVsZW1lbnQiLCJWaWV3IiwiX2RlZmF1bHQiXSwic291cmNlcyI6WyIuLi8uLi8uLi9zcmMvY29tcG9uZW50cy9TY3JlZW5Db250YWluZXIudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiO0FBQUEsWUFBWTs7QUFBQSxJQUFBQSx1QkFBQSxHQUFBQyxPQUFBO0FBQUEsSUFBQUMseUJBQUEsR0FBQUYsdUJBQUEsQ0FBQUMsT0FBQTtBQUFBLElBQUFFLFNBQUE7QUFBQ0MsTUFBQSxDQUFBQyxjQUFBLENBQUFDLE9BQUE7RUFBQUMsS0FBQTtBQUFBO0FBQUFELE9BQUEsQ0FBQUUsT0FBQTtBQUViLElBQUFDLFlBQUEsR0FBQVIsT0FBQTtBQUNBLElBQUFTLE1BQUEsR0FBQUMsc0JBQUEsQ0FBQVYsT0FBQTtBQUVBLElBQUFXLEtBQUEsR0FBQVgsT0FBQTtBQUdBLElBQUFZLCtCQUFBLEdBQUFGLHNCQUFBLENBQUFWLE9BQUE7QUFDQSxJQUFBYSx5Q0FBQSxHQUFBSCxzQkFBQSxDQUFBVixPQUFBO0FBQTBHLFNBQUFVLHVCQUFBSSxDQUFBO0VBQUEsT0FBQUEsQ0FBQSxJQUFBQSxDQUFBLENBQUFDLFVBQUEsR0FBQUQsQ0FBQTtJQUFBUCxPQUFBLEVBQUFPO0VBQUE7QUFBQTtBQUUxRyxTQUFTRSxlQUFlQSxDQUFDQyxLQUEyQixFQUFFO0VBQ3BELElBQUFDLGNBQUEsR0FBOERELEtBQUssQ0FBM0RFLE9BQU87SUFBUEEsT0FBTyxHQUFBRCxjQUFBLGNBQUcsSUFBQVAsS0FBQSxDQUFBUyxjQUFjLEVBQUMsQ0FBQyxHQUFBRixjQUFBO0lBQUVHLFlBQVksR0FBY0osS0FBSyxDQUEvQkksWUFBWTtJQUFLQyxJQUFBLE9BQUFyQix5QkFBQSxDQUFBTSxPQUFBLEVBQVNVLEtBQUssRUFBQWYsU0FBQTtFQUVuRSxJQUFJaUIsT0FBTyxJQUFJSSxLQUFBLENBQUFBLHlCQUF5QixFQUFFO0lBQ3hDLElBQUlGLFlBQVksRUFBRTtNQUNoQixJQUFNRyx5QkFBeUIsR0FDN0JoQixZQUFBLENBQUFpQixRQUFRLENBQUNDLEVBQUUsS0FBSyxLQUFLLEdBQ2pCYix5Q0FBQSxDQUFBTixPQUF3QyxHQUN4Q0ssK0JBQUEsQ0FBQUwsT0FBOEI7TUFDcEMsT0FBT0UsTUFBQSxDQUFBRixPQUFBLENBQUFvQixhQUFBLENBQUNILHlCQUF5QixFQUFLRixJQUFPLENBQUM7SUFDaEQ7SUFDQSxPQUFPYixNQUFBLENBQUFGLE9BQUEsQ0FBQW9CLGFBQUEsQ0FBQ2YsK0JBQUEsQ0FBQUwsT0FBOEIsRUFBS2UsSUFBTyxDQUFDO0VBQ3JEO0VBQ0EsT0FBT2IsTUFBQSxDQUFBRixPQUFBLENBQUFvQixhQUFBLENBQUNuQixZQUFBLENBQUFvQixJQUFJLEVBQUtOLElBQU8sQ0FBQztBQUMzQjtBQUFDLElBQUFPLFFBQUEsR0FBQXhCLE9BQUEsQ0FBQUUsT0FBQSxHQUVjUyxlQUFlIiwiaWdub3JlTGlzdCI6W119

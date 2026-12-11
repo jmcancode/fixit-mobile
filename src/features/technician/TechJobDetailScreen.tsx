@@ -13,12 +13,14 @@ import {formatDateTime, telHref, TIME_WINDOW_LABEL} from '@/lib/format';
 import {toastError, toastSuccess} from '@/lib/toast';
 import {useAsync} from '@/hooks/useAsync';
 import {useRefreshOnFocus} from '@/hooks/useRefreshOnFocus';
-import {getJob, markOnTheWay} from '@/services/tech';
+import {getJob, getJobDocuments, markOnTheWay} from '@/services/tech';
+import {DocumentRows} from '@/features/shared/JobDocuments';
 import {
   Button,
   Card,
   DetailSkeleton,
   EmptyState,
+  MemberBadge,
   PhotoStrip,
   Screen,
   SectionHeader,
@@ -26,6 +28,8 @@ import {
   Text,
 } from '@/components/ui';
 import type {TechStackParamList} from '@/navigation/types';
+import {readyToStart, visitSteps, type VisitStep} from './visitSteps';
+import {PaidBanner, VisitStepsCard} from './VisitStepsCard';
 
 type Props = NativeStackScreenProps<TechStackParamList, 'TechJobDetail'>;
 
@@ -34,6 +38,11 @@ const mapsUrl = (address: string) =>
     ? `http://maps.apple.com/?daddr=${encodeURIComponent(address)}`
     : `geo:0,0?q=${encodeURIComponent(address)}`;
 
+/**
+ * One job. The visit steps sit at the top with one button: the next thing to
+ * do. A paid job that hasn't started says so first, so the before photos
+ * happen before the work.
+ */
 export function TechJobDetailScreen({navigation, route}: Props) {
   const c = useColors();
   const {jobId} = route.params;
@@ -46,7 +55,11 @@ export function TechJobDetailScreen({navigation, route}: Props) {
     revalidate,
     setData,
   } = useAsync(() => getJob(jobId), [jobId]);
+  // What's been quoted or invoiced on this job; reloads on coming back from
+  // sending one.
+  const docs = useAsync(() => getJobDocuments(jobId), [jobId]);
   useRefreshOnFocus(revalidate);
+  useRefreshOnFocus(docs.revalidate);
   const [busy, setBusy] = useState(false);
 
   if (loading && !job) {
@@ -75,11 +88,68 @@ export function TechJobDetailScreen({navigation, route}: Props) {
     try {
       const updated = await markOnTheWay(job.id);
       setData({...job, status: updated.status});
-      toastSuccess('Marked on the way');
+      toastSuccess(
+        'Marked on the way',
+        'Next: take before photos when you get there.',
+      );
     } catch (e) {
       toastError('Couldn’t update the job', toApiError(e).message);
     } finally {
       setBusy(false);
+    }
+  };
+
+  const params = {jobId: job.id, title: job.title};
+  const goStart = () => navigation.navigate('TechStart', params);
+  const goFinish = () => navigation.navigate('TechComplete', params);
+  const goDocument = (kind: 'quote' | 'invoice') =>
+    navigation.navigate('TechDocument', {...params, kind});
+
+  const action = (s: VisitStep) => {
+    switch (s.key) {
+      case 'leave':
+        return (
+          <>
+            <Button
+              label='I’m on my way'
+              icon='car-outline'
+              onPress={onTheWay}
+              loading={busy}
+            />
+            <Button
+              label='Already here? Skip to photos'
+              variant='ghost'
+              size='sm'
+              onPress={goStart}
+            />
+          </>
+        );
+      case 'before':
+        return (
+          <Button
+            label='Take before photos'
+            icon='camera-outline'
+            size='lg'
+            onPress={goStart}
+          />
+        );
+      case 'work':
+        return (
+          <Button
+            label='Finish the report'
+            icon='checkmark-done-outline'
+            size='lg'
+            onPress={goFinish}
+          />
+        );
+      case 'invoice':
+        return (
+          <Button
+            label='Send the invoice'
+            icon='card-outline'
+            onPress={() => goDocument('invoice')}
+          />
+        );
     }
   };
 
@@ -107,47 +177,74 @@ export function TechJobDetailScreen({navigation, route}: Props) {
         </Text>
       </View>
 
+      {readyToStart(job) ? <PaidBanner /> : null}
+      <VisitStepsCard steps={visitSteps(job)} renderAction={action} />
+
+      {job.beforePhotos.length ? (
+        <>
+          <SectionHeader title='Before photos' />
+          <PhotoStrip photos={job.beforePhotos} size={88} />
+        </>
+      ) : null}
+      {job.afterPhotos.length ? (
+        <>
+          <SectionHeader title='After photos' />
+          <PhotoStrip photos={job.afterPhotos} size={88} />
+        </>
+      ) : null}
+
       {cust ? (
-        <Card>
-          <Text variant='h3'>{cust.name ?? 'Customer'}</Text>
-          {cust.address ? (
-            <Text color={c.textSoft} style={styles.line}>
-              {cust.address}
-            </Text>
-          ) : null}
-          {cust.accessNotes ? (
-            <View style={[styles.access, {backgroundColor: c.warningBg}]}>
-              <Text variant='smallStrong' color={c.warning}>
-                Access
-              </Text>
-              <Text variant='small' color={c.textSoft}>
-                {cust.accessNotes}
-              </Text>
-            </View>
-          ) : null}
-          <View style={styles.contact}>
-            {cust.phone ? (
-              <Button
-                label='Call'
-                icon='call-outline'
-                variant='secondary'
-                size='sm'
-                fullWidth={false}
-                onPress={() => Linking.openURL(telHref(cust.phone as string))}
-              />
+        <>
+          <SectionHeader title='Customer' />
+          <Card>
+            <Text variant='h3'>{cust.name ?? 'Customer'}</Text>
+            {cust.member ? (
+              <View style={styles.member}>
+                <MemberBadge member={cust.member} />
+                <Text variant='small' color={c.textSoft}>
+                  Priority customer. Give them the VIP treatment.
+                </Text>
+              </View>
             ) : null}
             {cust.address ? (
-              <Button
-                label='Directions'
-                icon='navigate-outline'
-                variant='secondary'
-                size='sm'
-                fullWidth={false}
-                onPress={() => Linking.openURL(mapsUrl(cust.address))}
-              />
+              <Text color={c.textSoft} style={styles.line}>
+                {cust.address}
+              </Text>
             ) : null}
-          </View>
-        </Card>
+            {cust.accessNotes ? (
+              <View style={[styles.access, {backgroundColor: c.warningBg}]}>
+                <Text variant='smallStrong' color={c.warning}>
+                  Access
+                </Text>
+                <Text variant='small' color={c.textSoft}>
+                  {cust.accessNotes}
+                </Text>
+              </View>
+            ) : null}
+            <View style={styles.contact}>
+              {cust.phone ? (
+                <Button
+                  label='Call'
+                  icon='call-outline'
+                  variant='secondary'
+                  size='sm'
+                  fullWidth={false}
+                  onPress={() => Linking.openURL(telHref(cust.phone as string))}
+                />
+              ) : null}
+              {cust.address ? (
+                <Button
+                  label='Directions'
+                  icon='navigate-outline'
+                  variant='secondary'
+                  size='sm'
+                  fullWidth={false}
+                  onPress={() => Linking.openURL(mapsUrl(cust.address))}
+                />
+              ) : null}
+            </View>
+          </Card>
+        </>
       ) : null}
 
       {job.notes ? (
@@ -169,36 +266,43 @@ export function TechJobDetailScreen({navigation, route}: Props) {
         </>
       ) : null}
 
-      <View style={styles.actions}>
-        {job.status === 'scheduled' ? (
-          <Button
-            label='I’m on my way'
-            icon='car-outline'
-            onPress={onTheWay}
-            loading={busy}
-          />
-        ) : null}
-        {job.status === 'scheduled' || job.status === 'on_the_way' ? (
-          <Button
-            label='Write visit report'
-            icon='clipboard-outline'
-            variant={job.status === 'on_the_way' ? 'primary' : 'secondary'}
-            onPress={() =>
-              navigation.navigate('TechComplete', {
-                jobId: job.id,
-                title: job.title,
-              })
-            }
-          />
-        ) : null}
+      <SectionHeader title='Quote and invoice' />
+      {docs.data ? (
+        <DocumentRows quotes={docs.data.quotes} invoices={docs.data.invoices} />
+      ) : null}
+      <View style={styles.docActions}>
+        <Button
+          label='Send a quote'
+          icon='document-text-outline'
+          variant='secondary'
+          size='sm'
+          fullWidth={false}
+          onPress={() => goDocument('quote')}
+        />
+        <Button
+          label='Send an invoice'
+          icon='card-outline'
+          variant='secondary'
+          size='sm'
+          fullWidth={false}
+          onPress={() => goDocument('invoice')}
+        />
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  docActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+    marginBottom: spacing.xxl,
+  },
   head: {gap: spacing.sm, marginTop: spacing.lg, marginBottom: spacing.lg},
   line: {marginTop: spacing.xs},
+  member: {gap: spacing.xs, marginTop: spacing.sm},
   access: {
     marginTop: spacing.md,
     padding: spacing.md,
@@ -206,5 +310,4 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   contact: {flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md},
-  actions: {gap: spacing.sm, marginTop: spacing.xxl},
 });

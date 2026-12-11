@@ -1,0 +1,532 @@
+3fa0e16e3c9c8d6b4b72229bcf59c645
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.StackActions = void 0;
+exports.StackRouter = StackRouter;
+var _toConsumableArray2 = _interopRequireDefault(require("@babel/runtime/helpers/toConsumableArray"));
+var _nonSecure = require("nanoid/non-secure");
+var _BaseRouter = require("./BaseRouter.js");
+var _createParamsFromAction = require("./createParamsFromAction.js");
+var _createRouteFromAction = require("./createRouteFromAction.js");
+var StackActions = exports.StackActions = {
+  replace: function replace(name, params) {
+    return {
+      type: 'REPLACE',
+      payload: {
+        name: name,
+        params: params
+      }
+    };
+  },
+  push: function push(name, params) {
+    return {
+      type: 'PUSH',
+      payload: {
+        name: name,
+        params: params
+      }
+    };
+  },
+  pop: function pop() {
+    var count = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+    return {
+      type: 'POP',
+      payload: {
+        count: count
+      }
+    };
+  },
+  popToTop: function popToTop() {
+    return {
+      type: 'POP_TO_TOP'
+    };
+  },
+  popTo: function popTo(name, params, options) {
+    if (typeof options === 'boolean') {
+      console.warn(`Passing a boolean as the third argument to 'popTo' is deprecated. Pass '{ merge: true }' instead.`);
+    }
+    return {
+      type: 'POP_TO',
+      payload: {
+        name: name,
+        params: params,
+        merge: typeof options === 'boolean' ? options : options == null ? void 0 : options.merge
+      }
+    };
+  }
+};
+function StackRouter(options) {
+  var router = Object.assign({}, _BaseRouter.BaseRouter, {
+    type: 'stack',
+    getInitialState: function getInitialState(_ref) {
+      var routeNames = _ref.routeNames,
+        routeParamList = _ref.routeParamList;
+      var initialRouteName = options.initialRouteName !== undefined && routeNames.includes(options.initialRouteName) ? options.initialRouteName : routeNames[0];
+      return {
+        stale: false,
+        type: 'stack',
+        key: `stack-${(0, _nonSecure.nanoid)()}`,
+        index: 0,
+        routeNames: routeNames,
+        preloadedRoutes: [],
+        routes: [{
+          key: `${initialRouteName}-${(0, _nonSecure.nanoid)()}`,
+          name: initialRouteName,
+          params: routeParamList[initialRouteName]
+        }]
+      };
+    },
+    getRehydratedState: function getRehydratedState(partialState, _ref2) {
+      var _state$preloadedRoute, _state$preloadedRoute2;
+      var routeNames = _ref2.routeNames,
+        routeParamList = _ref2.routeParamList;
+      var state = partialState;
+      if (state.stale === false) {
+        return state;
+      }
+      var routes = state.routes.filter(function (route) {
+        return routeNames.includes(route.name);
+      }).map(function (route) {
+        return Object.assign({}, route, {
+          key: route.key || `${route.name}-${(0, _nonSecure.nanoid)()}`,
+          params: routeParamList[route.name] !== undefined ? Object.assign({}, routeParamList[route.name], route.params) : route.params
+        });
+      });
+      var preloadedRoutes = (_state$preloadedRoute = (_state$preloadedRoute2 = state.preloadedRoutes) == null ? void 0 : _state$preloadedRoute2.filter(function (route) {
+        return routeNames.includes(route.name);
+      }).map(function (route) {
+        return Object.assign({}, route, {
+          key: route.key || `${route.name}-${(0, _nonSecure.nanoid)()}`,
+          params: routeParamList[route.name] !== undefined ? Object.assign({}, routeParamList[route.name], route.params) : route.params
+        });
+      })) != null ? _state$preloadedRoute : [];
+      if (routes.length === 0) {
+        var initialRouteName = options.initialRouteName !== undefined && routeNames.includes(options.initialRouteName) ? options.initialRouteName : routeNames[0];
+        routes.push({
+          key: `${initialRouteName}-${(0, _nonSecure.nanoid)()}`,
+          name: initialRouteName,
+          params: routeParamList[initialRouteName]
+        });
+      }
+      return {
+        stale: false,
+        type: 'stack',
+        key: `stack-${(0, _nonSecure.nanoid)()}`,
+        index: routes.length - 1,
+        routeNames: routeNames,
+        routes: routes,
+        preloadedRoutes: preloadedRoutes
+      };
+    },
+    getStateForRouteNamesChange: function getStateForRouteNamesChange(state, _ref3) {
+      var routeNames = _ref3.routeNames,
+        routeParamList = _ref3.routeParamList,
+        routeKeyChanges = _ref3.routeKeyChanges;
+      var routes = state.routes.filter(function (route) {
+        return routeNames.includes(route.name) && !routeKeyChanges.includes(route.name);
+      });
+      var preloadedRoutes = state.preloadedRoutes.filter(function (route) {
+        return routeNames.includes(route.name) && !routeKeyChanges.includes(route.name);
+      });
+      if (routes.length === 0) {
+        var initialRouteName = options.initialRouteName !== undefined && routeNames.includes(options.initialRouteName) ? options.initialRouteName : routeNames[0];
+        routes.push({
+          key: `${initialRouteName}-${(0, _nonSecure.nanoid)()}`,
+          name: initialRouteName,
+          params: routeParamList[initialRouteName]
+        });
+      }
+      return Object.assign({}, state, {
+        routeNames: routeNames,
+        routes: routes,
+        preloadedRoutes: preloadedRoutes,
+        index: Math.min(state.index, routes.length - 1)
+      });
+    },
+    getStateForRouteFocus: function getStateForRouteFocus(state, key) {
+      var index = state.routes.findIndex(function (r) {
+        return r.key === key;
+      });
+      if (index === -1 || index === state.index) {
+        return state;
+      }
+      return Object.assign({}, state, {
+        index: index,
+        routes: state.routes.slice(0, index + 1)
+      });
+    },
+    getStateForAction: function getStateForAction(state, action, options) {
+      var routeParamList = options.routeParamList;
+      switch (action.type) {
+        case 'REPLACE':
+          {
+            var currentIndex = action.target === state.key && action.source ? state.routes.findIndex(function (r) {
+              return r.key === action.source;
+            }) : state.index;
+            if (currentIndex === -1) {
+              return null;
+            }
+            if (!state.routeNames.includes(action.payload.name)) {
+              return null;
+            }
+            var getId = options.routeGetIdList[action.payload.name];
+            var id = getId == null ? void 0 : getId({
+              params: action.payload.params
+            });
+            var route = state.preloadedRoutes.find(function (route) {
+              return route.name === action.payload.name && id === (getId == null ? void 0 : getId({
+                params: route.params
+              }));
+            });
+            if (!route) {
+              route = (0, _createRouteFromAction.createRouteFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              });
+            } else {
+              var params = (0, _createParamsFromAction.createParamsFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              });
+              if (route.params !== params) {
+                route = Object.assign({}, route, {
+                  params: params
+                });
+              }
+            }
+            return Object.assign({}, state, {
+              routes: state.routes.map(function (r, i) {
+                return i === currentIndex ? route : r;
+              }),
+              preloadedRoutes: state.preloadedRoutes.filter(function (r) {
+                return r.key !== route.key;
+              })
+            });
+          }
+        case 'PUSH':
+        case 'NAVIGATE':
+          {
+            if (!state.routeNames.includes(action.payload.name)) {
+              return null;
+            }
+            var _getId = options.routeGetIdList[action.payload.name];
+            var _id = _getId == null ? void 0 : _getId({
+              params: action.payload.params
+            });
+            var _route;
+            if (_id !== undefined) {
+              _route = state.routes.findLast(function (route) {
+                return route.name === action.payload.name && _id === (_getId == null ? void 0 : _getId({
+                  params: route.params
+                }));
+              });
+            } else if (action.type === 'NAVIGATE') {
+              var currentRoute = state.routes[state.index];
+              if (action.payload.name === currentRoute.name) {
+                _route = currentRoute;
+              } else if (action.payload.pop) {
+                _route = state.routes.findLast(function (route) {
+                  return route.name === action.payload.name;
+                });
+              }
+            }
+            if (!_route) {
+              _route = state.preloadedRoutes.find(function (route) {
+                return route.name === action.payload.name && _id === (_getId == null ? void 0 : _getId({
+                  params: route.params
+                }));
+              });
+            }
+            var _params;
+            if (action.type === 'NAVIGATE' && action.payload.merge && _route) {
+              _params = action.payload.params !== undefined || routeParamList[action.payload.name] !== undefined ? Object.assign({}, routeParamList[action.payload.name], _route.params, action.payload.params) : _route.params;
+            } else {
+              _params = (0, _createParamsFromAction.createParamsFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              });
+            }
+            var routes;
+            if (_route) {
+              if (action.type === 'NAVIGATE' && action.payload.pop) {
+                routes = [];
+                for (var r of state.routes) {
+                  if (r.key === _route.key) {
+                    routes.push(Object.assign({}, _route, {
+                      path: action.payload.path !== undefined ? action.payload.path : _route.path,
+                      params: _params
+                    }));
+                    break;
+                  }
+                  routes.push(r);
+                }
+              } else {
+                routes = state.routes.filter(function (r) {
+                  return r.key !== _route.key;
+                });
+                routes.push(Object.assign({}, _route, {
+                  path: action.type === 'NAVIGATE' && action.payload.path !== undefined ? action.payload.path : _route.path,
+                  params: _params
+                }));
+              }
+            } else {
+              routes = [].concat((0, _toConsumableArray2.default)(state.routes), [{
+                key: `${action.payload.name}-${(0, _nonSecure.nanoid)()}`,
+                name: action.payload.name,
+                path: action.type === 'NAVIGATE' ? action.payload.path : undefined,
+                params: _params
+              }]);
+            }
+            return Object.assign({}, state, {
+              index: routes.length - 1,
+              preloadedRoutes: state.preloadedRoutes.filter(function (route) {
+                return routes[routes.length - 1].key !== route.key;
+              }),
+              routes: routes
+            });
+          }
+        case 'NAVIGATE_DEPRECATED':
+          {
+            if (!state.routeNames.includes(action.payload.name)) {
+              return null;
+            }
+            var _getId2 = options.routeGetIdList[action.payload.name];
+            var _id2 = _getId2 == null ? void 0 : _getId2({
+              params: action.payload.params
+            });
+            if (state.preloadedRoutes.find(function (route) {
+              return route.name === action.payload.name && _id2 === (_getId2 == null ? void 0 : _getId2({
+                params: route.params
+              }));
+            })) {
+              return null;
+            }
+            var index;
+            if (_id2 !== undefined) {
+              index = state.routes.findIndex(function (route) {
+                return route.name === action.payload.name && _id2 === (_getId2 == null ? void 0 : _getId2({
+                  params: route.params
+                }));
+              });
+            } else if (state.routes[state.index].name === action.payload.name) {
+              index = state.index;
+            } else {
+              index = state.routes.findLastIndex(function (route) {
+                return route.name === action.payload.name;
+              });
+            }
+            if (index === -1) {
+              var _routes = [].concat((0, _toConsumableArray2.default)(state.routes), [(0, _createRouteFromAction.createRouteFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              })]);
+              return Object.assign({}, state, {
+                routes: _routes,
+                index: _routes.length - 1
+              });
+            }
+            var _route2 = state.routes[index];
+            var _params2;
+            if (action.payload.merge) {
+              _params2 = action.payload.params !== undefined || routeParamList[_route2.name] !== undefined ? Object.assign({}, routeParamList[_route2.name], _route2.params, action.payload.params) : _route2.params;
+            } else {
+              _params2 = (0, _createParamsFromAction.createParamsFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              });
+            }
+            return Object.assign({}, state, {
+              index: index,
+              routes: [].concat((0, _toConsumableArray2.default)(state.routes.slice(0, index)), [_params2 !== _route2.params ? Object.assign({}, _route2, {
+                params: _params2
+              }) : state.routes[index]])
+            });
+          }
+        case 'POP':
+          {
+            var _currentIndex = action.target === state.key && action.source ? state.routes.findIndex(function (r) {
+              return r.key === action.source;
+            }) : state.index;
+            if (_currentIndex === -1) {
+              return null;
+            }
+            if (_currentIndex > 0) {
+              var count = Math.max(_currentIndex - action.payload.count + 1, 1);
+              var _routes2 = state.routes.slice(0, count).concat(state.routes.slice(_currentIndex + 1));
+              return Object.assign({}, state, {
+                index: _routes2.length - 1,
+                routes: _routes2
+              });
+            }
+            return null;
+          }
+        case 'POP_TO_TOP':
+          return router.getStateForAction(state, {
+            type: 'POP',
+            payload: {
+              count: state.routes.length - 1
+            }
+          }, options);
+        case 'POP_TO':
+          {
+            var _currentIndex2 = action.target === state.key && action.source ? state.routes.findLastIndex(function (r) {
+              return r.key === action.source;
+            }) : state.index;
+            if (_currentIndex2 === -1) {
+              return null;
+            }
+            if (!state.routeNames.includes(action.payload.name)) {
+              return null;
+            }
+            var _index = -1;
+            var _getId3 = options.routeGetIdList[action.payload.name];
+            var _id3 = _getId3 == null ? void 0 : _getId3({
+              params: action.payload.params
+            });
+            if (_id3 !== undefined) {
+              for (var i = _currentIndex2; i >= 0; i--) {
+                var _route3 = state.routes[i];
+                if (_route3.name === action.payload.name && _id3 === (_getId3 == null ? void 0 : _getId3({
+                  params: _route3.params
+                }))) {
+                  _index = i;
+                  break;
+                }
+              }
+            } else if (state.routes[_currentIndex2].name === action.payload.name) {
+              _index = _currentIndex2;
+            } else {
+              for (var _i = _currentIndex2; _i >= 0; _i--) {
+                if (state.routes[_i].name === action.payload.name) {
+                  _index = _i;
+                  break;
+                }
+              }
+            }
+            if (_index === -1) {
+              var _route4 = state.preloadedRoutes.find(function (route) {
+                return route.name === action.payload.name && _id3 === (_getId3 == null ? void 0 : _getId3({
+                  params: route.params
+                }));
+              });
+              if (!_route4) {
+                _route4 = (0, _createRouteFromAction.createRouteFromAction)({
+                  action: action,
+                  routeParamList: routeParamList
+                });
+              } else {
+                var _params3 = (0, _createParamsFromAction.createParamsFromAction)({
+                  action: action,
+                  routeParamList: routeParamList
+                });
+                if (_route4.params !== _params3) {
+                  _route4 = Object.assign({}, _route4, {
+                    params: _params3
+                  });
+                }
+              }
+              var _routes3 = state.routes.slice(0, _currentIndex2).concat(_route4);
+              return Object.assign({}, state, {
+                index: _routes3.length - 1,
+                routes: _routes3,
+                preloadedRoutes: state.preloadedRoutes.filter(function (r) {
+                  return r.key !== _route4.key;
+                })
+              });
+            }
+            var _route5 = state.routes[_index];
+            var _params4;
+            if (action.payload.merge) {
+              _params4 = action.payload.params !== undefined || routeParamList[_route5.name] !== undefined ? Object.assign({}, routeParamList[_route5.name], _route5.params, action.payload.params) : _route5.params;
+            } else {
+              _params4 = (0, _createParamsFromAction.createParamsFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              });
+            }
+            return Object.assign({}, state, {
+              index: _index,
+              routes: [].concat((0, _toConsumableArray2.default)(state.routes.slice(0, _index)), [_params4 !== _route5.params ? Object.assign({}, _route5, {
+                params: _params4
+              }) : state.routes[_index]])
+            });
+          }
+        case 'GO_BACK':
+          if (state.index > 0) {
+            return router.getStateForAction(state, {
+              type: 'POP',
+              payload: {
+                count: 1
+              },
+              target: action.target,
+              source: action.source
+            }, options);
+          }
+          return null;
+        case 'PRELOAD':
+          {
+            if (!state.routeNames.includes(action.payload.name)) {
+              return null;
+            }
+            var _getId4 = options.routeGetIdList[action.payload.name];
+            var _id4 = _getId4 == null ? void 0 : _getId4({
+              params: action.payload.params
+            });
+            var _params5 = (0, _createParamsFromAction.createParamsFromAction)({
+              action: action,
+              routeParamList: routeParamList
+            });
+            var _route6;
+            if (_id4 !== undefined) {
+              _route6 = state.routes.find(function (route) {
+                return route.name === action.payload.name && _id4 === (_getId4 == null ? void 0 : _getId4({
+                  params: route.params
+                }));
+              });
+            }
+            if (_route6) {
+              return Object.assign({}, state, {
+                routes: state.routes.map(function (r) {
+                  if (r.key !== (_route6 == null ? void 0 : _route6.key)) {
+                    return r;
+                  }
+                  return Object.assign({}, r, {
+                    params: _params5
+                  });
+                })
+              });
+            }
+            var preloadedRoute = state.preloadedRoutes.findLast(function (route) {
+              return route.name === action.payload.name && _id4 === (_getId4 == null ? void 0 : _getId4({
+                params: route.params
+              }));
+            });
+            if (preloadedRoute) {
+              return Object.assign({}, state, {
+                preloadedRoutes: state.preloadedRoutes.map(function (route) {
+                  return route.key === preloadedRoute.key ? Object.assign({}, route, {
+                    params: _params5
+                  }) : route;
+                })
+              });
+            }
+            return Object.assign({}, state, {
+              preloadedRoutes: state.preloadedRoutes.concat((0, _createRouteFromAction.createRouteFromAction)({
+                action: action,
+                routeParamList: routeParamList
+              }))
+            });
+          }
+        default:
+          return _BaseRouter.BaseRouter.getStateForAction(state, action);
+      }
+    },
+    actionCreators: StackActions
+  });
+  return router;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfbm9uU2VjdXJlIiwicmVxdWlyZSIsIl9CYXNlUm91dGVyIiwiX2NyZWF0ZVBhcmFtc0Zyb21BY3Rpb24iLCJfY3JlYXRlUm91dGVGcm9tQWN0aW9uIiwiU3RhY2tBY3Rpb25zIiwiZXhwb3J0cyIsInJlcGxhY2UiLCJuYW1lIiwicGFyYW1zIiwidHlwZSIsInBheWxvYWQiLCJwdXNoIiwicG9wIiwiY291bnQiLCJhcmd1bWVudHMiLCJsZW5ndGgiLCJ1bmRlZmluZWQiLCJwb3BUb1RvcCIsInBvcFRvIiwib3B0aW9ucyIsImNvbnNvbGUiLCJ3YXJuIiwibWVyZ2UiLCJTdGFja1JvdXRlciIsInJvdXRlciIsIk9iamVjdCIsImFzc2lnbiIsIkJhc2VSb3V0ZXIiLCJnZXRJbml0aWFsU3RhdGUiLCJyb3V0ZU5hbWVzIiwiX3JlZiIsInJvdXRlUGFyYW1MaXN0IiwiaW5pdGlhbFJvdXRlTmFtZSIsImluY2x1ZGVzIiwic3RhbGUiLCJrZXkiLCJuYW5vaWQiLCJpbmRleCIsInByZWxvYWRlZFJvdXRlcyIsInJvdXRlcyIsImdldFJlaHlkcmF0ZWRTdGF0ZSIsInBhcnRpYWxTdGF0ZSIsIl9yZWYyIiwiX3N0YXRlJHByZWxvYWRlZFJvdXRlIiwiX3N0YXRlJHByZWxvYWRlZFJvdXRlMiIsInN0YXRlIiwiZmlsdGVyIiwicm91dGUiLCJtYXAiLCJnZXRTdGF0ZUZvclJvdXRlTmFtZXNDaGFuZ2UiLCJfcmVmMyIsInJvdXRlS2V5Q2hhbmdlcyIsIk1hdGgiLCJtaW4iLCJnZXRTdGF0ZUZvclJvdXRlRm9jdXMiLCJmaW5kSW5kZXgiLCJyIiwic2xpY2UiLCJnZXRTdGF0ZUZvckFjdGlvbiIsImFjdGlvbiIsImN1cnJlbnRJbmRleCIsInRhcmdldCIsInNvdXJjZSIsImdldElkIiwicm91dGVHZXRJZExpc3QiLCJpZCIsImZpbmQiLCJjcmVhdGVSb3V0ZUZyb21BY3Rpb24iLCJjcmVhdGVQYXJhbXNGcm9tQWN0aW9uIiwiaSIsImZpbmRMYXN0IiwiY3VycmVudFJvdXRlIiwicGF0aCIsImNvbmNhdCIsIl90b0NvbnN1bWFibGVBcnJheTIiLCJkZWZhdWx0IiwiZmluZExhc3RJbmRleCIsIm1heCIsInByZWxvYWRlZFJvdXRlIiwiYWN0aW9uQ3JlYXRvcnMiXSwic291cmNlcyI6WyIuLi8uLi9zcmMvU3RhY2tSb3V0ZXIudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7QUFBQSxJQUFBQSxVQUFBLEdBQUFDLE9BQUE7QUFFQSxJQUFBQyxXQUFBLEdBQUFELE9BQUE7QUFDQSxJQUFBRSx1QkFBQSxHQUFBRixPQUFBO0FBQ0EsSUFBQUcsc0JBQUEsR0FBQUgsT0FBQTtBQTRITyxJQUFNSSxZQUFZLEdBQUFDLE9BQUEsQ0FBQUQsWUFBQSxHQUFHO0VBQzFCRSxPQUFPLFdBQVBBLE9BQU9BLENBQUNDLElBQVksRUFBRUMsTUFBZSxFQUFFO0lBQ3JDLE9BQU87TUFDTEMsSUFBSSxFQUFFLFNBQVM7TUFDZkMsT0FBTyxFQUFFO1FBQUVILElBQUksRUFBSkEsSUFBSTtRQUFFQyxNQUFBLEVBQUFBO01BQU87SUFDMUIsQ0FBQztFQUNILENBQUM7RUFDREcsSUFBSSxXQUFKQSxJQUFJQSxDQUFDSixJQUFZLEVBQUVDLE1BQWUsRUFBRTtJQUNsQyxPQUFPO01BQ0xDLElBQUksRUFBRSxNQUFNO01BQ1pDLE9BQU8sRUFBRTtRQUFFSCxJQUFJLEVBQUpBLElBQUk7UUFBRUMsTUFBQSxFQUFBQTtNQUFPO0lBQzFCLENBQUM7RUFDSCxDQUFDO0VBQ0RJLEdBQUcsV0FBSEEsR0FBR0EsQ0FBQSxFQUFvQjtJQUFBLElBQW5CQyxLQUFhLEdBQUFDLFNBQUEsQ0FBQUMsTUFBQSxRQUFBRCxTQUFBLFFBQUFFLFNBQUEsR0FBQUYsU0FBQSxNQUFHLENBQUM7SUFDbkIsT0FBTztNQUNMTCxJQUFJLEVBQUUsS0FBSztNQUNYQyxPQUFPLEVBQUU7UUFBRUcsS0FBQSxFQUFBQTtNQUFNO0lBQ25CLENBQUM7RUFDSCxDQUFDO0VBQ0RJLFFBQVEsV0FBUkEsUUFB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

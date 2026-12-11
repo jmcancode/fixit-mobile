@@ -64,7 +64,12 @@ export function AccountScreen() {
     profile?.email ||
     'Your account';
   const isCrew = activeRole === 'technician';
-  const notify = profile?.notify ?? {push: true, email: true, sms: false};
+  const notify = profile?.notify ?? {
+    push: true,
+    promos: false,
+    email: true,
+    sms: false,
+  };
   const address = [profile?.home?.line1, profile?.home?.city]
     .filter(Boolean)
     .join(', ');
@@ -225,6 +230,16 @@ export function AccountScreen() {
           label='Push'
           toggle={{value: notify.push, onChange: (v) => setNotify('push', v)}}
         />
+        {notify.push ? (
+          <ListRow
+            icon='pricetag-outline'
+            label='Offers and news'
+            toggle={{
+              value: notify.promos === true,
+              onChange: (v) => setNotify('promos', v),
+            }}
+          />
+        ) : null}
         <ListRow
           icon='mail-outline'
           label='Email'

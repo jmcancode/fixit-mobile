@@ -27,6 +27,7 @@ import {
   DetailSkeleton,
   EmptyState,
   Input,
+  MemberBadge,
   PhotoStrip,
   RowsSkeleton,
   Screen,
@@ -35,6 +36,7 @@ import {
   Text,
 } from '@/components/ui';
 import {Option} from './parts';
+import {AdminDocuments} from './AdminDocuments';
 import type {AdminStackParamList} from '@/navigation/types';
 import type {AdminRequest, CrewBoard} from '@/types/models';
 
@@ -94,21 +96,44 @@ export function AdminRequestScreen({route, navigation}: Props) {
         {cust ? (
           <>
             <View style={styles.person}>
-              <View style={[styles.avatar, {backgroundColor: c.brandSoft}]}>
-                <Text variant='smallStrong' color={c.brandInk}>
-                  {initials(cust.name)}
-                </Text>
-              </View>
-              <View style={styles.flex}>
-                <Text variant='bodyStrong'>{cust.name ?? cust.email}</Text>
-                <Text variant='small' muted>
-                  {cust.plan?.status
-                    ? `${MEMBER_LABEL[cust.plan.status]} member`
-                    : 'No plan'}{' '}
-                  · {cust.visitsThisYear}{' '}
-                  {cust.visitsThisYear === 1 ? 'visit' : 'visits'} this year
-                </Text>
-              </View>
+              <Pressable
+                onPress={() =>
+                  navigation.navigate('AdminMember', {
+                    uid: cust.uid,
+                    name: cust.name,
+                  })
+                }
+                accessibilityRole='button'
+                accessibilityLabel={`${cust.name ?? cust.email ?? 'Member'}${
+                  cust.member ? ', priority customer' : ''
+                }. Opens their profile`}
+                style={({pressed}) => [
+                  styles.person,
+                  styles.flex,
+                  pressed && styles.pressed,
+                ]}>
+                <View style={[styles.avatar, {backgroundColor: c.brandSoft}]}>
+                  <Text variant='smallStrong' color={c.brandInk}>
+                    {initials(cust.name)}
+                  </Text>
+                </View>
+                <View style={styles.flex}>
+                  <Text variant='bodyStrong'>{cust.name ?? cust.email}</Text>
+                  {cust.member ? (
+                    <MemberBadge member={cust.member} style={styles.badge} />
+                  ) : null}
+                  <Text variant='small' muted>
+                    {cust.member
+                      ? ''
+                      : cust.plan?.status
+                      ? `${MEMBER_LABEL[cust.plan.status]} · `
+                      : 'No plan · '}
+                    {cust.visitsThisYear}{' '}
+                    {cust.visitsThisYear === 1 ? 'visit' : 'visits'} this year
+                  </Text>
+                </View>
+                <Icon name='chevron-forward' size={18} color={c.textMuted} />
+              </Pressable>
               {cust.phone ? (
                 <>
                   <IconButton
@@ -168,6 +193,8 @@ export function AdminRequestScreen({route, navigation}: Props) {
           {r.techName ?? 'The crew'} is on the way.
         </Text>
       ) : null}
+
+      <AdminDocuments source='fixit' jobId={r.id} navigation={navigation} />
 
       {canBook ? (
         board.data ? (
@@ -466,6 +493,7 @@ const styles = StyleSheet.create({
   head: {gap: spacing.sm, marginTop: spacing.lg},
   block: {marginTop: spacing.lg, gap: spacing.md},
   person: {flexDirection: 'row', alignItems: 'center', gap: spacing.md},
+  badge: {marginVertical: 3},
   avatar: {
     width: 44,
     height: 44,
@@ -484,4 +512,5 @@ const styles = StyleSheet.create({
   options: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm},
   cancelBox: {gap: spacing.md},
   gapTop: {marginTop: spacing.sm},
+  pressed: {opacity: 0.6},
 });

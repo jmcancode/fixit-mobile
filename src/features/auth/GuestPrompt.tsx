@@ -47,6 +47,8 @@ export function GuestGate({
         <View style={styles.actions}>
           <Button
             label='Create account'
+            variant='cta'
+            size='lg'
             onPress={() => exitGuestMode('SignUp')}
           />
           <Button

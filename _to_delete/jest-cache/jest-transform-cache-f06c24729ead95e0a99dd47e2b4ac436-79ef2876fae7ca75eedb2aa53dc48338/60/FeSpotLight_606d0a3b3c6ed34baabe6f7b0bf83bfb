@@ -1,0 +1,35 @@
+2b2f27edc8a15301b0108b745d5becf1
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+var _classCallCheck2 = _interopRequireDefault(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = require("react");
+var _util = require("../../lib/util");
+var FeSpotLight = function (_react$Component) {
+  function FeSpotLight() {
+    (0, _classCallCheck2.default)(this, FeSpotLight);
+    return _callSuper(this, FeSpotLight, arguments);
+  }
+  (0, _inherits2.default)(FeSpotLight, _react$Component);
+  return (0, _createClass2.default)(FeSpotLight, [{
+    key: "render",
+    value: function render() {
+      (0, _util.warnUnimplementedFilter)();
+      return null;
+    }
+  }]);
+}(_react.Component);
+FeSpotLight.displayName = 'FeSpotLight';
+FeSpotLight.defaultProps = {};
+exports.default = FeSpotLight;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJyZXF1aXJlIiwiX3V0aWwiLCJGZVNwb3RMaWdodCIsIl9yZWFjdCRDb21wb25lbnQiLCJfY2xhc3NDYWxsQ2hlY2syIiwiZGVmYXVsdCIsIl9jYWxsU3VwZXIiLCJhcmd1bWVudHMiLCJfaW5oZXJpdHMyIiwiX2NyZWF0ZUNsYXNzMiIsImtleSIsInZhbHVlIiwicmVuZGVyIiwid2FyblVuaW1wbGVtZW50ZWRGaWx0ZXIiLCJDb21wb25lbnQiLCJkaXNwbGF5TmFtZSIsImRlZmF1bHRQcm9wcyIsImV4cG9ydHMiXSwic291cmNlcyI6WyIuLi8uLi8uLi8uLi9zcmMvZWxlbWVudHMvZmlsdGVycy9GZVNwb3RMaWdodC50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7O0FBQUEsSUFBQUEsTUFBQSxHQUFBQyxPQUFBO0FBRUEsSUFBQUMsS0FBQSxHQUFBRCxPQUFBO0FBQUEsSUFhcUJFLFdBQVcsYUFBQUMsZ0JBQUE7RUFBQSxTQUFBRCxZQUFBO0lBQUEsSUFBQUUsZ0JBQUEsQ0FBQUMsT0FBQSxRQUFBSCxXQUFBO0lBQUEsT0FBQUksVUFBQSxPQUFBSixXQUFBLEVBQUFLLFNBQUE7RUFBQTtFQUFBLElBQUFDLFVBQUEsQ0FBQUgsT0FBQSxFQUFBSCxXQUFBLEVBQUFDLGdCQUFBO0VBQUEsV0FBQU0sYUFBQSxDQUFBSixPQUFBLEVBQUFILFdBQUE7SUFBQVEsR0FBQTtJQUFBQyxLQUFBLEVBSzlCLFNBQUFDLE1BQU1BLENBQUEsRUFBRztNQUNQLElBQUFYLEtBQUEsQ0FBQVksdUJBQXVCLEVBQUMsQ0FBQztNQUN6QixPQUFPLElBQUk7SUFDYjtFQUFBO0FBQUEsRUFSdUNkLE1BQUEsQ0FBQWUsU0FBUztBQUE3QlosV0FBVyxDQUN2QmEsV0FBVyxHQUFHLGFBQWE7QUFEZmIsV0FBVyxDQUd2QmMsWUFBWSxHQUFHLENBQUMsQ0FBQztBQU16QkMsT0FBQSxDQUFBWixPQUFBLEdBQUFILFdBQUEiLCJpZ25vcmVMaXN0IjpbXX0=

@@ -6,11 +6,12 @@ import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {spacing, useColors} from '@/theme';
 import {useAsync} from '@/hooks/useAsync';
 import {useRefreshOnFocus} from '@/hooks/useRefreshOnFocus';
-import {getCrewBoard, listAdminRequests} from '@/services/admin';
+import {getCrewBoard, listAdminRequests, listQuotes} from '@/services/admin';
 import {clock, dayLabel, dayLong, openCount, zonedDay} from '@/lib/adminFormat';
 import {
   Card,
   EmptyState,
+  MemberBadge,
   ScheduleSkeleton,
   Screen,
   SectionHeader,
@@ -19,22 +20,40 @@ import {
 } from '@/components/ui';
 import {AdminHead, Option, Pill, Row} from './parts';
 import type {AdminStackParamList, AdminTabParamList} from '@/navigation/types';
+import type {MemberTag, XtmQuote} from '@/types/models';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<AdminTabParamList, 'AdminSchedule'>,
   NativeStackScreenProps<AdminStackParamList>
 >;
 
+// One booked visit on the day list, from either business.
+type Booked = {
+  key: string;
+  start: string;
+  title: string;
+  sub: string;
+  member?: MemberTag | null;
+  right: React.ReactNode;
+  open: () => void;
+};
+
 async function load() {
-  const [board, scheduled, onTheWay] = await Promise.all([
+  const [board, scheduled, onTheWay, quotes] = await Promise.all([
     getCrewBoard(),
     listAdminRequests('scheduled'),
     listAdminRequests('on_the_way'),
+    // XTM site visits share the crew calendar; the day still loads without them.
+    listQuotes().catch(() => [] as XtmQuote[]),
   ]);
-  return {board, visits: [...onTheWay, ...scheduled]};
+  return {
+    board,
+    visits: [...onTheWay, ...scheduled],
+    quotes: quotes.filter((q) => q.visit?.start),
+  };
 }
 
-/** Each work day: who's free, and the visits already booked. */
+/** Each work day: who's free, and the visits already booked (Fix It and XTM). */
 export function AdminScheduleScreen({navigation}: Props) {
   const c = useColors();
   const {data, loading, refreshing, error, refresh, reload, revalidate} =
@@ -46,16 +65,53 @@ export function AdminScheduleScreen({navigation}: Props) {
   const day = picked ?? board?.days[0] ?? null;
   const now = new Date();
   const today = board ? zonedDay(now, board.timezone) : null;
-  const visits = (data?.visits ?? [])
-    .filter(
-      (v) =>
-        v.scheduledStart &&
-        board &&
-        zonedDay(v.scheduledStart, board.timezone) === day,
-    )
-    .sort((a, b) =>
-      (a.scheduledStart ?? '').localeCompare(b.scheduledStart ?? ''),
-    );
+  const onDay = (start: string | null | undefined) =>
+    !!start && !!board && zonedDay(start, board.timezone) === day;
+  const booked: Booked[] = board
+    ? [
+        ...(data?.visits ?? [])
+          .filter((v) => onDay(v.scheduledStart))
+          .map((v) => ({
+            key: `r-${v.id}`,
+            start: v.scheduledStart!,
+            title: v.title,
+            sub: `${clock(v.scheduledStart, board.timezone)} · ${[
+              v.customer?.name,
+              v.techName,
+            ]
+              .filter(Boolean)
+              .join(' · ')}`,
+            member: v.customer?.member,
+            right: <StatusPill status={v.status} />,
+            open: () =>
+              navigation.navigate('AdminRequest', {requestId: v.id}),
+          })),
+        ...(data?.quotes ?? [])
+          .filter((q) => onDay(q.visit?.start))
+          .map((q) => ({
+            key: `q-${q.id}`,
+            start: q.visit!.start!,
+            title: q.title || q.serviceType || 'XTM project',
+            sub: `${clock(q.visit!.start, board.timezone)} · ${[
+              'XTM',
+              q.name,
+              q.visit!.techName,
+            ]
+              .filter(Boolean)
+              .join(' · ')}`,
+            member: q.member,
+            right: (
+              <Pill
+                label={
+                  q.visit!.status === 'on_the_way' ? 'On the way' : 'Site visit'
+                }
+                tone='info'
+              />
+            ),
+            open: () => navigation.navigate('AdminQuote', {quoteId: q.id}),
+          })),
+      ].sort((a, b) => a.start.localeCompare(b.start))
+    : [];
 
   return (
     <Screen
@@ -68,7 +124,7 @@ export function AdminScheduleScreen({navigation}: Props) {
         />
       }>
       <AdminHead
-        overline='Fix It San Antonio'
+        overline='Crew'
         title='Schedule'
         sub='Who’s free, and what’s booked, day by day.'
       />
@@ -140,23 +196,17 @@ export function AdminScheduleScreen({navigation}: Props) {
           )}
 
           <SectionHeader title='Visits' />
-          {visits.length ? (
+          {booked.length ? (
             <Card padded={false} style={styles.group}>
-              {visits.map((v, i, arr) => (
+              {booked.map((v, i, arr) => (
                 <Row
-                  key={v.id}
+                  key={v.key}
                   title={v.title}
-                  sub={`${clock(v.scheduledStart, board.timezone)} · ${[
-                    v.customer?.name,
-                    v.techName,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}`}
-                  right={<StatusPill status={v.status} />}
+                  sub={v.sub}
+                  badge={<MemberBadge member={v.member} compact />}
+                  right={v.right}
                   last={i === arr.length - 1}
-                  onPress={() =>
-                    navigation.navigate('AdminRequest', {requestId: v.id})
-                  }
+                  onPress={v.open}
                 />
               ))}
             </Card>

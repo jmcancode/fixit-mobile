@@ -9,6 +9,8 @@ import {haptic} from '@/lib/haptics';
 import {toastError, toastSuccess} from '@/lib/toast';
 import {useAsync} from '@/hooks/useAsync';
 import {getMyRequest, rateRequest} from '@/services/requests';
+import {Fact} from '@/features/shared/Fact';
+import {RequestDocuments} from './RequestDocuments';
 import {
   Card,
   DetailSkeleton,
@@ -115,6 +117,8 @@ export function RequestDetailScreen({route}: Props) {
       ) : null}
 
       {r.status === 'done' ? <VisitReport r={r} onRated={setData} /> : null}
+
+      <RequestDocuments requestId={r.id} />
     </Screen>
   );
 }
@@ -251,38 +255,6 @@ function Rating({
   );
 }
 
-function Fact({
-  icon,
-  label,
-  value,
-  last,
-}: {
-  icon: string;
-  label: string;
-  value: string;
-  last?: boolean;
-}) {
-  const c = useColors();
-  return (
-    <View
-      style={[
-        styles.fact,
-        !last && {
-          borderBottomColor: c.border,
-          borderBottomWidth: StyleSheet.hairlineWidth,
-        },
-      ]}>
-      <Icon name={icon as never} size={18} color={c.brandInk} />
-      <Text variant='small' muted style={styles.factLabel}>
-        {label}
-      </Text>
-      <Text variant='smallStrong' style={styles.flex}>
-        {value}
-      </Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: {flex: 1},
   head: {gap: spacing.sm, marginTop: spacing.lg, marginBottom: spacing.lg},
@@ -294,11 +266,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   stars: {flexDirection: 'row', gap: spacing.sm},
-  fact: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.sm,
-  },
-  factLabel: {width: 48},
 });
