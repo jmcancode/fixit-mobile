@@ -1,0 +1,16 @@
+ae5db5547e14c871882bdaae63784403
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.usePrevious = usePrevious;
+var _react = require("react");
+function usePrevious(state) {
+  var ref = (0, _react.useRef)();
+  (0, _react.useEffect)(function () {
+    ref.current = state;
+  });
+  return ref.current;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJyZXF1aXJlIiwidXNlUHJldmlvdXMiLCJzdGF0ZSIsInJlZiIsInVzZVJlZiIsInVzZUVmZmVjdCIsImN1cnJlbnQiXSwic291cmNlcyI6WyIuLi8uLi8uLi8uLi9zcmMvY29tcG9uZW50cy9oZWxwZXJzL3VzZVByZXZpb3VzLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7O0FBQUEsSUFBQUEsTUFBQSxHQUFBQyxPQUFBO0FBRU8sU0FBU0MsV0FBV0EsQ0FBSUMsS0FBUSxFQUFpQjtFQUN0RCxJQUFNQyxHQUFHLEdBQUcsSUFBQUosTUFBQSxDQUFBSyxNQUFNLEVBQUksQ0FBQztFQUV2QixJQUFBTCxNQUFBLENBQUFNLFNBQVMsRUFBQyxZQUFNO0lBQ2RGLEdBQUcsQ0FBQ0csT0FBTyxHQUFHSixLQUFLO0VBQ3JCLENBQUMsQ0FBQztFQUVGLE9BQU9DLEdBQUcsQ0FBQ0csT0FBTztBQUNwQiIsImlnbm9yZUxpc3QiOltdfQ==

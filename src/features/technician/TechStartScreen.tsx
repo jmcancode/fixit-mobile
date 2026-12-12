@@ -68,7 +68,7 @@ export function TechStartScreen({navigation, route}: Props) {
       await startJob(jobId, paths);
       toastSuccess(
         'Before photos saved',
-        'Do the work, then tap Finish the report.',
+        'Do the work, then tap The job is complete.',
       );
       setStage('saved');
     } catch (e) {

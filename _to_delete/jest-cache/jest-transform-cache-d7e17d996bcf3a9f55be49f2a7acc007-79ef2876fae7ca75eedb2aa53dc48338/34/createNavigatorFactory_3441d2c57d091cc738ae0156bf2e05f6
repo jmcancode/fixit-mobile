@@ -1,0 +1,54 @@
+930f5bd323a7ac11db2e4b2b7cc5b61a
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.createNavigatorFactory = createNavigatorFactory;
+var React = _interopRequireWildcard(require("react"));
+var _Group = require("./Group.js");
+var _Screen = require("./Screen.js");
+var _StaticNavigation = require("./StaticNavigation.js");
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+function createNavigatorFactory(Navigator) {
+  var _ref, _Navigator$displayNam;
+  var displayName = (_ref = (_Navigator$displayNam = Navigator.displayName) != null ? _Navigator$displayNam : Navigator.name) != null ? _ref : 'Navigator';
+  function createNavigator(config) {
+    if (config != null) {
+      var NavigatorComponent = (0, _StaticNavigation.createComponentForStaticNavigation)({
+        Navigator: Navigator,
+        Screen: _Screen.Screen,
+        Group: _Group.Group,
+        config: config
+      }, displayName);
+      return {
+        config: config,
+        with: function _with(DecoratorComponent) {
+          var WithComponent = function WithComponent() {
+            return React.createElement(DecoratorComponent, {
+              Navigator: NavigatorComponent
+            });
+          };
+          WithComponent.displayName = `${displayName}With`;
+          return {
+            config: config,
+            getComponent: function getComponent() {
+              return WithComponent;
+            }
+          };
+        },
+        getComponent: function getComponent() {
+          return NavigatorComponent;
+        }
+      };
+    }
+    return {
+      Navigator: Navigator,
+      Screen: _Screen.Screen,
+      Group: _Group.Group
+    };
+  }
+  return createNavigator;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl9Hcm91cCIsIl9TY3JlZW4iLCJfU3RhdGljTmF2aWdhdGlvbiIsImNhY2hlIiwiZSIsInQiLCJfX2VzTW9kdWxlIiwiciIsImMiLCJhIiwiT2JqZWN0IiwiZGVmaW5lUHJvcGVydHkiLCJuIiwiX19wcm90b19fIiwiZGVmYXVsdCIsIldlYWtNYXAiLCJoYXMiLCJnZXQiLCJzZXQiLCJoYXNPd25Qcm9wZXJ0eSIsImNhbGwiLCJnZXRPd25Qcm9wZXJ0eURlc2NyaXB0b3IiLCJjcmVhdGVOYXZpZ2F0b3JGYWN0b3J5IiwiTmF2aWdhdG9yIiwiX3JlZiIsIl9OYXZpZ2F0b3IkZGlzcGxheU5hbSIsImRpc3BsYXlOYW1lIiwibmFtZSIsImNyZWF0ZU5hdmlnYXRvciIsImNvbmZpZyIsIk5hdmlnYXRvckNvbXBvbmVudCIsImNyZWF0ZUNvbXBvbmVudEZvclN0YXRpY05hdmlnYXRpb24iLCJTY3JlZW4iLCJHcm91cCIsIndpdGgiLCJEZWNvcmF0b3JDb21wb25lbnQiLCJXaXRoQ29tcG9uZW50IiwiY3JlYXRlRWxlbWVudCIsImdldENvbXBvbmVudCJdLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9jcmVhdGVOYXZpZ2F0b3JGYWN0b3J5LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7O0FBQUEsSUFBQUEsS0FBQSxHQUFBQyx1QkFBQSxDQUFBQyxPQUFBO0FBRUEsSUFBQUMsTUFBQSxHQUFBRCxPQUFBO0FBQ0EsSUFBQUUsT0FBQSxHQUFBRixPQUFBO0FBQ0EsSUFBQUcsaUJBQUEsR0FBQUgsT0FBQTtBQUF1RSxJQUFBSSxLQUFBO0FBQUEsU0FBQUwsd0JBQUFNLENBQUEsRUFBQUMsQ0FBQSxTQUFBQSxDQUFBLElBQUFELENBQUEsSUFBQUEsQ0FBQSxDQUFBRSxVQUFBLFNBQUFGLENBQUEsTUFBQUcsQ0FBQSxFQUFBQyxDQUFBLEVBQUFDLENBQUEsR0FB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

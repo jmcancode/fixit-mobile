@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  createBottomTabNavigator,
-  type BottomTabBarProps,
-} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Icon from '@react-native-vector-icons/ionicons';
 import {useColors} from '@/theme';
 import {AdminTodayScreen} from '@/features/admin/AdminTodayScreen';
 import {AdminScheduleScreen} from '@/features/admin/AdminScheduleScreen';
@@ -20,70 +15,52 @@ import {AdminThreadScreen} from '@/features/admin/AdminThreadScreen';
 import {AdminActivityScreen} from '@/features/admin/AdminActivityScreen';
 import {AdminOutreachScreen} from '@/features/admin/AdminOutreachScreen';
 import {EditProfileScreen} from '@/features/shared/EditProfileScreen';
-import {useLayout} from '@/lib/layout';
-import {stackHeader, tabBar} from './navTheme';
-import {AppTabBar} from './AppTabBar';
-import {TabBarScrollProvider} from './tabBarScroll';
+import {stackHeader} from './navTheme';
+import {AppTabs, type TabSpec} from './AppTabs';
 import type {AdminStackParamList, AdminTabParamList} from './types';
 
-const Tab = createBottomTabNavigator<AdminTabParamList>();
 const Stack = createNativeStackNavigator<AdminStackParamList>();
 
-const ICONS: Record<keyof AdminTabParamList, string> = {
-  AdminToday: 'today',
-  AdminSchedule: 'calendar',
-  AdminFixIt: 'construct',
-  AdminXtm: 'business',
-  AdminMore: 'ellipsis-horizontal-circle',
-};
-
-const renderTabBar = (props: BottomTabBarProps) => <AppTabBar {...props} />;
+const TABS: TabSpec<AdminTabParamList>[] = [
+  {
+    name: 'AdminToday',
+    component: AdminTodayScreen,
+    title: 'Today',
+    icon: ['today', 'today-outline'],
+    symbol: ['sun.max.fill', 'sun.max'],
+  },
+  {
+    name: 'AdminSchedule',
+    component: AdminScheduleScreen,
+    title: 'Schedule',
+    icon: ['calendar', 'calendar-outline'],
+    symbol: ['calendar', 'calendar'],
+  },
+  {
+    name: 'AdminFixIt',
+    component: AdminFixItScreen,
+    title: 'Fix It',
+    icon: ['construct', 'construct-outline'],
+    symbol: ['wrench.and.screwdriver.fill', 'wrench.and.screwdriver'],
+  },
+  {
+    name: 'AdminXtm',
+    component: AdminXtmScreen,
+    title: 'XTM',
+    icon: ['business', 'business-outline'],
+    symbol: ['building.2.fill', 'building.2'],
+  },
+  {
+    name: 'AdminMore',
+    component: AdminMoreScreen,
+    title: 'More',
+    icon: ['ellipsis-horizontal-circle', 'ellipsis-horizontal-circle-outline'],
+    symbol: ['ellipsis.circle.fill', 'ellipsis.circle'],
+  },
+];
 
 function AdminTabs() {
-  const c = useColors();
-  const {wide} = useLayout();
-  return (
-    <TabBarScrollProvider>
-      <Tab.Navigator
-        tabBar={renderTabBar}
-        screenOptions={({route}) => ({
-          ...tabBar(c, wide),
-          tabBarIcon: ({focused, color, size}) => (
-            <Icon
-              name={`${ICONS[route.name]}${focused ? '' : '-outline'}` as never}
-              size={size}
-              color={color}
-            />
-          ),
-        })}>
-        <Tab.Screen
-          name='AdminToday'
-          component={AdminTodayScreen}
-          options={{title: 'Today'}}
-        />
-        <Tab.Screen
-          name='AdminSchedule'
-          component={AdminScheduleScreen}
-          options={{title: 'Schedule'}}
-        />
-        <Tab.Screen
-          name='AdminFixIt'
-          component={AdminFixItScreen}
-          options={{title: 'Fix It'}}
-        />
-        <Tab.Screen
-          name='AdminXtm'
-          component={AdminXtmScreen}
-          options={{title: 'XTM'}}
-        />
-        <Tab.Screen
-          name='AdminMore'
-          component={AdminMoreScreen}
-          options={{title: 'More'}}
-        />
-      </Tab.Navigator>
-    </TabBarScrollProvider>
-  );
+  return <AppTabs tabs={TABS} />;
 }
 
 /**

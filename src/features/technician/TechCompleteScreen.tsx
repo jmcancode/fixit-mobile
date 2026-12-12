@@ -34,8 +34,10 @@ const EMPTY_DRAFT = {name: '', spec: '', qty: '1', included: true};
 /**
  * Step 3 of the visit: the report the customer receives, one thing per
  * screen. After photos, then parts used, then a short note. The before
- * photos were saved when the visit started. Back (header or swipe) goes to
- * the previous part, and leaving with anything added asks first.
+ * photos were saved when the visit started, so after photos can be skipped
+ * when there are some; without any, the report needs one. Back (header or
+ * swipe) goes to the previous part, and leaving with anything added asks
+ * first.
  */
 export function TechCompleteScreen({navigation, route}: Props) {
   const c = useColors();
@@ -53,6 +55,10 @@ export function TechCompleteScreen({navigation, route}: Props) {
   const busy = stage === 'uploading' || stage === 'sending';
   const dirty =
     after.length > 0 || materials.length > 0 || notes.trim().length > 0;
+  const hasBefore =
+    (job.data?.beforePhotos.length ?? 0) > 0 ||
+    (job.data?.beforeCount ?? 0) > 0;
+  const needsAfter = !after.length && !hasBefore;
 
   usePreventRemove(
     stage !== 'sent' && (busy || part > 0 || dirty),
@@ -186,13 +192,13 @@ export function TechCompleteScreen({navigation, route}: Props) {
           />
           <View style={styles.footer}>
             <Button
-              label='Next'
+              label={after.length || !hasBefore ? 'Next' : 'Skip after photos'}
               iconRight='arrow-forward'
               size='lg'
               onPress={() => setPart(1)}
-              disabled={!after.length}
+              disabled={needsAfter}
             />
-            {!after.length ? (
+            {needsAfter && job.data ? (
               <Text variant='caption' muted center>
                 Take at least one after photo.
               </Text>

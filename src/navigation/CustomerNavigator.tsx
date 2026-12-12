@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  createBottomTabNavigator,
-  type BottomTabBarProps,
-} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Icon from '@react-native-vector-icons/ionicons';
 import {useColors} from '@/theme';
 import {HomeScreen} from '@/features/customer/HomeScreen';
 import {HomeCheckScreen} from '@/features/customer/HomeCheckScreen';
@@ -21,48 +16,41 @@ import {ThreadScreen} from '@/features/customer/ThreadScreen';
 import {AccountScreen} from '@/features/shared/AccountScreen';
 import {EditProfileScreen} from '@/features/shared/EditProfileScreen';
 import {DeleteAccountScreen} from '@/features/shared/DeleteAccountScreen';
-import {useLayout} from '@/lib/layout';
-import {stackHeader, tabBar} from './navTheme';
-import {AppTabBar} from './AppTabBar';
-import {TabBarScrollProvider} from './tabBarScroll';
+import {stackHeader} from './navTheme';
+import {AppTabs, type TabSpec} from './AppTabs';
 import type {CustomerStackParamList, CustomerTabParamList} from './types';
 
-const Tab = createBottomTabNavigator<CustomerTabParamList>();
 const Stack = createNativeStackNavigator<CustomerStackParamList>();
 
-const TAB_ICON: Record<keyof CustomerTabParamList, [string, string]> = {
-  Home: ['home', 'home-outline'],
-  Requests: ['construct', 'construct-outline'],
-  Plans: ['pricetags', 'pricetags-outline'],
-  Account: ['person-circle', 'person-circle-outline'],
-};
-
-const renderTabBar = (props: BottomTabBarProps) => <AppTabBar {...props} />;
+const TABS: TabSpec<CustomerTabParamList>[] = [
+  {
+    name: 'Home',
+    component: HomeScreen,
+    icon: ['home', 'home-outline'],
+    symbol: ['house.fill', 'house'],
+  },
+  {
+    name: 'Requests',
+    component: RequestsScreen,
+    icon: ['construct', 'construct-outline'],
+    symbol: ['wrench.and.screwdriver.fill', 'wrench.and.screwdriver'],
+  },
+  {
+    name: 'Plans',
+    component: PlansScreen,
+    icon: ['pricetags', 'pricetags-outline'],
+    symbol: ['tag.fill', 'tag'],
+  },
+  {
+    name: 'Account',
+    component: AccountScreen,
+    icon: ['person-circle', 'person-circle-outline'],
+    symbol: ['person.crop.circle.fill', 'person.crop.circle'],
+  },
+];
 
 function CustomerTabs() {
-  const c = useColors();
-  const {wide} = useLayout();
-  return (
-    <TabBarScrollProvider>
-      <Tab.Navigator
-        tabBar={renderTabBar}
-        screenOptions={({route}) => ({
-          ...tabBar(c, wide),
-          tabBarIcon: ({focused, color, size}) => (
-            <Icon
-              name={TAB_ICON[route.name][focused ? 0 : 1] as never}
-              size={size}
-              color={color}
-            />
-          ),
-        })}>
-        <Tab.Screen name='Home' component={HomeScreen} />
-        <Tab.Screen name='Requests' component={RequestsScreen} />
-        <Tab.Screen name='Plans' component={PlansScreen} />
-        <Tab.Screen name='Account' component={AccountScreen} />
-      </Tab.Navigator>
-    </TabBarScrollProvider>
-  );
+  return <AppTabs tabs={TABS} />;
 }
 
 export function CustomerNavigator() {

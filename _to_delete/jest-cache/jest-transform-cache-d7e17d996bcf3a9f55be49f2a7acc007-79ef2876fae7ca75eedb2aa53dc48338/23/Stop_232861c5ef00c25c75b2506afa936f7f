@@ -1,0 +1,44 @@
+ea561a455c7a700a94720217fd9909dd
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+var _toConsumableArray2 = _interopRequireDefault(require("@babel/runtime/helpers/toConsumableArray"));
+var _classCallCheck2 = _interopRequireDefault(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = require("react");
+var Stop = function (_react$Component) {
+  function Stop() {
+    var _this;
+    (0, _classCallCheck2.default)(this, Stop);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, Stop, (0, _toConsumableArray2.default)(args));
+    _this.setNativeProps = function () {
+      var parent = _this.props.parent;
+      if (parent) {
+        parent.forceUpdate();
+      }
+    };
+    return _this;
+  }
+  (0, _inherits2.default)(Stop, _react$Component);
+  return (0, _createClass2.default)(Stop, [{
+    key: "render",
+    value: function render() {
+      return null;
+    }
+  }]);
+}(_react.Component);
+Stop.displayName = 'Stop';
+exports.default = Stop;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJyZXF1aXJlIiwiU3RvcCIsIl9yZWFjdCRDb21wb25lbnQiLCJfdGhpcyIsIl9jbGFzc0NhbGxDaGVjazIiLCJkZWZhdWx0IiwiX2xlbiIsImFyZ3VtZW50cyIsImxlbmd0aCIsImFyZ3MiLCJBcnJheSIsIl9rZXkiLCJfY2FsbFN1cGVyIiwiX3RvQ29uc3VtYWJsZUFycmF5MiIsInNldE5hdGl2ZVByb3BzIiwicGFyZW50IiwicHJvcHMiLCJmb3JjZVVwZGF0ZSIsIl9pbmhlcml0czIiLCJfY3JlYXRlQ2xhc3MyIiwia2V5IiwidmFsdWUiLCJyZW5kZXIiLCJDb21wb25lbnQiLCJkaXNwbGF5TmFtZSIsImV4cG9ydHMiXSwic291cmNlcyI6WyIuLi8uLi8uLi9zcmMvZWxlbWVudHMvU3RvcC50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7OztBQUFBLElBQUFBLE1BQUEsR0FBQUMsT0FBQTtBQUFBLElBV3FCQyxJQUFJLGFBQUFDLGdCQUFBO0VBQUEsU0FBQUQsS0FBQTtJQUFBLElBQUFFLEtBQUE7SUFBQSxJQUFBQyxnQkFBQSxDQUFBQyxPQUFBLFFBQUFKLElBQUE7SUFBQSxTQUFBSyxJQUFBLEdBQUFDLFNBQUEsQ0FBQUMsTUFBQSxFQUFBQyxJQUFBLE9BQUFDLEtBQUEsQ0FBQUosSUFBQSxHQUFBSyxJQUFBLE1BQUFBLElBQUEsR0FBQUwsSUFBQSxFQUFBSyxJQUFBO01BQUFGLElBQUEsQ0FBQUUsSUFBQSxJQUFBSixTQUFBLENBQUFJLElBQUE7SUFBQTtJQUFBUixLQUFBLEdBQUFTLFVBQUEsT0FBQVgsSUFBQSxNQUFBWSxtQkFBQSxDQUFBUixPQUFBLEVBQUFJLElBQUE7SUFBQU4sS0FBQSxDQUd2QlcsY0FBYyxHQUFHLFlBQU07TUFDckIsSUFBUUMsTUFBQSxHQUFXWixLQUFBLENBQUthLEtBQUssQ0FBckJELE1BQUE7TUFDUixJQUFJQSxNQUFNLEVBQUU7UUFDVkEsTUFBTSxDQUFDRSxXQUFXLENBQUMsQ0FBQztNQUN0QjtJQUNGLENBQUM7SUFBQSxPQUFBZCxLQUFBO0VBQUE7RUFBQSxJQUFBZSxVQUFBLENBQUFiLE9BQUEsRUFBQUosSUFBQSxFQUFBQyxnQkFBQTtFQUFBLFdBQUFpQixhQUFBLENBQUFkLE9BQUEsRUFBQUosSUFBQTtJQUFBbUIsR0FBQTtJQUFBQyxLQUFBLEVBRUQsU0FBQUMsTUFBTUEsQ0FBQSxFQUFHO01BQ1AsT0FBTyxJQUFJO0lBQ2I7RUFBQTtBQUFBLEVBWmdDdkIsTUFBQSxDQUFBd0IsU0FBUztBQUF0QnRCLElBQUksQ0FDaEJ1QixXQUFXLEdBQUcsTUFBTTtBQVk1QkMsT0FBQSxDQUFBcEIsT0FBQSxHQUFBSixJQUFBIiwiaWdub3JlTGlzdCI6W119

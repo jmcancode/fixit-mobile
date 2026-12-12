@@ -4,11 +4,14 @@ import type {Job} from '@/types/models';
 /**
  * A visit, as the crew walks it: four steps, one at a time. The job screen
  * lists them all, checks off the done ones, and puts the only button on the
- * one to do now.
+ * one to do now. The button says what just happened, so its words change as
+ * the visit moves:
  *
- *   1. Head out          I'm on my way (the customer gets a heads-up)
- *   2. Before photos     saved right away, before anyone touches anything
- *   3. Do the work       then the report: after photos, parts, a short note
+ *   1. Head out          "I'm on the way" (the customer gets a heads-up)
+ *   2. Arrive            "I've arrived", then before photos, saved right
+ *                        away, before anyone touches anything
+ *   3. Do the work       "The job is complete", then the report: after
+ *                        photos, parts, a short note
  *   4. Send the invoice  checked once one is sent, so a paid job has it
  *                        checked before the visit starts
  */
@@ -44,8 +47,8 @@ export const readyToStart = (j: JobState) =>
 
 const TITLE: Record<StepKey, string> = {
   leave: 'Head out',
-  before: 'Take before photos',
-  work: 'Do the work, then finish the report',
+  before: 'Arrive and take before photos',
+  work: 'Do the work',
   invoice: 'Send the invoice',
 };
 
@@ -71,7 +74,7 @@ function detail(key: StepKey, state: StepState, j: JobState): string {
     case 'work':
       if (state === 'done') return 'Report sent.';
       if (state === 'now')
-        return 'When the work is done: after photos, parts used and a short note.';
+        return 'Tap when it’s done to add after photos, parts used and a short note.';
       return 'After photos, parts used and a short note.';
     case 'invoice':
       if (j.payment?.status === 'paid') {

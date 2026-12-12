@@ -1,0 +1,30 @@
+eab9b5893d45270c89a23f00aab3e019
+"use strict";
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.MaskedView = MaskedView;
+var _objectWithoutProperties2 = _interopRequireDefault(require("@babel/runtime/helpers/objectWithoutProperties"));
+var React = _interopRequireWildcard(require("react"));
+var _reactNative = require("react-native");
+var _jsxRuntime = require("react/jsx-runtime");
+var _excluded = ["children"];
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+var RNCMaskedView;
+try {
+  RNCMaskedView = require('@react-native-masked-view/masked-view').default;
+} catch (e) {}
+var isMaskedViewAvailable = _reactNative.UIManager.getViewManagerConfig('RNCMaskedView') != null;
+function MaskedView(_ref) {
+  var children = _ref.children,
+    rest = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+  if (isMaskedViewAvailable && RNCMaskedView) {
+    return (0, _jsxRuntime.jsx)(RNCMaskedView, Object.assign({}, rest, {
+      children: children
+    }));
+  }
+  return children;
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl9yZWFjdE5hdGl2ZSIsIl9qc3hSdW50aW1lIiwiX2V4Y2x1ZGVkIiwiY2FjaGUiLCJlIiwidCIsIl9fZXNNb2R1bGUiLCJyIiwiYyIsImEiLCJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsIm4iLCJfX3Byb3RvX18iLCJkZWZhdWx0IiwiV2Vha01hcCIsImhhcyIsImdldCIsInNldCIsImhhc093blByb3BlcnR5IiwiY2FsbCIsImdldE93blByb3BlcnR5RGVzY3JpcHRvciIsIlJOQ01hc2tlZFZpZXciLCJpc01hc2tlZFZpZXdBdmFpbGFibGUiLCJVSU1hbmFnZXIiLCJnZXRWaWV3TWFuYWdlckNvbmZpZyIsIk1hc2tlZFZpZXciLCJjaGlsZHJlbiIsIl9yZWYiLCJyZXN0IiwiX29iamVjdFdpdGhvdXRQcm9wZXJ0aWVzMiIsIl9qc3giLCJhc3NpZ24iXSwic291cmNlcyI6WyIuLi8uLi9zcmMvTWFza2VkVmlld05hdGl2ZS50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7QUFHQSxJQUFBQSxLQUFBLEdBQUFDLHVCQUFBLENBQUFDLE9BQUE7QUFDQSxJQUFBQyxZQUFBLEdBQUFELE9BQUE7QUFHQSxJQUFBRSxXQUFBLEdBQUFGLE9BQUE7QUFBQSxJQUFBRyxTQUFBO0FBQUEsSUFBQUMsS0FBQTtBQUFBLFNBQUFMLHdCQUFBTSxDQUFBLEVBQUFDLENBQUEsU0FBQUEsQ0FBQSxJQUFBRCxDQUFBLElBQUFBLENBQUEsQ0FBQUUsVUFBQSxTQUFBRixDQUFBLE1BQUFHLENBQUEsRUFBQUMsQ0FBQSxFQUFBQyxDQUFBLEdBQUFDLE1BQUEsQ0FBQUMsY0FBQSxFQUFBQyxDQUFBLEtBQUFDLFNBQUEsUUFBQUMsT0FBQSxFQUFBVixDQUFBLFFBQUFNLE1BQUEsQ0FBQU4sQ0FBQSxNQUFBQSxDQUFBLFNBQUFRLENBQUEsTUFBQVQsS0FBQSx5QkFBQVksT0FBQSxLQUFBWixLQUFBLE9BQUFZLE9BQUEsS0FBQVosS0FBQSxRQUFBQSxLQUFBLENBQUFhLEdBQUEsQ0FBQVosQ0FBQSxVQUFBRCxLQUFBLENBQUFjLEdBQUEsQ0FBQWIsQ0FBQSxHQUFBRCxLQUFBLENBQUFlLEdBQUEsQ0FBQWQsQ0FBQSxFQUFBUSxDQUFBLFVBQUFKLENBQUEsSUFBQUosQ0FBQSxnQkFBQUksQ0FBQSxPQUFBVyxjQUFBLENBQUFDLElBQUEsQ0FBQWhCLENBQUEsRUFBQUksQ0FBQSxPQUFBRCxDQUFBLEdBQUFFLENBQUEsSUFBQUMsTUFBQSxDQUFBVyx3QkFBQSxDQUFBakIsQ0FBQSxFQUFBSSxDQUFBLE9BQUFELENBQUEsQ0FBQVUsR0FBQSxJQUFBVixDQUFBLENBQUFXLEdBQUEsSUFBQVQsQ0FBQSxDQUFBRyxDQUFBLEVBQUFKLENBQUEsRUFBQUQsQ0FBQSxJQUFBSyxDQUFBLENBQUFKLENBQUEsSUFBQUosQ0FBQSxDQUFBSSxDQUFBLFdBQUFJLENBQUE7QUFPQSxJQUFJVSxhQUFxRDtBQUV6RCxJQUFJO0VBR0ZBLGFBQWEsR0FBR3ZCLE9BQU8sQ0FBQyx1Q0FBdUMsQ0FBQyxDQUFDZSxPQUFPO0FBQzFFLENBQUMsQ0FBQyxPQUFPVixDQUFDLEVBQUUsQ0FDVjtBQUdGLElBQU1tQixxQkFBcUIsR0FDekJDLHNCQUFTLENBQUNDLG9CQUFvQixDQUFDLGVBQWUsQ0FBQyxJQUFJLElBQUk7QUFFbEQsU0FBU0MsVUFBVUEsS0FBQSxFQUErQjtFQUFBLElBQTVCQyxRQUFRLEdBQUFDLElBQUEsQ0FBUkQsUUFBUTtJQUFLRSxJQUFBLE9BQUFDLHlCQUFBLENBQUFoQixPQUFBLEVBQUFjLElBQUEsRUFBQTFCLFNBQUE7RUFDeEMsSUFBSXFCLHFCQUFxQixJQUFJRCxhQUFhLEVBQUU7SUFDMUMsT0FBTyxJQUFBUyxlQUFBLEVBQUNULGFBQWEsRUFBQVosTUFBQSxDQUFBc0IsTUFBQSxLQUFLSCxJQUFJO01BQUFGLFFBQUEsRUFBR0E7SUFBQSxFQUF3QixDQUFDO0VBQzVEO0VBRUEsT0FBT0EsUUFBUTtBQUNqQiIsImlnbm9yZUxpc3QiOltdfQ==

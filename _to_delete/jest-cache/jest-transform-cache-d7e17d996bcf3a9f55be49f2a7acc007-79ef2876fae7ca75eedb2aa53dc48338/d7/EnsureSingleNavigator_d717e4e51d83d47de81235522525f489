@@ -1,0 +1,41 @@
+4090aff77d901a216bc2506724e4826a
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.EnsureSingleNavigator = EnsureSingleNavigator;
+exports.SingleNavigatorContext = void 0;
+var React = _interopRequireWildcard(require("react"));
+var _jsxRuntime = require("react/jsx-runtime");
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+var MULTIPLE_NAVIGATOR_ERROR = `Another navigator is already registered for this container. You likely have multiple navigators under a single "NavigationContainer" or "Screen". Make sure each navigator is under a separate "Screen" container. See https://reactnavigation.org/docs/nesting-navigators for a guide on nesting.`;
+var SingleNavigatorContext = exports.SingleNavigatorContext = React.createContext(undefined);
+function EnsureSingleNavigator(_ref) {
+  var children = _ref.children;
+  var navigatorKeyRef = React.useRef(undefined);
+  var value = React.useMemo(function () {
+    return {
+      register: function register(key) {
+        var currentKey = navigatorKeyRef.current;
+        if (currentKey !== undefined && key !== currentKey) {
+          throw new Error(MULTIPLE_NAVIGATOR_ERROR);
+        }
+        navigatorKeyRef.current = key;
+      },
+      unregister: function unregister(key) {
+        var currentKey = navigatorKeyRef.current;
+        if (key !== currentKey) {
+          return;
+        }
+        navigatorKeyRef.current = undefined;
+      }
+    };
+  }, []);
+  return (0, _jsxRuntime.jsx)(SingleNavigatorContext.Provider, {
+    value: value,
+    children: children
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl9qc3hSdW50aW1lIiwiY2FjaGUiLCJlIiwidCIsIl9fZXNNb2R1bGUiLCJyIiwiYyIsImEiLCJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsIm4iLCJfX3Byb3RvX18iLCJkZWZhdWx0IiwiV2Vha01hcCIsImhhcyIsImdldCIsInNldCIsImhhc093blByb3BlcnR5IiwiY2FsbCIsImdldE93blByb3BlcnR5RGVzY3JpcHRvciIsIk1VTFRJUExFX05BVklHQVRPUl9FUlJPUiIsIlNpbmdsZU5hdmlnYXRvckNvbnRleHQiLCJleHBvcnRzIiwiY3JlYXRlQ29udGV4dCIsInVuZGVmaW5lZCIsIkVuc3VyZVNpbmdsZU5hdmlnYXRvciIsImNoaWxkcmVuIiwiX3JlZiIsIm5hdmlnYXRvcktleVJlZiIsInVzZVJlZiIsInZhbHVlIiwidXNlTWVtbyIsInJlZ2lzdGVyIiwia2V5IiwiY3VycmVudEtleSIsImN1cnJlbnQiLCJFcnJvciIsInVucmVnaXN0ZXIiLCJfanN4IiwiUHJvdmlkZXIiXSwic291cmNlcyI6WyIuLi8uLi9zcmMvRW5zdXJlU2luZ2xlTmF2aWdhdG9yLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7OztBQUFBLElBQUFBLEtBQUEsR0FBQUMsdUJBQUEsQ0FBQUMsT0FBQTtBQUErQixJQUFBQyxXQUFBLEdBQUFELE9BQUE7QUFBQSxJQUFBRSxLQUFBO0FBQUEsU0FBQUgsd0JBQUFJLENBQUEsRUFBQUMsQ0FBQSxTQUFBQSxDQUFBLElBQUFELENBQUEsSUFBQUEsQ0FBQSxDQUFBRSxVQUFBLFNBQUFGLENBQUEsTUFBQUcsQ0FBQSxFQUFBQyxDQUFBLEVBQUFDLENBQUEsR0FBQUMsTUFBQSxDQUFBQyxjQUFBLEVBQUFDLENBQUEsS0FBQUMsU0FBQSxRQUFBQyxPQUFBLEVBQUFWLENBQUEsUUFBQU0sTUFBQSxDQUFBTixDQUFBLE1BQUFBLENBQUEsU0FBQVEsQ0FBQSxNQUFBVCxLQUFBLHlCQUFBWSxPQUFBLEtBQUFaLEtBQUEsT0FBQVksT0FBQSxLQUFBWixLQUFBLFFBQUFBLEtBQUEsQ0FBQWEsR0FBQSxDQUFBWixDQUFBLFVBQUFELEtBQUEsQ0FBQWMsR0FBQSxDQUFBYixDQUFBLEdBQUFELEtBQUEsQ0FBQWUsR0FBQSxDQUFBZCxDQUFBLEVBQUFRLENBQUEsVUFBQUosQ0FBQSxJQUFBSixDQUFBLGdCQUFBSSxDQUFBLE9BQUFXLGNBQUEsQ0FBQUMsSUFBQSxDQUFBaEIsQ0FBQSxFQUFBSSxDQUFBLE9BQUFELENBQUEsR0FBQUUsQ0FBQSxJQUFBQyxNQUFBLENBQUFXLHdCQUFBLENBQUFqQixDQUFBLEVBQUFJLENBQUEsT0FBQUQsQ0FBQSxDQUFBVSxHQUFBLElBQUFWLENBQUEsQ0FBQVcsR0FBQSxJQUFBVCxDQUFBLENBQUFHLENBQUEsRUFBQUosQ0FBQSxFQUFBRCxDQUFBLElBQUFLLENBQUEsQ0FBQUosQ0FBQSxJQUFBSixDQUFBLENBQUFJLENBQUEsV0FBQUksQ0FBQTtBQU0vQixJQUFNVSx3QkFBd0IsR0FBRyxvU0FBb1M7QUFFOVQsSUFBTUMsc0JBQXNCLEdBQUFDLE9BQUEsQ0FBQUQsc0JBQUEsR0FBR3hCLEtBQUssQ0FBQzBCLGFBQWEsQ0FNdkRDLFNBQVMsQ0FBQztBQUtMLFNBQVNDLHFCQUFxQkEsS0FBQSxFQUFzQjtFQUFBLElBQW5CQyxRQUFBLEdBQUFDLElBQUEsQ0FBQUQsUUFBQTtFQUN0QyxJQUFNRSxlQUFlLEdBQUcvQixLQUFLLENBQUNnQyxNQUFNLENBQXFCTCxTQUFTLENBQUM7RUFFbkUsSUFBTU0sS0FBSyxHQUFHakMsS0FBSyxDQUFDa0MsT0FBTyxDQUN6QjtJQUFBLE9BQU87TUFDTEMsUUFBUSxXQUFSQSxRQUFRQSxDQUFDQyxHQUFXLEVBQUU7UUFDcEIsSUFBTUMsVUFBVSxHQUFHTixlQUFlLENBQUNPLE9BQU87UUFFMUMsSUFBSUQsVUFBVSxLQUFLVixTQUFTLElBQUlTLEdBQUcsS0FBS0MsVUFBVSxFQUFFO1VBQ2xELE1BQU0sSUFBSUUsS0FBSyxDQUFDaEIsd0JBQXdCLENBQUM7UUFDM0M7UUFFQVEsZUFBZSxDQUFDTyxPQUFPLEdBQUdGLEdBQUc7TUFDL0IsQ0FBQztNQUNESSxVQUFVLFdBQVZBLFVBQVVBLENBQUNKLEdBQVcsRUFBRTtRQUN0QixJQUFNQyxVQUFVLEdBQUdOLGVBQWUsQ0FBQ08sT0FBTztRQUUxQyxJQUFJRixHQUFHLEtBQUtDLFVBQVUsRUFBRTtVQUN0QjtRQUNGO1FBRUFOLGVBQWUsQ0FBQ08sT0FBTyxHQUFHWCxTQUFTO01BQ3JDO0lBQ0YsQ0FBQztFQUFBLENBQUMsRUFDRixFQUNGLENBQUM7RUFFRCxPQUNFLElBQUFjLGVBQUEsRUFBQ2pCLHNCQUFzQixDQUFDa0IsUUFBUTtJQUFDVCxLQUFLLEVBQUVBLEtBQU07SUFBQUosUUFBQSxFQUMzQ0E7RUFBUSxDQUNzQixDQUFDO0FBRXRDIiwiaWdub3JlTGlzdCI6W119

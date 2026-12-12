@@ -294,7 +294,10 @@ export interface FixRequest {
 
 export interface NewRequestInput {
   categoryId: string;
+  /** A checklist item id, or 'custom' for Something else. */
   itemId: string;
+  /** Required with itemId 'custom': the member's own words. */
+  title?: string;
   room?: string;
   notes?: string;
   timeWindow: TimeWindow;

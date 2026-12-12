@@ -1,0 +1,41 @@
+8bd44c9b51eaa194af6559a4e7a92427
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+var _toConsumableArray2 = _interopRequireDefault(require("@babel/runtime/helpers/toConsumableArray"));
+var _createClass2 = _interopRequireDefault(require("@babel/runtime/helpers/createClass"));
+var _classCallCheck2 = _interopRequireDefault(require("@babel/runtime/helpers/classCallCheck"));
+var _possibleConstructorReturn2 = _interopRequireDefault(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _react = require("react");
+var FilterPrimitive = function (_react$Component) {
+  function FilterPrimitive() {
+    var _this;
+    (0, _classCallCheck2.default)(this, FilterPrimitive);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, FilterPrimitive, (0, _toConsumableArray2.default)(args));
+    _this.root = null;
+    _this.refMethod = function (instance) {
+      _this.root = instance;
+    };
+    _this.setNativeProps = function (props) {
+      var _this$root;
+      (_this$root = _this.root) === null || _this$root === void 0 || _this$root.setNativeProps(props);
+    };
+    return _this;
+  }
+  (0, _inherits2.default)(FilterPrimitive, _react$Component);
+  return (0, _createClass2.default)(FilterPrimitive);
+}(_react.Component);
+FilterPrimitive.defaultPrimitiveProps = {};
+exports.default = FilterPrimitive;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfcmVhY3QiLCJyZXF1aXJlIiwiRmlsdGVyUHJpbWl0aXZlIiwiX3JlYWN0JENvbXBvbmVudCIsIl90aGlzIiwiX2NsYXNzQ2FsbENoZWNrMiIsImRlZmF1bHQiLCJfbGVuIiwiYXJndW1lbnRzIiwibGVuZ3RoIiwiYXJncyIsIkFycmF5IiwiX2tleSIsIl9jYWxsU3VwZXIiLCJfdG9Db25zdW1hYmxlQXJyYXkyIiwicm9vdCIsInJlZk1ldGhvZCIsImluc3RhbmNlIiwic2V0TmF0aXZlUHJvcHMiLCJwcm9wcyIsIl90aGlzJHJvb3QiLCJfaW5oZXJpdHMyIiwiX2NyZWF0ZUNsYXNzMiIsIkNvbXBvbmVudCIsImRlZmF1bHRQcmltaXRpdmVQcm9wcyIsImV4cG9ydHMiXSwic291cmNlcyI6WyIuLi8uLi8uLi8uLi9zcmMvZWxlbWVudHMvZmlsdGVycy9GaWx0ZXJQcmltaXRpdmUudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7QUFBQSxJQUFBQSxNQUFBLEdBQUFDLE9BQUE7QUFBQSxJQVlxQkMsZUFBZSxhQUFBQyxnQkFBQTtFQUFBLFNBQUFELGdCQUFBO0lBQUEsSUFBQUUsS0FBQTtJQUFBLElBQUFDLGdCQUFBLENBQUFDLE9BQUEsUUFBQUosZUFBQTtJQUFBLFNBQUFLLElBQUEsR0FBQUMsU0FBQSxDQUFBQyxNQUFBLEVBQUFDLElBQUEsT0FBQUMsS0FBQSxDQUFBSixJQUFBLEdBQUFLLElBQUEsTUFBQUEsSUFBQSxHQUFBTCxJQUFBLEVBQUFLLElBQUE7TUFBQUYsSUFBQSxDQUFBRSxJQUFBLElBQUFKLFNBQUEsQ0FBQUksSUFBQTtJQUFBO0lBQUFSLEtBQUEsR0FBQVMsVUFBQSxPQUFBWCxlQUFBLE1BQUFZLG1CQUFBLENBQUFSLE9BQUEsRUFBQUksSUFBQTtJQUFBTixLQUFBLENBSWxDVyxJQUFJLEdBQWdELElBQUk7SUFBQVgsS0FBQSxDQUt4RFksU0FBUyxHQUNQLFVBQUFDLFFBQXFELEVBQ2xEO01BQ0hiLEtBQUEsQ0FBS1csSUFBSSxHQUFHRSxRQUFRO0lBQ3RCLENBQUM7SUFBQWIsS0FBQSxDQUVEYyxjQUFjLEdBQUksVUFBQUMsS0FBUSxFQUFLO01BQUEsSUFBQUMsVUFBQTtNQUM3QixDQUFBQSxVQUFBLEdBQUFoQixLQUFBLENBQUtXLElBQUksY0FBQUssVUFBQSxlQUFUQSxVQUFBLENBQVdGLGNBQWMsQ0FBQ0MsS0FBSyxDQUFDO0lBQ2xDLENBQUM7SUFBQSxPQUFBZixLQUFBO0VBQUE7RUFBQSxJQUFBaUIsVUFBQSxDQUFBZixPQUFBLEVBQUFKLGVBQUEsRUFBQUMsZ0JBQUE7RUFBQSxXQUFBbUIsYUFBQSxDQUFBaEIsT0FBQSxFQUFBSixlQUFBO0FBQUEsRUFqQjZDRixNQUFBLENBQUF1QixTQUFTO0FBQXBDckIsZUFBZSxDQU0zQnNCLHFCQUFxQixHQUMxQixDQUFDLENBQUM7QUFXTEMsT0FBQSxDQUFBbkIsT0FBQSxHQUFBSixlQUFBIiwiaWdub3JlTGlzdCI6W119

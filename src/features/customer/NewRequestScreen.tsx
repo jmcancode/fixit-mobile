@@ -24,6 +24,12 @@ import type {CustomerStackParamList} from '@/navigation/types';
 
 type Props = NativeStackScreenProps<CustomerStackParamList, 'NewRequest'>;
 
+// "Something else": a fix in the member's own words. As the item it sits
+// under the chosen category; as the chip too, it fits no category. Matches
+// CUSTOM_PICK in fixit-server (utils/requestPick.js).
+const CUSTOM = 'custom';
+const CUSTOM_LABEL = 'Something else';
+
 const WINDOWS: {value: TimeWindow; label: string}[] = [
   {value: 'mornings', label: 'Mornings'},
   {value: 'afternoons', label: 'Afternoons'},
@@ -31,14 +37,15 @@ const WINDOWS: {value: TimeWindow; label: string}[] = [
 ];
 
 export function NewRequestScreen({navigation, route}: Props) {
-  const c = useColors();
   const {checklist} = useContent();
   const [categoryId, setCategoryId] = useState(
-    route.params?.categoryId ?? checklist.categories[0]?.id,
+    route.params?.categoryId ?? checklist.categories[0]?.id ?? CUSTOM,
   );
   const [itemId, setItemId] = useState<string | undefined>(
     route.params?.itemId,
   );
+  // Kept while they switch categories, so their words aren't lost.
+  const [title, setTitle] = useState('');
   const [room, setRoom] = useState('');
   const [notes, setNotes] = useState('');
   const [timeWindow, setTimeWindow] = useState<TimeWindow>('any');
@@ -49,16 +56,32 @@ export function NewRequestScreen({navigation, route}: Props) {
     () => checklist.categories.find((cat) => cat.id === categoryId),
     [checklist, categoryId],
   );
+  const items = useMemo(
+    () => (category?.items ?? []).filter((item) => item.id !== CUSTOM),
+    [category],
+  );
+
+  const onItsOwn = categoryId === CUSTOM;
+  const pick = onItsOwn ? CUSTOM : itemId;
+  const custom = pick === CUSTOM;
+  const words = title.trim();
+  const ready = Boolean(pick) && (!custom || words.length > 0);
+
+  const chooseCategory = (id: string) => {
+    setCategoryId(id);
+    setItemId(undefined);
+  };
 
   const submit = async () => {
-    if (!category || !itemId) return;
+    if (!ready || !pick || (!onItsOwn && !category)) return;
     try {
       setStage(photos.length ? 'uploading' : 'sending');
       const photoPaths = await uploadPhotos(photos, 'request');
       setStage('sending');
       const created = await createRequest({
-        categoryId: category.id,
-        itemId,
+        categoryId: onItsOwn ? CUSTOM : category!.id,
+        itemId: pick,
+        title: custom ? words : undefined,
         room: room.trim() || undefined,
         notes: notes.trim() || undefined,
         timeWindow,
@@ -74,6 +97,22 @@ export function NewRequestScreen({navigation, route}: Props) {
 
   const busy = stage !== 'idle';
 
+  const describe = (
+    <View style={styles.describe}>
+      <Input
+        label='Describe it in a few words'
+        placeholder='Ceiling fan wobbles, gate won’t latch…'
+        value={title}
+        onChangeText={setTitle}
+        maxLength={120}
+        autoFocus
+        autoCapitalize='sentences'
+        returnKeyType='done'
+        submitBehavior='blurAndSubmit'
+      />
+    </View>
+  );
+
   return (
     <Screen scroll edges={[]}>
       <SectionHeader title='What needs fixing' />
@@ -83,42 +122,38 @@ export function NewRequestScreen({navigation, route}: Props) {
             key={cat.id}
             label={cat.name}
             selected={cat.id === categoryId}
-            onPress={() => {
-              setCategoryId(cat.id);
-              setItemId(undefined);
-            }}
+            onPress={() => chooseCategory(cat.id)}
           />
         ))}
+        <Chip
+          label={CUSTOM_LABEL}
+          selected={onItsOwn}
+          onPress={() => chooseCategory(CUSTOM)}
+        />
       </View>
-      <View style={styles.items} accessibilityRole='radiogroup'>
-        {category?.items.map((item) => {
-          const on = item.id === itemId;
-          return (
-            <Pressable
-              key={item.id}
-              accessibilityRole='radio'
-              accessibilityState={{selected: on}}
-              onPress={() => {
-                haptic('selection');
-                setItemId(item.id);
-              }}
-              style={[
-                styles.item,
-                {
-                  backgroundColor: c.surfaceAlt,
-                  borderColor: on ? c.check : c.border,
-                },
-              ]}>
-              <Icon
-                name={on ? 'radio-button-on' : 'radio-button-off'}
-                size={22}
-                color={on ? c.check : c.borderStrong}
+
+      {onItsOwn ? (
+        describe
+      ) : (
+        <>
+          <View style={styles.items} accessibilityRole='radiogroup'>
+            {items.map((item) => (
+              <Option
+                key={item.id}
+                label={item.label}
+                selected={item.id === itemId}
+                onPress={() => setItemId(item.id)}
               />
-              <Text style={styles.flex}>{item.label}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+            ))}
+            <Option
+              label={CUSTOM_LABEL}
+              selected={custom}
+              onPress={() => setItemId(CUSTOM)}
+            />
+          </View>
+          {custom ? describe : null}
+        </>
+      )}
 
       <SectionHeader title='Details' />
       <View style={styles.form}>
@@ -162,15 +197,52 @@ export function NewRequestScreen({navigation, route}: Props) {
           }
           onPress={submit}
           loading={busy}
-          disabled={!itemId}
+          disabled={!ready}
         />
-        {!itemId ? (
+        {!ready ? (
           <Text variant='caption' muted center>
-            Pick what needs fixing to continue.
+            {custom
+              ? 'Describe what needs fixing to continue.'
+              : 'Pick what needs fixing to continue.'}
           </Text>
         ) : null}
       </View>
     </Screen>
+  );
+}
+
+function Option({
+  label,
+  selected,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+}) {
+  const c = useColors();
+  return (
+    <Pressable
+      accessibilityRole='radio'
+      accessibilityState={{selected}}
+      onPress={() => {
+        haptic('selection');
+        onPress();
+      }}
+      style={[
+        styles.item,
+        {
+          backgroundColor: c.surfaceAlt,
+          borderColor: selected ? c.check : c.border,
+        },
+      ]}>
+      <Icon
+        name={selected ? 'radio-button-on' : 'radio-button-off'}
+        size={22}
+        color={selected ? c.check : c.borderStrong}
+      />
+      <Text style={styles.flex}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -183,6 +255,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   items: {gap: spacing.sm},
+  describe: {marginTop: spacing.md},
   item: {
     minHeight: TAP + 4,
     flexDirection: 'row',

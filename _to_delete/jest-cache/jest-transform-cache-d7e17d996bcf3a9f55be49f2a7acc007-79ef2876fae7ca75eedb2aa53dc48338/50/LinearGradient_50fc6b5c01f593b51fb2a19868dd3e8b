@@ -1,0 +1,91 @@
+57b0d881cb759441d2cd85777ab1f805
+"use strict";
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _classCallCheck2 = _interopRequireDefault2(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault2(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault2(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault2(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault2(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var React = _interopRequireWildcard(require("react"));
+var _extractGradient = _interopRequireDefault(require("../lib/extract/extractGradient"));
+var _Shape = _interopRequireDefault(require("./Shape"));
+var _LinearGradientNativeComponent = _interopRequireDefault(require("../fabric/LinearGradientNativeComponent"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+function _interopRequireWildcard(e, t) {
+  if ("function" == typeof WeakMap) var r = new WeakMap(),
+    n = new WeakMap();
+  return (_interopRequireWildcard = function _interopRequireWildcard(e, t) {
+    if (!t && e && e.__esModule) return e;
+    var o,
+      i,
+      f = {
+        __proto__: null,
+        default: e
+      };
+    if (null === e || "object" != typeof e && "function" != typeof e) return f;
+    if (o = t ? n : r) {
+      if (o.has(e)) return o.get(e);
+      o.set(e, f);
+    }
+    for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]);
+    return f;
+  })(e, t);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+var LinearGradient = function (_Shape$default) {
+  function LinearGradient() {
+    (0, _classCallCheck2.default)(this, LinearGradient);
+    return _callSuper(this, LinearGradient, arguments);
+  }
+  (0, _inherits2.default)(LinearGradient, _Shape$default);
+  return (0, _createClass2.default)(LinearGradient, [{
+    key: "render",
+    value: function render() {
+      var _this = this;
+      var props = this.props;
+      var x1 = props.x1,
+        y1 = props.y1,
+        x2 = props.x2,
+        y2 = props.y2;
+      var linearGradientProps = {
+        x1: x1,
+        y1: y1,
+        x2: x2,
+        y2: y2
+      };
+      return React.createElement(_LinearGradientNativeComponent.default, _extends({
+        ref: function ref(_ref) {
+          return _this.refMethod(_ref);
+        }
+      }, linearGradientProps, (0, _extractGradient.default)(props, this)));
+    }
+  }]);
+}(_Shape.default);
+LinearGradient.displayName = 'LinearGradient';
+LinearGradient.defaultProps = {
+  x1: '0%',
+  y1: '0%',
+  x2: '100%',
+  y2: '0%'
+};
+exports.default = LinearGradient;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl9leHRyYWN0R3JhZGllbnQiLCJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0IiwiX1NoYXBlIiwiX0xpbmVhckdyYWRpZW50TmF0aXZlQ29tcG9uZW50IiwiZSIsIl9fZXNNb2R1bGUiLCJkZWZhdWx0IiwidCIsIldlYWtNYXAiLCJyIiwibiIsIm8iLCJpIiwiZiIsIl9fcHJvdG9fXyIsImhhcyIsImdldCIsInNldCIsImhhc093blByb3BlcnR5IiwiY2FsbCIsIk9iamVjdCIsImRlZmluZVByb3BlcnR5IiwiZ2V0T3duUHJvcGVydHlEZXNjcmlwdG9yIiwiX2V4dGVuZHMiLCJhc3NpZ24iLCJiaW5kIiwiYXJndW1lbnRzIiwibGVuZ3RoIiwiYXBwbHkiLCJMaW5lYXJHcmFkaWVudCIsIl9TaGFwZSRkZWZhdWx0IiwiX2NsYXNzQ2FsbENoZWNrMiIsIl9jYWxsU3VwZXIiLCJfaW5oZXJpdHMyIiwiX2NyZWF0ZUNsYXNzMiIsImtleSIsInZhbHVlIiwicmVuZGVyIiwiX3RoaXMiLCJwcm9wcyIsIngxIiwieTEiLCJ4MiIsInkyIiwibGluZWFyR3JhZGllbnRQcm9wcyIsImNyZWF0ZUVsZW1lbnQiLCJyZWYiLCJyZWZNZXRob2QiLCJkaXNwbGF5TmFtZSIsImRlZmF1bHRQcm9wcyIsImV4cG9ydHMiXSwic291cmNlcyI6WyIuLi8uLi8uLi9zcmMvZWxlbWVudHMvTGluZWFyR3JhZGllbnQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7OztBQUNBLElBQUFBLEtBQUEsR0FBQUMsdUJBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFDLGdCQUFBLEdBQUFDLHNCQUFBLENBQUFGLE9BQUE7QUFFQSxJQUFBRyxNQUFBLEdBQUFELHNCQUFBLENBQUFGLE9BQUE7QUFDQSxJQUFBSSw4QkFBQSxHQUFBRixzQkFBQSxDQUFBRixPQUFBO0FBQTBFLFNBQUFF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

@@ -39,8 +39,9 @@ const mapsUrl = (address: string) =>
     : `geo:0,0?q=${encodeURIComponent(address)}`;
 
 /**
- * One job. The visit steps sit at the top with one button: the next thing to
- * do. A paid job that hasn't started says so first, so the before photos
+ * One job. The visit steps sit at the top with one button, always on the step
+ * to do now: I'm on the way, I've arrived, The job is complete, then Send the
+ * invoice. A paid job that hasn't started says so first, so the before photos
  * happen before the work.
  */
 export function TechJobDetailScreen({navigation, route}: Props) {
@@ -90,7 +91,7 @@ export function TechJobDetailScreen({navigation, route}: Props) {
       setData({...job, status: updated.status});
       toastSuccess(
         'Marked on the way',
-        'Next: take before photos when you get there.',
+        'Tap I’ve arrived when you get there.',
       );
     } catch (e) {
       toastError('Couldn’t update the job', toApiError(e).message);
@@ -111,24 +112,26 @@ export function TechJobDetailScreen({navigation, route}: Props) {
         return (
           <>
             <Button
-              label='I’m on my way'
+              label='I’m on the way'
               icon='car-outline'
+              size='lg'
               onPress={onTheWay}
               loading={busy}
             />
             <Button
-              label='Already here? Skip to photos'
+              label='I’m already here'
               variant='ghost'
               size='sm'
               onPress={goStart}
+              disabled={busy}
             />
           </>
         );
       case 'before':
         return (
           <Button
-            label='Take before photos'
-            icon='camera-outline'
+            label='I’ve arrived'
+            icon='location-outline'
             size='lg'
             onPress={goStart}
           />
@@ -136,7 +139,7 @@ export function TechJobDetailScreen({navigation, route}: Props) {
       case 'work':
         return (
           <Button
-            label='Finish the report'
+            label='The job is complete'
             icon='checkmark-done-outline'
             size='lg'
             onPress={goFinish}

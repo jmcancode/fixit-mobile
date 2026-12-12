@@ -1,0 +1,43 @@
+4a196af6865607700f62fc9bf14f312e
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.HeaderIcon = HeaderIcon;
+exports.ICON_SIZE = exports.ICON_MARGIN = void 0;
+var _objectWithoutProperties2 = _interopRequireDefault(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _native = require("@react-navigation/native");
+var _reactNative = require("react-native");
+var _jsxRuntime = require("react/jsx-runtime");
+var _excluded = ["source", "style"];
+function HeaderIcon(_ref) {
+  var source = _ref.source,
+    style = _ref.style,
+    rest = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+  var _useTheme = (0, _native.useTheme)(),
+    colors = _useTheme.colors;
+  var _useLocale = (0, _native.useLocale)(),
+    direction = _useLocale.direction;
+  return (0, _jsxRuntime.jsx)(_reactNative.Image, Object.assign({
+    source: source,
+    resizeMode: "contain",
+    fadeDuration: 0,
+    tintColor: colors.text,
+    style: [styles.icon, direction === 'rtl' && styles.flip, style]
+  }, rest));
+}
+var ICON_SIZE = exports.ICON_SIZE = _reactNative.Platform.OS === 'ios' ? 21 : 24;
+var ICON_MARGIN = exports.ICON_MARGIN = _reactNative.Platform.OS === 'ios' ? 8 : 3;
+var styles = _reactNative.StyleSheet.create({
+  icon: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
+    margin: ICON_MARGIN
+  },
+  flip: {
+    transform: 'scaleX(-1)'
+  }
+});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfbmF0aXZlIiwicmVxdWlyZSIsIl9yZWFjdE5hdGl2ZSIsIl9qc3hSdW50aW1lIiwiX2V4Y2x1ZGVkIiwiSGVhZGVySWNvbiIsInNvdXJjZSIsIl9yZWYiLCJzdHlsZSIsInJlc3QiLCJfb2JqZWN0V2l0aG91dFByb3BlcnRpZXMyIiwiZGVmYXVsdCIsIl91c2VUaGVtZSIsInVzZVRoZW1lIiwiY29sb3JzIiwiX3VzZUxvY2FsZSIsInVzZUxvY2FsZSIsImRpcmVjdGlvbiIsIl9qc3giLCJJbWFnZSIsIk9iamVjdCIsImFzc2lnbiIsInJlc2l6ZU1vZGUiLCJmYWRlRHVyYXRpb24iLCJ0aW50Q29sb3IiLCJ0ZXh0Iiwic3R5bGVzIiwiaWNvbiIsImZsaXAiLCJJQ09OX1NJWkUiLCJleHBvcnRzIiwiUGxhdGZvcm0iLCJPUyIsIklDT05fTUFSR0lOIiwiU3R5bGVTaGVldCIsImNyZWF0ZSIsIndpZHRoIiwiaGVpZ2h0IiwibWFyZ2luIiwidHJhbnNmb3JtIl0sInNvdXJjZXMiOlsiLi4vLi4vLi4vc3JjL0hlYWRlci9IZWFkZXJJY29uLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7O0FBQUEsSUFBQUEsT0FBQSxHQUFBQyxPQUFBO0FBQ0EsSUFBQUMsWUFBQSxHQUFBRCxPQUFBO0FBQTRFLElBQUFFLFdBQUEsR0FBQUYsT0FBQTtBQUFBLElBQUFHLFNBQUE7QUFFckUsU0FBU0MsVUFBVUEsS0FBQSxFQUF5QztFQUFBLElBQXRDQyxNQUFNLEdBQUFDLElBQUEsQ0FBTkQsTUFBTTtJQUFFRSxLQUFLLEdBQUFELElBQUEsQ0FBTEMsS0FBSztJQUFLQyxJQUFBLE9BQUFDLHlCQUFBLENBQUFDLE9BQUEsRUFBQUosSUFBQSxFQUFBSCxTQUFBO0VBQzdDLElBQUFRLFNBQUEsR0FBbUIsSUFBQUMsZ0JBQVEsRUFBQyxDQUFDO0lBQXJCQyxNQUFBLEdBQUFBLFNBQUEsQ0FBQUEsTUFBQTtFQUNSLElBQUFDLFVBQUEsR0FBc0IsSUFBQUMsaUJBQVMsRUFBQyxDQUFDO0lBQXpCQyxTQUFBLEdBQUFGLFVBQUEsQ0FBQUUsU0FBQTtFQUVSLE9BQ0UsSUFBQUMsZUFBQSxFQUFDQyxrQkFBSyxFQUFBQyxNQUFBLENBQUFDLE1BQUE7SUFDSmYsTUFBTSxFQUFFQSxNQUFPO0lBQ2ZnQixVQUFVLEVBQUMsU0FBUztJQUNwQkMsWUFBWSxFQUFFLENBQUU7SUFDaEJDLFNBQVMsRUFBRVYsTUFBTSxDQUFDVyxJQUFLO0lBQ3ZCakIsS0FBSyxFQUFFLENBQUNrQixNQUFNLENBQUNDLElBQUksRUFBRVYsU0FBUyxLQUFLLEtBQUssSUFBSVMsTUFBTSxDQUFDRSxJQUFJLEVBQUVwQixLQUFLO0VBQUUsR0FDNURDLElBQUEsQ0FDTCxDQUFDO0FBRU47QUFFTyxJQUFNb0IsU0FBUyxHQUFBQyxPQUFBLENBQUFELFNBQUEsR0FBR0UscUJBQVEsQ0FBQ0MsRUFBRSxLQUFLLEtBQUssR0FBRyxFQUFFLEdBQUcsRUFBRTtBQUNqRCxJQUFNQyxXQUFXLEdBQUFILE9BQUEsQ0FBQUcsV0FBQSxHQUFHRixxQkFBUSxDQUFDQyxFQUFFLEtBQUssS0FBSyxHQUFHLENBQUMsR0FBRyxDQUFDO0FBRXhELElBQU1OLE1BQU0sR0FBR1EsdUJBQVUsQ0FBQ0MsTUFBTSxDQUFDO0VBQy9CUixJQUFJLEVBQUU7SUFDSlMsS0FBSyxFQUFFUCxTQUFTO0lBQ2hCUSxNQUFNLEVBQUVSLFNBQVM7SUFDakJTLE1BQU0sRUFBRUw7RUFDVixDQUFDO0VBQ0RMLElBQUksRUFBRTtJQUNKVyxTQUFTLEVBQUU7RUFDYjtBQUNGLENBQUMsQ0FBQyIsImlnbm9yZUxpc3QiOltdfQ==

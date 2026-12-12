@@ -1,0 +1,230 @@
+ef6c5084498f773cbed16baa3fa0723a
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+var _exportNames = {
+  Assets: true,
+  Background: true,
+  Badge: true,
+  Button: true,
+  getDefaultSidebarWidth: true,
+  getDefaultHeaderHeight: true,
+  getHeaderTitle: true,
+  Header: true,
+  HeaderBackButton: true,
+  HeaderBackContext: true,
+  HeaderBackground: true,
+  HeaderButton: true,
+  HeaderHeightContext: true,
+  HeaderShownContext: true,
+  HeaderTitle: true,
+  useHeaderHeight: true,
+  getLabel: true,
+  Label: true,
+  Lazy: true,
+  MissingIcon: true,
+  PlatformPressable: true,
+  ResourceSavingView: true,
+  SafeAreaProviderCompat: true,
+  Screen: true,
+  Text: true,
+  useFrameSize: true
+};
+exports.Assets = void 0;
+Object.defineProperty(exports, "Background", {
+  enumerable: true,
+  get: function get() {
+    return _Background.Background;
+  }
+});
+Object.defineProperty(exports, "Badge", {
+  enumerable: true,
+  get: function get() {
+    return _Badge.Badge;
+  }
+});
+Object.defineProperty(exports, "Button", {
+  enumerable: true,
+  get: function get() {
+    return _Button.Button;
+  }
+});
+Object.defineProperty(exports, "Header", {
+  enumerable: true,
+  get: function get() {
+    return _Header.Header;
+  }
+});
+Object.defineProperty(exports, "HeaderBackButton", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderBackButton.HeaderBackButton;
+  }
+});
+Object.defineProperty(exports, "HeaderBackContext", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderBackContext.HeaderBackContext;
+  }
+});
+Object.defineProperty(exports, "HeaderBackground", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderBackground.HeaderBackground;
+  }
+});
+Object.defineProperty(exports, "HeaderButton", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderButton.HeaderButton;
+  }
+});
+Object.defineProperty(exports, "HeaderHeightContext", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderHeightContext.HeaderHeightContext;
+  }
+});
+Object.defineProperty(exports, "HeaderShownContext", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderShownContext.HeaderShownContext;
+  }
+});
+Object.defineProperty(exports, "HeaderTitle", {
+  enumerable: true,
+  get: function get() {
+    return _HeaderTitle.HeaderTitle;
+  }
+});
+Object.defineProperty(exports, "Label", {
+  enumerable: true,
+  get: function get() {
+    return _Label.Label;
+  }
+});
+Object.defineProperty(exports, "Lazy", {
+  enumerable: true,
+  get: function get() {
+    return _Lazy.Lazy;
+  }
+});
+Object.defineProperty(exports, "MissingIcon", {
+  enumerable: true,
+  get: function get() {
+    return _MissingIcon.MissingIcon;
+  }
+});
+Object.defineProperty(exports, "PlatformPressable", {
+  enumerable: true,
+  get: function get() {
+    return _PlatformPressable.PlatformPressable;
+  }
+});
+Object.defineProperty(exports, "ResourceSavingView", {
+  enumerable: true,
+  get: function get() {
+    return _ResourceSavingView.ResourceSavingView;
+  }
+});
+Object.defineProperty(exports, "SafeAreaProviderCompat", {
+  enumerable: true,
+  get: function get() {
+    return _SafeAreaProviderCompat.SafeAreaProviderCompat;
+  }
+});
+Object.defineProperty(exports, "Screen", {
+  enumerable: true,
+  get: function get() {
+    return _Screen.Screen;
+  }
+});
+Object.defineProperty(exports, "Text", {
+  enumerable: true,
+  get: function get() {
+    return _Text.Text;
+  }
+});
+Object.defineProperty(exports, "getDefaultHeaderHeight", {
+  enumerable: true,
+  get: function get() {
+    return _getDefaultHeaderHeight.getDefaultHeaderHeight;
+  }
+});
+Object.defineProperty(exports, "getDefaultSidebarWidth", {
+  enumerable: true,
+  get: function get() {
+    return _getDefaultSidebarWidth.getDefaultSidebarWidth;
+  }
+});
+Object.defineProperty(exports, "getHeaderTitle", {
+  enumerable: true,
+  get: function get() {
+    return _getHeaderTitle.getHeaderTitle;
+  }
+});
+Object.defineProperty(exports, "getLabel", {
+  enumerable: true,
+  get: function get() {
+    return _getLabel.getLabel;
+  }
+});
+Object.defineProperty(exports, "useFrameSize", {
+  enumerable: true,
+  get: function get() {
+    return _useFrameSize.useFrameSize;
+  }
+});
+Object.defineProperty(exports, "useHeaderHeight", {
+  enumerable: true,
+  get: function get() {
+    return _useHeaderHeight.useHeaderHeight;
+  }
+});
+var _backIcon = _interopRequireDefault(require("./assets/back-icon.png"));
+var _backIconMask = _interopRequireDefault(require("./assets/back-icon-mask.png"));
+var _clearIcon = _interopRequireDefault(require("./assets/clear-icon.png"));
+var _closeIcon = _interopRequireDefault(require("./assets/close-icon.png"));
+var _searchIcon = _interopRequireDefault(require("./assets/search-icon.png"));
+var _Background = require("./Background.js");
+var _Badge = require("./Badge.js");
+var _Button = require("./Button.js");
+var _getDefaultSidebarWidth = require("./getDefaultSidebarWidth.js");
+var _getDefaultHeaderHeight = require("./Header/getDefaultHeaderHeight.js");
+var _getHeaderTitle = require("./Header/getHeaderTitle.js");
+var _Header = require("./Header/Header.js");
+var _HeaderBackButton = require("./Header/HeaderBackButton.js");
+var _HeaderBackContext = require("./Header/HeaderBackContext.js");
+var _HeaderBackground = require("./Header/HeaderBackground.js");
+var _HeaderButton = require("./Header/HeaderButton.js");
+var _HeaderHeightContext = require("./Header/HeaderHeightContext.js");
+var _HeaderShownContext = require("./Header/HeaderShownContext.js");
+var _HeaderTitle = require("./Header/HeaderTitle.js");
+var _useHeaderHeight = require("./Header/useHeaderHeight.js");
+var _getLabel = require("./Label/getLabel.js");
+var _Label = require("./Label/Label.js");
+var _Lazy = require("./Lazy.js");
+var _MissingIcon = require("./MissingIcon.js");
+var _PlatformPressable = require("./PlatformPressable.js");
+var _ResourceSavingView = require("./ResourceSavingView.js");
+var _SafeAreaProviderCompat = require("./SafeAreaProviderCompat.js");
+var _Screen = require("./Screen.js");
+var _Text = require("./Text.js");
+var _useFrameSize = require("./useFrameSize.js");
+var _types = require("./types.js");
+Object.keys(_types).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
+  if (key in exports && exports[key] === _types[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _types[key];
+    }
+  });
+});
+var Assets = exports.Assets = [_backIcon.default, _backIconMask.default, _searchIcon.default, _closeIcon.default, _clearIcon.default];
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfYmFja0ljb24iLCJfaW50ZXJvcFJlcXVpcmVEZWZhdWx0IiwicmVxdWlyZSIsIl9iYWNrSWNvbk1hc2siLCJfY2xlYXJJY29uIiwiX2Nsb3NlSWNvbiIsIl9zZWFyY2hJY29uIiwiX0JhY2tncm91bmQiLCJfQmFkZ2UiLCJfQnV0dG9uIiwiX2dldERlZmF1bHRTaWRlYmFyV2lkdGgiLCJfZ2V0RGVmYXVsdEhlYWRlckhlaWdodCIsIl9nZXRIZWFkZXJUaXRsZSIsIl9IZWFkZXIiLCJfSGVhZGVyQmFja0J1dHRvbiIsIl9IZWFkZXJCYWNrQ29udGV4dCIsIl9IZWFkZXJCYWNrZ3JvdW5kIiwiX0hlYWRlckJ1dHRvbiIsIl9IZWFkZXJIZWlnaHRDb250ZXh0IiwiX0hlYWRlclNob3duQ29udGV4dCIsIl9IZWFkZXJUaXRsZSIsIl91c2VIZWFkZXJIZWlnaHQiLCJfZ2V0TGFiZWwiLCJfTGFiZWwiLCJfTGF6eSIsIl9NaXNzaW5nSWNvbiIsIl9QbGF0Zm9ybVByZXNzYWJsZSIsIl9SZXNvdXJjZVNhdmluZ1ZpZXciLCJfU2FmZUFyZWFQcm92aWRlckNvbXBhdCIsIl9TY3JlZW4iLCJfVGV4dCIsIl91c2VGcmFtZVNpemUiLCJfdHlwZXMiLCJPYmplY3QiLCJrZXlzIiwiZm9yRWFjaCIsImtleSIsInByb3RvdHlwZSIsImhhc093blByb3BlcnR5IiwiY2FsbCIsIl9leHBvcnROYW1lcyIsImV4cG9ydHMiLCJkZWZpbmVQcm9wZXJ0eSIsImVudW1lcmFibGUiLCJnZXQiLCJBc3NldHMiLCJiYWNrSWNvbiIsImJhY2tJY29uTWFzayIsInNlYXJjaEljb24iLCJjbG9zZUljb24iLCJjbGVhckljb24iXSwic291cmNlcyI6WyIuLi8uLi9zcmMvaW5kZXgudHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLElBQUFBLFNBQUEsR0FBQUMsc0JBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFDLGFBQUEsR0FBQUYsc0JBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFFLFVBQUEsR0FBQUgsc0JBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFHLFVBQUEsR0FBQUosc0JBQUEsQ0FBQUMsT0FBQTtBQUNBLElBQUFJLFdBQUEsR0FBQUwsc0JBQUEsQ0FBQUMsT0FBQTtBQUVBLElBQUFLLFdBQUEsR0FBQUwsT0FBQTtBQUNBLElBQUFNLE1BQUEsR0FBQU4sT0FBQTtBQUNBLElBQUFPLE9BQUEsR0FBQVAsT0FBQTtBQUNBLElBQUFRLHVCQUFBLEdBQUFSLE9BQUE7QUFDQSxJQUFBUyx1QkFBQSxHQUFBVCxPQUFBO0FBQ0EsSUFBQVUsZUFBQSxHQUFBVixPQUFBO0FBQ0EsSUFBQVcsT0FBQSxHQUFBWCxPQUFBO0FBQ0EsSUFBQVksaUJBQUEsR0FBQVosT0FBQTtBQUNBLElBQUFhLGtCQUFBLEdBQUFiLE9BQUE7QUFDQSxJQUFBYyxpQkFBQSxHQUFBZCxPQUFBO0FBQ0EsSUFBQWUsYUFBQSxHQUFBZixPQUFBO0FBQ0EsSUFBQWdCLG9CQUFBLEdBQUFoQixPQUFBO0FBQ0EsSUFBQWlCLG1CQUFBLEdBQUFqQixPQUFBO0FBQ0EsSUFBQWtCLFlBQUEsR0FBQWxCLE9BQUE7QUFDQSxJQUFBbUIsZ0JBQUEsR0FBQW5CLE9BQUE7QUFDQSxJQUFBb0IsU0FBQSxHQUFBcEIsT0FBQTtBQUNBLElBQUFxQixNQUFBLEdBQUFyQixPQUFBO0FBQ0EsSUFBQXNCLEtBQUEsR0FBQXRCLE9BQUE7QUFDQSxJQUFBdUIsWUFBQSxHQUFBdkIsT0FBQTtBQUNBLElBQUF3QixrQkFBQSxHQUFBeEIsT0FBQTtBQUNBLElBQUF5QixtQkFBQSxHQUFBekIsT0FBQTtBQUNBLElBQUEwQix1QkFBQSxHQUFBMUIsT0FBQTtBQUNBLElBQUEyQixPQUFBLEdBQUEzQixPQUFBO0FBQ0EsSUFBQTRCLEtBQUEsR0FBQTVCLE9BQUE7QUFDQSxJQUFBNkIsYUFBQSxHQUFBN0IsT0FBQTtBQVVBLElBQUE4QixNQUFBLEdBQUE5QixPQUFBO0FBQUErQixNQUFBLENBQUFDLElBQUEsQ0FBQUYsTUFBQSxFQUFBRyxPQUFBLFdBQUFDLEdBQUE7RUFBQSxJQUFBQSxHQUFBLGtCQUFBQSxHQUFBO0VBQUEsSUFBQUgsTUFBQSxDQUFBSSxTQUFBLENBQUFDLGNBQUEsQ0FBQUMsSUFBQSxDQUFBQyxZQUFBLEVBQUFKLEdBQUE7RUFBQSxJQUFBQSxHQUFBLElBQUFLLE9BQUEsSUFBQUEsT0FBQSxDQUFBTCxHQUFBLE1BQUFKLE1BQUEsQ0FBQUksR0FBQTtFQUFBSCxNQUFBLENBQUFTLGNBQUEsQ0FBQUQsT0FBQSxFQUFBTCxHQUFBO0lBQUFPLFVBQUE7SUFBQUMsR0FBQSxXQUFBQSxJQUFBO01BQUEsT0FBQVosTUFBQSxDQUFBSSxHQUFBO0lBQUE7RUFBQTtBQUFBO0FBUk8sSUFBTVMsTUFBTSxHQUFBSixPQUFBLENBQUFJLE1BQUEsR0FBRyxDQUNwQkMsaUJBQVEsRUFDUkMscUJBQVksRUFDWkMsbUJBQVUsRUFDVkMsa0JBQVMsRUFDVEMsa0JBQVMsQ0FDViIsImlnbm9yZUxpc3QiOltdfQ==

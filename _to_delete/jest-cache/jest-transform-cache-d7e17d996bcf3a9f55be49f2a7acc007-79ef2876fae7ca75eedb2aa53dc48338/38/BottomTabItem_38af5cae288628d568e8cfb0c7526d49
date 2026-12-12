@@ -1,0 +1,218 @@
+948208143853c20ac28ab7cb5f5052ff
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.BottomTabItem = BottomTabItem;
+var _elements = require("@react-navigation/elements");
+var _native = require("@react-navigation/native");
+var _color = _interopRequireDefault(require("color"));
+var _react = _interopRequireDefault(require("react"));
+var _reactNative = require("react-native");
+var _TabBarIcon = require("./TabBarIcon.js");
+var _jsxRuntime = require("react/jsx-runtime");
+var renderButtonDefault = function renderButtonDefault(props) {
+  return (0, _jsxRuntime.jsx)(_elements.PlatformPressable, Object.assign({}, props));
+};
+var SUPPORTS_LARGE_CONTENT_VIEWER = _reactNative.Platform.OS === 'ios' && parseInt(_reactNative.Platform.Version, 10) >= 13;
+function BottomTabItem(_ref) {
+  var _StyleSheet$flatten;
+  var route = _ref.route,
+    href = _ref.href,
+    focused = _ref.focused,
+    descriptor = _ref.descriptor,
+    label = _ref.label,
+    icon = _ref.icon,
+    badge = _ref.badge,
+    badgeStyle = _ref.badgeStyle,
+    _ref$button = _ref.button,
+    button = _ref$button === void 0 ? renderButtonDefault : _ref$button,
+    accessibilityLabel = _ref.accessibilityLabel,
+    testID = _ref.testID,
+    onPress = _ref.onPress,
+    onLongPress = _ref.onLongPress,
+    horizontal = _ref.horizontal,
+    compact = _ref.compact,
+    sidebar = _ref.sidebar,
+    variant = _ref.variant,
+    customActiveTintColor = _ref.activeTintColor,
+    customInactiveTintColor = _ref.inactiveTintColor,
+    customActiveBackgroundColor = _ref.activeBackgroundColor,
+    _ref$inactiveBackgrou = _ref.inactiveBackgroundColor,
+    inactiveBackgroundColor = _ref$inactiveBackgrou === void 0 ? 'transparent' : _ref$inactiveBackgrou,
+    _ref$showLabel = _ref.showLabel,
+    showLabel = _ref$showLabel === void 0 ? true : _ref$showLabel,
+    labelVisibilityMode = _ref.labelVisibilityMode,
+    _ref$allowFontScaling = _ref.allowFontScaling,
+    allowFontScaling = _ref$allowFontScaling === void 0 ? SUPPORTS_LARGE_CONTENT_VIEWER ? false : undefined : _ref$allowFontScaling,
+    labelStyle = _ref.labelStyle,
+    iconSize = _ref.iconSize,
+    iconStyle = _ref.iconStyle,
+    style = _ref.style;
+  var _useTheme = (0, _native.useTheme)(),
+    colors = _useTheme.colors,
+    fonts = _useTheme.fonts;
+  var activeTintColor = customActiveTintColor != null ? customActiveTintColor : variant === 'uikit' && sidebar && horizontal ? (0, _color.default)(colors.primary).isDark() ? 'white' : (0, _color.default)(colors.primary).darken(0.71).string() : colors.primary;
+  var inactiveTintColor = customInactiveTintColor === undefined ? variant === 'material' ? (0, _color.default)(colors.text).alpha(0.68).rgb().string() : (0, _color.default)(colors.text).mix((0, _color.default)(colors.card), 0.5).hex() : customInactiveTintColor;
+  var activeBackgroundColor = customActiveBackgroundColor != null ? customActiveBackgroundColor : variant === 'material' ? (0, _color.default)(activeTintColor).alpha(0.12).rgb().string() : sidebar && horizontal ? colors.primary : 'transparent';
+  var options = descriptor.options;
+  var labelString = (0, _elements.getLabel)({
+    label: typeof options.tabBarLabel === 'string' ? options.tabBarLabel : undefined,
+    title: options.title
+  }, route.name);
+  var labelInactiveTintColor = inactiveTintColor;
+  var iconInactiveTintColor = inactiveTintColor;
+  if (variant === 'uikit' && sidebar && horizontal && customInactiveTintColor === undefined) {
+    iconInactiveTintColor = colors.primary;
+    labelInactiveTintColor = colors.text;
+  }
+  var renderLabel = function renderLabel(_ref2) {
+    var focused = _ref2.focused;
+    if (labelVisibilityMode === 'unlabeled' || labelVisibilityMode === undefined && showLabel === false) {
+      return null;
+    }
+    var color = focused ? activeTintColor : labelInactiveTintColor;
+    if (typeof label !== 'string') {
+      return label({
+        focused: focused,
+        color: color,
+        position: horizontal ? 'beside-icon' : 'below-icon',
+        children: labelString
+      });
+    }
+    return (0, _jsxRuntime.jsx)(_elements.Label, {
+      style: [horizontal ? [styles.labelBeside, variant === 'material' ? styles.labelSidebarMaterial : sidebar ? styles.labelSidebarUiKit : compact ? styles.labelBesideUikitCompact : styles.labelBesideUikit, icon == null && {
+        marginStart: 0
+      }] : styles.labelBeneath, compact || variant === 'uikit' && sidebar && horizontal ? fonts.regular : fonts.medium, labelStyle],
+      allowFontScaling: allowFontScaling,
+      tintColor: color,
+      children: label
+    });
+  };
+  var renderIcon = function renderIcon(_ref3) {
+    var focused = _ref3.focused;
+    if (icon === undefined) {
+      return null;
+    }
+    var activeOpacity = focused ? 1 : 0;
+    var inactiveOpacity = focused ? 0 : 1;
+    return (0, _jsxRuntime.jsx)(_TabBarIcon.TabBarIcon, {
+      route: route,
+      variant: variant,
+      size: compact ? 'compact' : 'regular',
+      iconSize: iconSize,
+      badge: badge,
+      badgeStyle: badgeStyle,
+      activeOpacity: activeOpacity,
+      allowFontScaling: allowFontScaling,
+      inactiveOpacity: inactiveOpacity,
+      activeTintColor: activeTintColor,
+      inactiveTintColor: iconInactiveTintColor,
+      renderIcon: icon,
+      style: iconStyle
+    });
+  };
+  var scene = {
+    route: route,
+    focused: focused
+  };
+  var backgroundColor = focused ? activeBackgroundColor : inactiveBackgroundColor;
+  var flex = (_StyleSheet$flatten = _reactNative.StyleSheet.flatten(style)) == null ? void 0 : _StyleSheet$flatten.flex;
+  var borderRadius = variant === 'material' ? horizontal ? 56 : 16 : sidebar && horizontal ? 10 : 0;
+  return (0, _jsxRuntime.jsx)(_reactNative.View, {
+    style: [{
+      borderRadius: borderRadius,
+      overflow: _reactNative.Platform.OS === 'android' && variant === 'material' ? 'hidden' : 'visible'
+    }, style],
+    children: button({
+      href: href,
+      onPress: onPress,
+      onLongPress: onLongPress,
+      testID: testID,
+      'aria-label': accessibilityLabel,
+      accessibilityLargeContentTitle: labelString,
+      accessibilityShowsLargeContentViewer: true,
+      role: _reactNative.Platform.select({
+        ios: 'button',
+        default: 'tab'
+      }),
+      'aria-selected': focused,
+      android_ripple: {
+        borderless: true
+      },
+      hoverEffect: variant === 'material' || sidebar && horizontal ? {
+        color: colors.text
+      } : undefined,
+      pressOpacity: 1,
+      style: [styles.tab, {
+        flex: flex,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius
+      }, sidebar ? variant === 'material' ? horizontal ? styles.tabBarSidebarMaterial : styles.tabVerticalMaterial : horizontal ? styles.tabBarSidebarUiKit : styles.tabVerticalUiKit : variant === 'material' ? styles.tabVerticalMaterial : horizontal ? styles.tabHorizontalUiKit : styles.tabVerticalUiKit],
+      children: (0, _jsxRuntime.jsxs)(_react.default.Fragment, {
+        children: [renderIcon(scene), renderLabel(scene)]
+      })
+    })
+  });
+}
+var styles = _reactNative.StyleSheet.create({
+  tab: {
+    alignItems: 'center',
+    borderRadius: 10,
+    borderCurve: 'continuous'
+  },
+  tabVerticalUiKit: {
+    justifyContent: 'flex-start',
+    flexDirection: 'column',
+    padding: 5
+  },
+  tabVerticalMaterial: {
+    padding: 10
+  },
+  tabHorizontalUiKit: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    padding: 5
+  },
+  tabBarSidebarUiKit: {
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingVertical: 7,
+    paddingHorizontal: 5
+  },
+  tabBarSidebarMaterial: {
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingVertical: 15,
+    paddingStart: 16,
+    paddingEnd: 24
+  },
+  labelSidebarMaterial: {
+    marginStart: 12
+  },
+  labelSidebarUiKit: {
+    fontSize: 17,
+    marginStart: 10
+  },
+  labelBeneath: {
+    fontSize: 10
+  },
+  labelBeside: {
+    marginEnd: 12,
+    lineHeight: 24
+  },
+  labelBesideUikit: {
+    fontSize: 13,
+    marginStart: 5
+  },
+  labelBesideUikitCompact: {
+    fontSize: 12,
+    marginStart: 5
+  }
+});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfZWxlbWVudHMiLCJyZXF1aXJlIiwiX25hdGl2ZSIsIl9jb2xvciIsIl9pbnRlcm9wUmVxdWlyZURlZmF1bHQiLCJfcmVhY3QiLCJfcmVhY3ROYXRpdmUiLCJfVGFiQmFySWNvbiIsIl9qc3hSdW50aW1lIiwicmVuZGVyQnV0dG9uRGVmYXVsdCIsInByb3BzIiwiX2pzeCIsIlBsYXRmb3JtUHJlc3NhYmxlIiwiT2JqZWN0IiwiYXNzaWduIiwiU1VQUE9SVFNfTEFSR0VfQ09OVEVOVF9WSUVXRVIiLCJQbGF0Zm9ybSIsIk9TIiwicGFyc2VJbnQiLCJWZXJzaW9uIiwiQm90dG9tVGFiSXRlbSIsIl9TdHlsZVNoZWV0JGZsYXR0ZW4iLCJyb3V0ZSIsIl9yZWYiLCJocmVmIiwiZm9jdXNlZCIsImRlc2NyaXB0b3IiLCJsYWJlbCIsImljb24iLCJiYWRnZSIsImJhZGdlU3R5bGUiLCJfcmVmJGJ1dHRvbiIsImJ1dHRvbiIsImFjY2Vzc2liaWxpdHlMYWJlbCIsInRlc3RJRCIsIm9uUHJlc3MiLCJvbkxvbmdQcmVzcyIsImhvcml6b250YWwiLCJjb21wYWN0Iiwic2lkZWJhciIsInZhcmlhbnQiLCJjdXN0b21BY3RpdmVUaW50Q29sb3IiLCJhY3RpdmVUaW50Q29sb3IiLCJjdXN0b21JbmFjdGl2ZVRpbnRDb2xvciIsImluYWN0aXZlVGludENvbG9yIiwiY3VzdG9tQWN0aXZlQmFja2dyb3VuZENvbG9yIiwiYWN0aXZlQmFja2dyb3VuZENvbG9yIiwiX3JlZiRpbmFjdGl2ZUJhY2tncm91IiwiaW5hY3RpdmVCYWNrZ3JvdW5kQ29sb3IiLCJfcmVmJHNob3dMYWJlbCIsInNob3dMYWJlbCIsImxhYmVsVmlzaWJpbGl0eU1vZGUiLCJfcmVmJGFsbG93Rm9udFNjYWxpbmciLCJhbGxvd0ZvbnRTY2FsaW5nIiwidW5kZWZpbmVkIiwibGFiZWxTdHlsZSIsImljb25TaXplIiwiaWNvblN0eWxlIiwic3R5bGUiLCJfdXNlVGhlbWUiLCJ1c2VUaGVtZSIsImNvbG9ycyIsImZvbnRzIiwiQ29sb3IiLCJwcmltYXJ5IiwiaXNEYXJrIiwiZGFya2VuIiwic3RyaW5nIiwidGV4dCIsImFscGhhIiwicmdiIiwibWl4IiwiY2FyZCIsImhleCIsIm9wdGlvbnMiLCJsYWJlbFN0cmluZyIsImdldExhYmVsIiwidGFiQmFyTGFiZWwiLCJ0aXRsZSIsIm5hbWUiLCJsYWJlbEluYWN0aXZlVGludENvbG9yIiwiaWNvbkluYWN0aXZlVGludENvbG9yIiwicmVuZGVyTGFiZWwiLCJfcmVmMiIsImNvbG9yIiwicG9zaXRpb24iLCJjaGlsZHJlbiIsIkxhYmVsIiwic3R5bGVzIiwibGFiZWxCZXNpZGUiLCJsYWJlbFNpZGViYXJNYXRlcmlhbCIsImxhYmVsU2lkZWJhclVpS2l0IiwibGFiZWxCZXNpZGVVaWtpdENvbXBhY3QiLCJsYWJlbEJlc2lkZVVpa2l0IiwibWFyZ2luU3RhcnQiLCJsYWJlbEJlbmVhdGgiLCJyZWd1bGFyIiwibWVkaXVtIiwidGludENvbG9yIiwicmVuZGVySWNvbiIsIl9yZWYzIiwiYWN0aXZlT3BhY2l0eSIsImluYWN0aXZlT3BhY2l0eSIsIlRhYkJhckljb24iLCJzaXplIiwic2NlbmUiLCJiYWNrZ3JvdW5kQ29sb3IiLCJmbGV4IiwiU3R5bGVTaGVldCIsImZsYXR0ZW4iLCJib3JkZXJSYWRpdXMiLCJWaWV3Iiwib3ZlcmZsb3ciLCJhY2Nlc3NpYmlsaXR5TGFyZ2VDb250ZW50VGl0bGUiLCJhY2Nlc3NpYmlsaXR5U2hvd3NMYXJnZUNvbnRlbnRWaWV3ZXIiLCJyb2xlIiwic2VsZWN0IiwiaW9zIiwiZGVmYXVsdCIsImFuZHJvaWRfcmlwcGxlIiwiYm9yZGVybGVzcyIsImhvdmVyRWZmZWN0IiwicHJlc3NPcGFjaXR5IiwidGFiIiwidGFiQmFyU2lkZWJhck1hdGVyaWFsIiwidGFiVmVydGljYWxNYXRlcmlhbCIsInRhYkJhclNpZGViYXJVaUtpdCIsInRhYlZlcnRpY2FsVWlLaXQiLCJ0YWJIb3Jpem9udGFsVWlLaXQiLCJfanN4cyIsIlJlYWN0IiwiRnJhZ21lbnQiLCJjcmVhdGUiLCJhbGlnbkl0ZW1zIiwiYm9yZGVyQ3VydmUiLCJqdXN0aWZ5Q29udGVudCIsImZsZXhEaXJlY3Rpb24iLCJwYWRkaW5nIiwicGFkZGluZ1ZlcnRpY2FsIiwicGFkZGluZ0hvcml6b250YWwiLCJwYWRkaW5nU3RhcnQiLCJwYWRkaW5nRW5kIiwiZm9udFNpemUiLCJtYXJnaW5FbmQiLCJsaW5lSGVpZ2h0Il0sInNvdXJjZXMiOlsiLi4vLi4vLi4vc3JjL3ZpZXdzL0JvdHRvbVRhYkl0ZW0udHN4Il0sInNvdXJjZXNDb250ZW50IjpbbnVsbF0sIm1hcHBpbmdzIjoiOzs7Ozs7O0FBQUEsSUFBQUEsU0FBQSxHQUFBQyxPQUFBO0FBQ0EsSUFBQUMsT0FBQSxHQUFBRCxPQUFBO0FBQ0EsSUFBQUUsTUFBQSxHQUFBQyxzQkFBQSxDQUFBSCxPQUFBO0FBQ0EsSUFBQUksTUFBQSxHQUFBRCxzQkFBQSxDQUFBSCxPQUFBO0FBQ0EsSUFBQUssWUFBQSxHQUFBTCxPQUFBO0FBZ0JBLElBQUFNLFdBQUEsR0FBQU4sT0FBQTtBQUEwQyxJQUFBTyxXQUFBLEdBQUFQLE9BQUE7QUF3STFDLElBQU1RLG1CQUFtQixHQUFJLFNBQXZCQSxtQkFBbUJBLENBQUlDLEtBQThCO0VBQUEsT0FDekQsSUFBQUMsZUFBQSxFQUFDQywyQkFBaUIsRUFBQUMsTUFBQSxDQUFBQyxNQUFBLEtBQUtKLEtBQUEsQ0FBUSxDQUNoQztBQUFBO0FBRUQsSUFBTUssNkJBQTZCLEdBQ2pDQyxxQkFBUSxDQUFDQyxFQUFFLEtBQUssS0FBSyxJQUFJQyxRQUFRLENBQUNGLHFCQUFRLENBQUNHLE9BQU8sRUFBRSxFQUFFLENBQUMsSUFBSSxFQUFFO0FBRXhELFNBQVNDLGFBQWFBLEtBQUEsRUFnQ25CO0VBQUEsSUFBQUMsbUJBQUE7RUFBQSxJQS9CUkMsS0FBSyxHQUFBQyxJQUFBLENBQUxELEtBQUs7SUFDTEUsSUFBSSxHQUFBRCxJQUFBLENBQUpDLElBQUk7SUFDSkMsT0FBTyxHQUFBRixJQUFBLENBQVBFLE9BQU87SUFDUEMsVUFBVSxHQUFBSCxJQUFBLENBQVZHLFVBQVU7SUFDVkMsS0FBSyxHQUFBSixJQUFBLENBQUxJLEtBQUs7SUFDTEMsSUFBSSxHQUFBTCxJQUFBLENBQUpLLElBQUk7SUFDSkMsS0FBSyxHQUFBTixJQUFBLENBQUxNLEtBQUs7SUFDTEMsVUFBVSxHQUFBUCxJQUFBLENBQVZPLFVBQVU7SUFBQUMsV0FBQSxHQUFBUixJQUFBLENBQ1ZTLE1BQU07SUFBTkEsTUFBTSxHQUFBRCxXQUFBLGNBQUd0QixtQkFBbUIsR0FBQXNCLFdBQUE7SUFDNUJFLGtCQUFrQixHQUFBVixJQUFBLENBQWxCVSxrQkFBa0I7SUFDbEJDLE1BQU0sR0FBQVgsSUFBQSxDQUFOVyxNQUFNO0lBQ05DLE9BQU8sR0FBQVosSUFBQSxDQUFQWSxPQUFPO0lBQ1BDLFdBQVcsR0FBQWIsSUFBQSxDQUFYYSxXQUFXO0lBQ1hDLFVBQVUsR0FBQWQsSUFBQSxDQUFWYyxVQUFVO0lBQ1ZDLE9BQU8sR0FBQWYsSUFBQSxDQUFQZSxPQUFPO0lBQ1BDLE9BQU8sR0FBQWhCLElBQUEsQ0FBUGdCLE9BQU87SUFDUEMsT0FBTyxHQUFBakIsSUFBQSxDQUFQaUIsT0FBTztJQUNVQyxxQkFBcUIsR0FBQWxCLElBQUEsQ0FBdENtQixlQUFlO0lBQ0lDLHVCQUF1QixHQUFBcEIsSUFBQSxDQUExQ3FCLGlCQUFpQjtJQUNNQywyQkFBMkIsR0FBQXRCLElBQUEsQ0FBbER1QixxQkFBcUI7SUFBQUMscUJBQUEsR0FBQXhCLElBQUEsQ0FDckJ5Qix1QkFBdUI7SUFBdkJBLHVCQUF1QixHQUFBRCxxQkFBQSxjQUFHLGFBQWEsR0FBQUEscUJBQUE7SUFBQUUsY0FBQSxHQUFBMUIsSUFBQSxDQUN2QzJCLFNBQVM7SUFBVEEsU0FBUyxHQUFBRCxjQUFBLGNBQUcsSUFBSSxHQUFBQSxjQUFBO0lBQ2hCRSxtQkFBbUIsR0FBQTVCLElBQUEsQ0FBbkI0QixtQkFBbUI7SUFBQUMscUJBQUEsR0FBQTdCLElBQUEsQ0FJbkI4QixnQkFBZ0I7SUFBaEJBLGdCQUFnQixHQUFBRCxxQkFBQSxjQUFHckMsNkJBQTZCLEdBQUcsS0FBSyxHQUFHdUMsU0FBUyxHQUFBRixxQkFBQTtJQUNwRUcsVUFBVSxHQUFBaEMsSUFBQSxDQUFWZ0MsVUFBVTtJQUNWQyxRQUFRLEdBQUFqQyxJQUFBLENBQVJpQyxRQUFRO0lBQ1JDLFNBQVMsR0FBQWxDLElBQUEsQ0FBVGtDLFNBQVM7SUFDVEMsS0FBQSxHQUFBbkMsSUFBQSxDQUFBbUMsS0FBQTtFQUVBLElBQUFDLFNBQUEsR0FBMEIsSUFBQUMsZ0JBQVEsRUFBQyxDQUFDO0lBQTVCQyxNQUFNLEdBQUFGLFNBQUEsQ0FBTkUsTUFBTTtJQUFFQyxLQUFBLEdBQUFILFNBQUEsQ0FBQUcsS0FBQTtFQUVoQixJQUFNcEIsZUFBZSxHQUNuQkQscUJBQXFCLFdBQXJCQSxxQkFBcUIsR0FDcEJELE9BQU8sS0FBSyxPQUFPLElBQUlELE9BQU8sSUFBSUYsVUFBVSxHQUN6QyxJQUFBMEIsY0FBSyxFQUFDRixNQUFNLENBQUNHLE9BQU8sQ0FBQyxDQUFDQyxNQUFNLENBQUMsQ0FBQyxHQUM1QixPQUFPLEdBQ1AsSUFBQUYsY0FBSyxFQUFDRixNQUFNLENBQUNHLE9BQU8sQ0FBQyxDQUFDRSxNQUFNLENBQUMsSUFBSSxDQUFDLENBQUNDLE1BQU0sQ0FBQyxDQUFDLEdBQzdDTixNQUFNLENBQUNHLE9BQVE7RUFFckIsSUFBTXBCLGlCQUFpQixHQUNyQkQsdUJBQXVCLEtBQUtXLFNBQVMsR0FDakNkLE9BQU8sS0FBSyxVQUFVLEdBQ3BCLElBQUF1QixjQUFLLEVBQUNGLE1BQU0sQ0FBQ08sSUFBSSxDQUFDLENBQUNDLEtBQUssQ0FBQyxJQUFJLENBQUMsQ0FBQ0MsR0FBRyxDQUFDLENBQUMsQ0FBQ0gsTUFBTSxDQUFDLENBQUMsR0FDN0MsSUFBQUosY0FBSyxFQUFDRixNQUFNLENBQUNPLElBQUksQ0FBQyxDQUFDRyxHQUFHLENBQUMsSUFBQVIsY0FBSyxFQUFDRixNQUFNLENBQUNXLElBQUksQ0FBQyxFQUFFLEdBQUcsQ0FBQyxDQUFDQyxHQUFHLENBQUMsQ0FBQyxHQUN2RDlCLHVCQUF1QjtFQUU3QixJQUFNRyxxQkFBcUIsR0FDekJELDJCQUEyQixXQUEzQkEsMkJBQTJCLEdBQzFCTCxPQUFPLEtBQUssVUFBVSxHQUNuQixJQUFBdUIsY0FBSyxFQUFDckIsZUFBZSxDQUFDLENBQUMyQixLQUFLLENBQUMsSUFBSSxDQUFDLENBQUNDLEdBQUcsQ0FBQyxDQUFDLENBQUNILE1BQU0sQ0FBQyxDQUFDLEdBQ2pENUIsT0FBTyxJQUFJRixVQUFVLEdBQ25Cd0IsTUFBTSxDQUFDRyxPQUFPLEdBQ2QsYUFBYztFQUV0QixJQUFRVSxPQUFBLEdBQVloRCxVQUFVLENBQXRCZ0QsT0FBQTtFQUNSLElBQU1DLFdBQVcsR0FBRyxJQUFBQyxrQkFBUSxFQUMxQjtJQUNFakQsS0FBSyxFQUNILE9BQU8rQyxPQUFPLENBQUNHLFdBQVcsS0FBSyxRQUFRLEdBQ25DSCxPQUFPLENBQUNHLFdBQVcsR0FDbkJ2QixTQUFTO0lBQ2Z3QixLQUFLLEVBQUVKLE9BQU8sQ0FBQ0k7RUFDakIsQ0FBQyxFQUNEeEQsS0FBSyxDQUFDeUQsSUFDUixDQUFDO0VBRUQsSUFBSUMsc0JBQXNCLEdBQUdwQyxpQkFBaUI7RUFDOUMsSUFBSXFDLHFCQUFxQixHQUFHckMsaUJBQWlCO0VBRTdDLElBQ0VKLE9BQU8sS0FBSyxPQUFPLElBQ25CRCxPQUFPLElBQ1BGLFVBQVUsSUFDVk0sdUJBQXVCLEtBQUtXLFNBQVMsRUFDckM7SUFDQTJCLHFCQUFxQixHQUFHcEIsTUFBTSxDQUFDRyxPQUFPO0lBQ3RDZ0Isc0JBQXNCLEdBQUduQixNQUFNLENBQUNPLElBQUk7RUFDdEM7RUFFQSxJQUFNYyxXQUFXLEdBQUcsU0FBZEEsV0FBV0EsQ0FBQUMsS0FBQSxFQUEwQztJQUFBLElBQXBDMUQsT0FBQSxHQUFBMEQsS0FBQSxDQUFBMUQsT0FBQTtJQUNyQixJQUNFMEIsbUJBQW1CLEtBQUssV0FBVyxJQUNsQ0EsbUJBQW1CLEtBQUtHLFNBQVMsSUFBSUosU0FBUyxLQUFLLEtBQU0sRUFDMUQ7TUFDQSxPQUFPLElBQUk7SUFDYjtJQUVBLElBQU1rQyxLQUFLLEdBQUczRCxPQUFPLEdBQUdpQixlQUFlLEdBQUdzQyxzQkFBc0I7SUFFaEUsSUFBSSxPQUFPckQsS0FBSyxLQUFLLFFBQVEsRUFBRTtNQUM3QixPQUFPQSxLQUFLLENBQUM7UUFDWEYsT0FBTyxFQUFQQSxPQUFPO1FBQ1AyRCxLQUFLLEVBQUxBLEtBQUs7UUFDTEMsUUFBUSxFQUFFaEQsVUFBVSxHQUFHLGFBQWEsR0FBRyxZQUFZO1FBQ25EaUQsUUFBUSxFQUFFWDtNQUNaLENBQUMsQ0FBQztJQUNKO0lBRUEsT0FDRSxJQUFBaEUsZUFBQSxFQUFDNEUsZUFBSztNQUNKN0IsS0FBSyxFQUFFLENBQ0xyQixVQUFVLEdBQ04sQ0FDRW1ELE1BQU0sQ0FBQ0MsV0FBVyxFQUNsQmpELE9BQU8sS0FBSyxVQUFVLEdBQ2xCZ0QsTUFBTSxDQUFDRSxvQkFBb0IsR0FDM0JuRCxPQUFPLEdBQ0xpRCxNQUFNLENBQUNHLGlCQUFpQixHQUN4QnJELE9BQU8sR0FDTGtELE1BQU0sQ0FBQ0ksdUJBQXVCLEdBQzlCSixNQUFNLENBQUNLLGdCQUFnQixFQUMvQmpFLElBQUksSUFBSSxJQUFJLElBQUk7UUFBRWtFLFdBQVcsRUFBRTtNQUFFLENBQUMsQ0FDbkMsR0FDRE4sTUFBTSxDQUFDTyxZQUFZLEVBQ3ZCekQsT0FBTyxJQUFLRSxPQUFPLEtBQUssT0FBTyxJQUFJRCxPQUFPLElBQUlGLFVBQVcsR0FDckR5QixLQUFLLENBQUNrQyxPQUFPLEdBQ2JsQyxLQUFLLENBQUNtQyxNQUFNLEVBQ2hCMUMsVUFBVSxDQUNWO01BQ0ZGLGdCQUFnQixFQUFFQSxnQkFBaUI7TUFDbkM2QyxTQUFTLEVBQUVkLEtBQU07TUFBQUUsUUFBQSxFQUVoQjNEO0lBQUssQ0FDRCxDQUFDO0VBRVosQ0FBQztFQUVELElBQU13RSxVQUFVLEdBQUcsU0FBYkEsVUFBVUEsQ0FBQUMsS0FBQSxFQUEwQztJQUFBLElBQXBDM0UsT0FBQSxHQUFBMkUsS0FBQSxDQUFBM0UsT0FBQTtJQUNwQixJQUFJRyxJQUFJLEtBQUswQixTQUFTLEVBQUU7TUFDdEIsT0FBTyxJQUFJO0lBQ2I7SUFFQSxJQUFNK0MsYUFBYSxHQUFHNUUsT0FBTyxHQUFHLENBQUMsR0FBRyxDQUFDO0lBQ3JDLElBQU02RSxlQUFlLEdBQUc3RSxPQUFPLEdBQUcsQ0FBQyxHQUFHLENBQUM7SUFFdkMsT0FDRSxJQUFBZCxlQUFBLEVBQUM0RixzQkFBVTtNQUNUakYsS0FBSyxFQUFFQSxLQUFNO01BQ2JrQixPQUFPLEVBQUVBLE9BQVE7TUFDakJnRSxJQUFJLEVBQUVsRSxPQUFPLEdBQUcsU0FBUyxHQUFHLFNBQVU7TUFDdENrQixRQUFRLEVBQUVBLFFBQVM7TUFDbkIzQixLQUFLLEVBQUVBLEtBQU07TUFDYkMsVUFBVSxFQUFFQSxVQUFXO01BQ3ZCdUUsYUFBYSxFQUFFQSxhQUFjO01BQzdCaEQsZ0JBQWdCLEVBQUVBLGdCQUFpQjtNQUNuQ2lELGVBQWUsRUFBRUEsZUFBZ0I7TUFDakM1RCxlQUFlLEVBQUVBLGVBQWdCO01BQ2pDRSxpQkFBaUIsRUFBRXFDLHFCQUFzQjtNQUN6Q2tCLFVBQVUsRUFBRXZFLElBQUs7TUFDakI4QixLQUFLLEVBQUVEO0lBQVUsQ0FDbEIsQ0FBQztFQUVOLENBQUM7RUFFRCxJQUFNZ0QsS0FBSyxHQUFHO0lBQUVuRixLQUFLLEVBQUxBLEtBQUs7SUFBRUcsT0FBQSxFQUFBQTtFQUFRLENBQUM7RUFFaEMsSUFBTWlGLGVBQWUsR0FBR2pGLE9BQU8sR0FDM0JxQixxQkFBcUIsR0FDckJFLHVCQUF1QjtFQUUzQixJQUFNMkQsSUFBSSxJQUFBdEYsbUJBQUEsR0FBR3VGLHVCQUFVLENBQUNDLE9BQU8sQ0FBQ25ELEtBQUssQ0FBQyxxQkFBekJrRCxtQkFBQSxDQUEyQkQsSUFBSTtFQUM1QyxJQUFNRyxZQUFZLEdBQ2hCdEUsT0FBTyxLQUFLLFVBQVUsR0FDbEJILFVBQVUsR0FDUixFQUFFLEdBQ0YsRUFBRSxHQUNKRSxPQUFPLElBQUlGLFVBQVUsR0FDbkIsRUFBRSxHQUNGLENBQUM7RUFFVCxPQUNFLElBQUExQixlQUFBLEVBQUNvRyxpQkFBSTtJQUNIckQsS0FBSyxFQUFFLENBRUw7TUFDRW9ELFlBQVksRUFBWkEsWUFBWTtNQUNaRSxRQUFRLEVBQ05oRyxxQkFBUSxDQUFDQyxFQUFFLEtBQUssU0FBUyxJQUFJdUIsT0FBTyxLQUFLLFVBQVUsR0FDL0MsUUFBUSxHQUNSO0lBQ1IsQ0FBQyxFQUNEa0IsS0FBSyxDQUNMO0lBQUE0QixRQUFBLEVBRUR0RCxNQUFNLENBQUM7TUFDTlIsSUFBSSxFQUFKQSxJQUFJO01BQ0pXLE9BQU8sRUFBUEEsT0FBTztNQUNQQyxXQUFXLEVBQVhBLFdBQVc7TUFDWEYsTUFBTSxFQUFOQSxNQUFNO01BQ04sWUFBWSxFQUFFRCxrQkFBa0I7TUFDaENnRiw4QkFBOEIsRUFBRXRDLFdBQVc7TUFDM0N1QyxvQ0FBb0MsRUFBRSxJQUFJO01BRTFDQyxJQUFJLEVBQUVuRyxxQkFBUSxDQUFDb0csTUFBTSxDQUFDO1FBQUVDLEdBQUcsRUFBRSxRQUFRO1FBQUVDLE9BQU8sRUFBRTtNQUFNLENBQUMsQ0FBQztNQUN4RCxlQUFlLEVBQUU3RixPQUFPO01BQ3hCOEYsY0FBYyxFQUFFO1FBQUVDLFVBQVUsRUFBRTtNQUFLLENBQUM7TUFDcENDLFdBQVcsRUFDVGpGLE9BQU8sS0FBSyxVQUFVLElBQUtELE9BQU8sSUFBSUYsVUFBVyxHQUM3QztRQUFFK0MsS0FBSyxFQUFFdkIsTUFBTSxDQUFDTztNQUFLLENBQUMsR0FDdEJkLFNBQVM7TUFDZm9FLFlBQVksRUFBRSxDQUFDO01BQ2ZoRSxLQUFLLEVBQUUsQ0FDTDhCLE1BQU0sQ0FBQ21DLEdBQUcsRUFDVjtRQUFFaEIsSUFBSSxFQUFKQSxJQUFJO1FBQUVELGVBQWUsRUFBZkEsZUFBZTtRQUFFSSxZQUFBLEVBQUFBO01BQWEsQ0FBQyxFQUN2Q3ZFLE9BQU8sR0FDSEMsT0FBTyxLQUFLLFVBQVUsR0FDcEJILFVBQVUsR0FDUm1ELE1BQU0sQ0FBQ29DLHFCQUFxQixHQUM1QnBDLE1BQU0sQ0FBQ3FDLG1CQUFtQixHQUM1QnhGLFVBQVUsR0FDUm1ELE1BQU0sQ0FBQ3NDLGtCQUFrQixHQUN6QnRDLE1BQU0sQ0FBQ3VDLGdCQUFnQixHQUMzQnZGLE9BQU8sS0FBSyxVQUFVLEdBQ3BCZ0QsTUFBTSxDQUFDcUMsbUJBQW1CLEdBQzFCeEYsVUFBVSxHQUNSbUQsTUFBTSxDQUFDd0Msa0JBQWtCLEdBQ3pCeEMsTUFBTSxDQUFDdUMsZ0JBQWdCLENBQ2hDO01BQ0R6QyxRQUFRLEVBQ04sSUFBQTJDLGdCQUFBLEVBQUNDLGNBQUssQ0FBQ0MsUUFBUTtRQUFBN0MsUUFBQSxHQUNaYSxVQUFVLENBQUNNLEtBQUssQ0FBQyxFQUNqQnZCLFdBQVcsQ0FBQ3VCLEtBQUssQ0FBQztNQUFBLENBQ0w7SUFFcEIsQ0FBQztFQUFDLENBQ0UsQ0FBQztBQUVYO0FBRUEsSUFBTWpCLE1BQU0sR0FBR29CLHVCQUFVLENBQUN3QixNQUFNLENBQUM7RUFDL0JULEdBQUcsRUFBRTtJQUNIVSxVQUFVLEVBQUUsUUFBUTtJQUVwQnZCLFlBQVksRUFBRSxFQUFFO0lBQ2hCd0IsV0FBVyxFQUFFO0VBQ2YsQ0FBQztFQUNEUCxnQkFBZ0IsRUFBRTtJQUNoQlEsY0FBYyxFQUFFLFlBQVk7SUFDNUJDLGFBQWEsRUFBRSxRQUFRO0lBQ3ZCQyxPQUFPLEVBQUU7RUFDWCxDQUFDO0VBQ0RaLG1CQUFtQixFQUFFO0lBQ25CWSxPQUFPLEVBQUU7RUFDWCxDQUFDO0VBQ0RULGtCQUFrQixFQUFFO0lBQ2xCTyxjQUFjLEVBQUUsUUFBUTtJQUN4QkYsVUFBVSxFQUFFLFFBQVE7SUFDcEJHLGFBQWEsRUFBRSxLQUFLO0lBQ3BCQyxPQUFPLEVBQUU7RUFDWCxDQUFDO0VBQ0RYLGtCQUFrQixFQUFFO0lBQ2xCUyxjQUFjLEVBQUUsWUFBWTtJQUM1QkYsVUFBVSxFQUFFLFFBQVE7SUFDcEJHLGFBQWEsRUFBRSxLQUFLO0lBQ3BCRSxlQUFlLEVBQUUsQ0FBQztJQUNsQkMsaUJBQWlCLEVBQUU7RUFDckIsQ0FBQztFQUNEZixxQkFBcUIsRUFBRTtJQUNyQlcsY0FBYyxFQUFFLFlBQVk7SUFDNUJGLFVBQVUsRUFBRSxRQUFRO0lBQ3BCRyxhQUFhLEVBQUUsS0FBSztJQUNwQkUsZUFBZSxFQUFFLEVBQUU7SUFDbkJFLFlBQVksRUFBRSxFQUFFO0lBQ2hCQyxVQUFVLEVBQUU7RUFDZCxDQUFDO0VBQ0RuRCxvQkFBb0IsRUFBRTtJQUNwQkksV0FBVyxFQUFFO0VBQ2YsQ0FBQztFQUNESCxpQkFBaUIsRUFBRTtJQUNqQm1ELFFBQVEsRUFBRSxFQUFFO0lBQ1poRCxXQUFXLEVBQUU7RUFDZixDQUFDO0VBQ0RDLFlBQVksRUFBRTtJQUNaK0MsUUFBUSxFQUFFO0VBQ1osQ0FBQztFQUNEckQsV0FBVyxFQUFFO0lBQ1hzRCxTQUFTLEVBQUUsRUFBRTtJQUNiQyxVQUFVLEVBQUU7RUFDZCxDQUFDO0VBQ0RuRCxnQkFBZ0IsRUFBRTtJQUNoQmlELFFBQVEsRUFBRSxFQUFFO0lBQ1poRCxXQUFXLEVBQUU7RUFDZixDQUFDO0VBQ0RGLHVCQUF1QixFQUFFO0lBQ3ZCa0QsUUFBUSxFQUFFLEVBQUU7SUFDWmhELFdBQVcsRUFBRTtFQUNmO0FBQ0YsQ0FBQyxDQUFDIiwiaWdub3JlTGlzdCI6W119

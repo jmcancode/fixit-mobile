@@ -1,0 +1,57 @@
+6cb59df55aaaae5e200332ed00d57c75
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.createStaticNavigation = createStaticNavigation;
+var _objectWithoutProperties2 = _interopRequireDefault(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _core = require("@react-navigation/core");
+var React = _interopRequireWildcard(require("react"));
+var _NavigationContainer = require("./NavigationContainer.js");
+var _jsxRuntime = require("react/jsx-runtime");
+var _excluded = ["linking"];
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+function createStaticNavigation(tree) {
+  var Component = tree.getComponent();
+  var element = (0, _jsxRuntime.jsx)(Component, {});
+  function Navigation(_ref, ref) {
+    var _linking$config4, _linking$config5;
+    var linking = _ref.linking,
+      rest = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+    var linkingConfig = React.useMemo(function () {
+      var _linking$config, _linking$config2, _linking$config3;
+      var screens = (0, _core.createPathConfigForStaticNavigation)(tree, {
+        initialRouteName: linking == null || (_linking$config = linking.config) == null ? void 0 : _linking$config.initialRouteName
+      }, (linking == null ? void 0 : linking.enabled) === 'auto');
+      if (!screens) return;
+      return {
+        path: linking == null || (_linking$config2 = linking.config) == null ? void 0 : _linking$config2.path,
+        initialRouteName: linking == null || (_linking$config3 = linking.config) == null ? void 0 : _linking$config3.initialRouteName,
+        screens: screens
+      };
+    }, [linking == null ? void 0 : linking.enabled, linking == null || (_linking$config4 = linking.config) == null ? void 0 : _linking$config4.path, linking == null || (_linking$config5 = linking.config) == null ? void 0 : _linking$config5.initialRouteName]);
+    var memoizedLinking = React.useMemo(function () {
+      if (!linking) {
+        return undefined;
+      }
+      var enabled = typeof linking.enabled === 'boolean' ? linking.enabled : (linkingConfig == null ? void 0 : linkingConfig.screens) != null;
+      return Object.assign({}, linking, {
+        enabled: enabled,
+        config: linkingConfig
+      });
+    }, [linking, linkingConfig]);
+    if ((linking == null ? void 0 : linking.enabled) === true && (linkingConfig == null ? void 0 : linkingConfig.screens) == null) {
+      throw new Error('Linking is enabled but no linking configuration was found for the screens.\n\n' + 'To solve this:\n' + "- Specify a 'linking' property for the screens you want to link to.\n" + "- Or set 'linking.enabled' to 'auto' to generate paths automatically.\n\n" + 'See usage guide: https://reactnavigation.org/docs/static-configuration#linking');
+    }
+    return (0, _jsxRuntime.jsx)(_NavigationContainer.NavigationContainer, Object.assign({}, rest, {
+      ref: ref,
+      linking: memoizedLinking,
+      children: element
+    }));
+  }
+  return React.forwardRef(Navigation);
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfY29yZSIsInJlcXVpcmUiLCJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwiX05hdmlnYXRpb25Db250YWluZXIiLCJfanN4UnVudGltZSIsIl9leGNsdWRlZCIsImNhY2hlIiwiZSIsInQiLCJfX2VzTW9kdWxlIiwiciIsImMiLCJhIiwiT2JqZWN0IiwiZGVmaW5lUHJvcGVydHkiLCJuIiwiX19wcm90b19fIiwiZGVmYXVsdCIsIldlYWtNYXAiLCJoYXMiLCJnZXQiLCJzZXQiLCJoYXNPd25Qcm9wZXJ0eSIsImNhbGwiLCJnZXRPd25Qcm9wZXJ0eURlc2NyaXB0b3IiLCJjcmVhdGVTdGF0aWNOYXZpZ2F0aW9uIiwidHJlZSIsIkNvbXBvbmVudCIsImdldENvbXBvbmVudCIsImVsZW1lbnQiLCJfanN4IiwiTmF2aWdhdGlvbiIsInJlZiIsIl9saW5raW5nJGNvbmZpZzQiLCJfbGlua2luZyRjb25maWc1IiwibGlua2luZyIsIl9yZWYiLCJyZXN0IiwiX29iamVjdFdpdGhvdXRQcm9wZXJ0aWVzMiIsImxpbmtpbmdDb25maWciLCJ1c2VNZW1vIiwiX2xpbmtpbmckY29uZmlnIiwiX2xpbmtpbmckY29uZmlnMiIsIl9saW5raW5nJGNvbmZpZzMiLCJzY3JlZW5zIiwiY3JlYXRlUGF0aENvbmZpZ0ZvclN0YXRpY05hdmlnYXRpb24iLCJpbml0aWFsUm91dGVOYW1lIiwiY29uZmlnIiwiZW5hYmxlZCIsInBhdGgiLCJtZW1vaXplZExpbmtpbmciLCJ1bmRlZmluZWQiLCJhc3NpZ24iLCJFcnJvciIsIk5hdmlnYXRpb25Db250YWluZXIiLCJjaGlsZHJlbiIsImZvcndhcmRSZWYiXSwic291cmNlcyI6WyIuLi8uLi9zcmMvY3JlYXRlU3RhdGljTmF2aWdhdGlvbi50c3giXSwic291cmNlc0NvbnRlbnQiOltudWxsXSwibWFwcGluZ3MiOiI7Ozs7Ozs7O0FBQUEsSUFBQUEsS0FBQSxHQUFBQyxPQUFBO0FBTUEsSUFBQUMsS0FBQSxHQUFBQyx1QkFBQSxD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

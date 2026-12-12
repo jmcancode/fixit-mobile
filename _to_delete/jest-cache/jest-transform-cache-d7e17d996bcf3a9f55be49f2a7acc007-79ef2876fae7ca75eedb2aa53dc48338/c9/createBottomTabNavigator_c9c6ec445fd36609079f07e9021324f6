@@ -1,0 +1,53 @@
+5992b154f4760801ef95b9ada6fb71b1
+"use strict";
+
+var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.createBottomTabNavigator = createBottomTabNavigator;
+exports.createBottomTabScreen = void 0;
+var _objectWithoutProperties2 = _interopRequireDefault(require("@babel/runtime/helpers/objectWithoutProperties"));
+var _native = require("@react-navigation/native");
+var _BottomTabView = require("../views/BottomTabView.js");
+var _jsxRuntime = require("react/jsx-runtime");
+var _excluded = ["id", "initialRouteName", "backBehavior", "UNSTABLE_routeNamesChangeBehavior", "children", "layout", "screenListeners", "screenOptions", "screenLayout", "UNSTABLE_router"];
+function BottomTabNavigator(_ref) {
+  var id = _ref.id,
+    initialRouteName = _ref.initialRouteName,
+    backBehavior = _ref.backBehavior,
+    UNSTABLE_routeNamesChangeBehavior = _ref.UNSTABLE_routeNamesChangeBehavior,
+    children = _ref.children,
+    layout = _ref.layout,
+    screenListeners = _ref.screenListeners,
+    screenOptions = _ref.screenOptions,
+    screenLayout = _ref.screenLayout,
+    UNSTABLE_router = _ref.UNSTABLE_router,
+    rest = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+  var _useNavigationBuilder = (0, _native.useNavigationBuilder)(_native.TabRouter, {
+      id: id,
+      initialRouteName: initialRouteName,
+      backBehavior: backBehavior,
+      UNSTABLE_routeNamesChangeBehavior: UNSTABLE_routeNamesChangeBehavior,
+      children: children,
+      layout: layout,
+      screenListeners: screenListeners,
+      screenOptions: screenOptions,
+      screenLayout: screenLayout,
+      UNSTABLE_router: UNSTABLE_router
+    }),
+    state = _useNavigationBuilder.state,
+    descriptors = _useNavigationBuilder.descriptors,
+    navigation = _useNavigationBuilder.navigation,
+    render = _useNavigationBuilder.render;
+  return render((0, _jsxRuntime.jsx)(_BottomTabView.BottomTabView, Object.assign({}, rest, {
+    state: state,
+    navigation: navigation,
+    descriptors: descriptors
+  })));
+}
+function createBottomTabNavigator(config) {
+  return (0, _native.createNavigatorFactory)(BottomTabNavigator)(config);
+}
+var createBottomTabScreen = exports.createBottomTabScreen = (0, _native.createScreenFactory)();
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfbmF0aXZlIiwicmVxdWlyZSIsIl9Cb3R0b21UYWJWaWV3IiwiX2pzeFJ1bnRpbWUiLCJfZXhjbHVkZWQiLCJCb3R0b21UYWJOYXZpZ2F0b3IiLCJpZCIsIl9yZWYiLCJpbml0aWFsUm91dGVOYW1lIiwiYmFja0JlaGF2aW9yIiwiVU5TVEFCTEVfcm91dGVOYW1lc0NoYW5nZUJlaGF2aW9yIiwiY2hpbGRyZW4iLCJsYXlvdXQiLCJzY3JlZW5MaXN0ZW5lcnMiLCJzY3JlZW5PcHRpb25zIiwic2NyZWVuTGF5b3V0IiwiVU5TVEFCTEVfcm91dGVyIiwicmVzdCIsIl9vYmplY3RXaXRob3V0UHJvcGVydGllczIiLCJkZWZhdWx0IiwiX3VzZU5hdmlnYXRpb25CdWlsZGVyIiwidXNlTmF2aWdhdGlvbkJ1aWxkZXIiLCJUYWJSb3V0ZXIiLCJzdGF0ZSIsImRlc2NyaXB0b3JzIiwibmF2aWdhdGlvbiIsInJlbmRlciIsIl9qc3giLCJCb3R0b21UYWJWaWV3IiwiT2JqZWN0IiwiYXNzaWduIiwiY3JlYXRlQm90dG9tVGFiTmF2aWdhdG9yIiwiY29uZmlnIiwiY3JlYXRlTmF2aWdhdG9yRmFjdG9yeSIsImNyZWF0ZUJvdHRvbVRhYlNjcmVlbiIsImV4cG9ydHMiLCJjcmVhdGVTY3JlZW5GYWN0b3J5Il0sInNvdXJjZXMiOlsiLi4vLi4vLi4vc3JjL25hdmlnYXRvcnMvY3JlYXRlQm90dG9tVGFiTmF2aWdhdG9yLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7O0FBQUEsSUFBQUEsT0FBQSxHQUFBQyxPQUFBO0FBb0JBLElBQUFDLGNBQUEsR0FBQUQsT0FBQTtBQUF1RCxJQUFBRSxXQUFBLEdBQUFGLE9BQUE7QUFBQSxJQUFBRyxTQUFBO0FBRXZELFNBQVNDLGtCQUFrQkEsS0FBQSxFQVlDO0VBQUEsSUFYMUJDLEVBQUUsR0FBQUMsSUFBQSxDQUFGRCxFQUFFO0lBQ0ZFLGdCQUFnQixHQUFBRCxJQUFBLENBQWhCQyxnQkFBZ0I7SUFDaEJDLFlBQVksR0FBQUYsSUFBQSxDQUFaRSxZQUFZO0lBQ1pDLGlDQUFpQyxHQUFBSCxJQUFBLENBQWpDRyxpQ0FBaUM7SUFDakNDLFFBQVEsR0FBQUosSUFBQSxDQUFSSSxRQUFRO0lBQ1JDLE1BQU0sR0FBQUwsSUFBQSxDQUFOSyxNQUFNO0lBQ05DLGVBQWUsR0FBQU4sSUFBQSxDQUFmTSxlQUFlO0lBQ2ZDLGFBQWEsR0FBQVAsSUFBQSxDQUFiTyxhQUFhO0lBQ2JDLFlBQVksR0FBQVIsSUFBQSxDQUFaUSxZQUFZO0lBQ1pDLGVBQWUsR0FBQVQsSUFBQSxDQUFmUyxlQUFlO0lBQ1pDLElBQUEsT0FBQUMseUJBQUEsQ0FBQUMsT0FBQSxFQUFBWixJQUFBLEVBQUFILFNBQUE7RUFFSCxJQUFBZ0IscUJBQUEsR0FBbUQsSUFBQUMsNEJBQW9CLEVBTXJFQyxpQkFBUyxFQUFFO01BQ1hoQixFQUFFLEVBQUZBLEVBQUU7TUFDRkUsZ0JBQWdCLEVBQWhCQSxnQkFBZ0I7TUFDaEJDLFlBQVksRUFBWkEsWUFBWTtNQUNaQyxpQ0FBaUMsRUFBakNBLGlDQUFpQztNQUNqQ0MsUUFBUSxFQUFSQSxRQUFRO01BQ1JDLE1BQU0sRUFBTkEsTUFBTTtNQUNOQyxlQUFlLEVBQWZBLGVBQWU7TUFDZkMsYUFBYSxFQUFiQSxhQUFhO01BQ2JDLFlBQVksRUFBWkEsWUFBWTtNQUNaQyxlQUFBLEVBQUFBO0lBQ0YsQ0FBQyxDQUFDO0lBakJNTyxLQUFLLEdBQUFILHFCQUFBLENBQUxHLEtBQUs7SUFBRUMsV0FBVyxHQUFBSixxQkFBQSxDQUFYSSxXQUFXO0lBQUVDLFVBQVUsR0FBQUwscUJBQUEsQ0FBVkssVUFBVTtJQUFFQyxNQUFBLEdBQUFOLHFCQUFBLENBQUFNLE1BQUE7RUFtQnhDLE9BQU9BLE1BQU0sQ0FDWCxJQUFBQyxlQUFBLEVBQUNDLDRCQUFhLEVBQUFDLE1BQUEsQ0FBQUMsTUFBQSxLQUNSYixJQUFJO0lBQ1JNLEtBQUssRUFBRUEsS0FBTTtJQUNiRSxVQUFVLEVBQUVBLFVBQVc7SUFDdkJELFdBQVcsRUFBRUE7RUFBQSxFQUNkLENBQ0gsQ0FBQztBQUNIO0FBcUJPLFNBQVNPLHdCQUF3QkEsQ0FRdENDLE1BQWUsRUFBbUM7RUFDbEQsT0FBTyxJQUFBQyw4QkFBc0IsRUFBQzVCLGtCQUFrQixDQUFDLENBQUMyQixNQUFNLENBQUM7QUFDM0Q7QUFFTyxJQUFNRSxxQkFBcUIsR0FBQUMsT0FBQSxDQUFBRCxxQkFBQSxHQUFHLElBQUFFLDJCQUFtQixFQUFtQixDQUFDIiwiaWdub3JlTGlzdCI6W119

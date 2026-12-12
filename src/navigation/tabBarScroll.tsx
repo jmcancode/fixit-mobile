@@ -12,7 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useLayout} from '@/lib/layout';
+import {statusColumnFor, useLayout} from '@/lib/layout';
 import {useReducedMotion} from '@/hooks/useReducedMotion';
 
 /**
@@ -23,6 +23,11 @@ import {useReducedMotion} from '@/hooks/useReducedMotion';
  * The bar floats over the content, so its height can change without
  * re-laying-out the screen under your finger. Scrolling screens add `inset`
  * at the end of their content so the last item clears the full-size bar.
+ *
+ * With the native iOS tab bar (`native`, see AppTabs) iOS owns the bar: it
+ * never shrinks from here, and screens only need `inset`. On the Duo the bar
+ * sits in the status column beside the content, so the bottom only clears the
+ * home indicator. Everywhere else it clears a bottom bar.
  */
 
 /** Full and shrunk bar sizes, shared with AppTabBar. */
@@ -43,16 +48,42 @@ export function barInset(bottomInset: number): number {
     : BAR.android.full + bottomInset;
 }
 
+/** Bottom space on the Duo, where the native bar is beside the content. */
+const BESIDE_GAP = 12;
+
+/**
+ * Bottom space a tab screen leaves under the native iOS tab bar. In the Duo's
+ * status column the bar is beside the content; anywhere else it's at the
+ * bottom, the same height as the capsule it replaced.
+ */
+export function nativeBarInset(insets: {
+  bottom: number;
+  left: number;
+  right: number;
+}): number {
+  return statusColumnFor(insets)
+    ? insets.bottom + BESIDE_GAP
+    : barInset(insets.bottom);
+}
+
 interface TabBarScroll {
   progress: Animated.Value;
   setShrunk: (shrunk: boolean) => void;
   inset: number;
+  native: boolean;
 }
 
 const Ctx = createContext<TabBarScroll | null>(null);
 
 /** Wrap a Tab.Navigator so its screens and its bar share one scroll state. */
-export function TabBarScrollProvider({children}: {children: React.ReactNode}) {
+export function TabBarScrollProvider({
+  children,
+  native = false,
+}: {
+  children: React.ReactNode;
+  /** The native iOS tab bar is in use: iOS draws it and nothing shrinks. */
+  native?: boolean;
+}) {
   const progress = useRef(new Animated.Value(0)).current;
   const shrunk = useRef(false);
   const reduce = useReducedMotion();
@@ -61,7 +92,7 @@ export function TabBarScrollProvider({children}: {children: React.ReactNode}) {
 
   const setShrunk = useCallback(
     (next: boolean) => {
-      if (shrunk.current === next) return;
+      if (native || shrunk.current === next) return;
       shrunk.current = next;
       if (reduce) {
         progress.setValue(next ? 1 : 0);
@@ -76,15 +107,19 @@ export function TabBarScrollProvider({children}: {children: React.ReactNode}) {
         useNativeDriver: false,
       }).start();
     },
-    [progress, reduce],
+    [progress, reduce, native],
   );
 
-  // On a wide window the tabs are a rail on the left: nothing to clear or
-  // shrink at the bottom.
-  const inset = wide ? 0 : barInset(insets.bottom);
+  // Native bar: clear it wherever iOS put it. JS bar on a wide window: the
+  // tabs are a rail on the left, nothing to clear or shrink at the bottom.
+  const inset = native
+    ? nativeBarInset(insets)
+    : wide
+    ? 0
+    : barInset(insets.bottom);
   const value = useMemo(
-    () => ({progress, setShrunk, inset}),
-    [progress, setShrunk, inset],
+    () => ({progress, setShrunk, inset, native}),
+    [progress, setShrunk, inset, native],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -128,9 +163,12 @@ export function useTabBarScroll(): {
 
   return useMemo(
     () =>
-      ctx
-        ? {inset: ctx.inset, scrollProps: {onScroll, scrollEventThrottle: 16}}
-        : {inset: 0, scrollProps: {}},
+      !ctx
+        ? {inset: 0, scrollProps: {}}
+        : ctx.native
+        ? // Nothing reads the scroll: skip the JS event per frame.
+          {inset: ctx.inset, scrollProps: {}}
+        : {inset: ctx.inset, scrollProps: {onScroll, scrollEventThrottle: 16}},
     [ctx, onScroll],
   );
 }

@@ -32,16 +32,16 @@ export const stackHeader = (c: Colors) => ({
 });
 
 /**
- * Shared tab options. The bar itself is AppTabBar (pass it as `tabBar`):
- * a floating capsule on iPhone, the flat bar on Android, both shrinking while
- * you scroll down.
+ * Options for the JS tabs (AppTabs on Android, or iOS with USE_NATIVE_TABS
+ * off). iOS normally uses the native tab bar, which iOS places itself: at the
+ * bottom on an iPhone, in the status column on the right of iPhone Duo.
  *
- * On a wide window (the open iPhone Duo, an iPad) the tabs become a narrow
- * rail down the left side, labels under the icons, the way UIKit lays tab
- * bars out vertically on the Duo's inner display. A full sidebar would take
- * 360 pt of the Duo's 669, so it stays a rail. It is the same navigator
- * either way, so folding or unfolding keeps every screen and whatever was
- * typed in it.
+ * The bar is AppTabBar (pass it as `tabBar`): the flat bar on Android, the
+ * capsule on iPhone, both shrinking while you scroll down. On a wide window
+ * (an unfolded Android foldable, a tablet) the tabs become a narrow rail down
+ * the left side, labels under the icons, Material's navigation rail. It is the
+ * same navigator either way, so folding or unfolding keeps every screen and
+ * whatever was typed in it.
  */
 export const tabBar = (c: Colors, wide: boolean) => ({
   headerShown: false,

@@ -1,0 +1,118 @@
+f8605677c5290e0570b1583cfb5a5a4a
+"use strict";
+
+var _interopRequireDefault2 = require("@babel/runtime/helpers/interopRequireDefault");
+var _toConsumableArray2 = _interopRequireDefault2(require("@babel/runtime/helpers/toConsumableArray"));
+var _classCallCheck2 = _interopRequireDefault2(require("@babel/runtime/helpers/classCallCheck"));
+var _createClass2 = _interopRequireDefault2(require("@babel/runtime/helpers/createClass"));
+var _possibleConstructorReturn2 = _interopRequireDefault2(require("@babel/runtime/helpers/possibleConstructorReturn"));
+var _getPrototypeOf2 = _interopRequireDefault2(require("@babel/runtime/helpers/getPrototypeOf"));
+var _inherits2 = _interopRequireDefault2(require("@babel/runtime/helpers/inherits"));
+function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = exports.FeFuncR = exports.FeFuncG = exports.FeFuncB = exports.FeFuncA = void 0;
+var _util = require("../../lib/util");
+var _FilterPrimitive = _interopRequireDefault(require("./FilterPrimitive"));
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    default: e
+  };
+}
+var FeComponentTransferFunction = function (_FilterPrimitive$defa) {
+  function FeComponentTransferFunction() {
+    var _this;
+    (0, _classCallCheck2.default)(this, FeComponentTransferFunction);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, FeComponentTransferFunction, (0, _toConsumableArray2.default)(args));
+    _this.channel = 'UNKNOWN';
+    return _this;
+  }
+  (0, _inherits2.default)(FeComponentTransferFunction, _FilterPrimitive$defa);
+  return (0, _createClass2.default)(FeComponentTransferFunction, [{
+    key: "render",
+    value: function render() {
+      (0, _util.warnUnimplementedFilter)();
+      return null;
+    }
+  }]);
+}(_FilterPrimitive.default);
+FeComponentTransferFunction.defaultProps = {
+  type: 'identity',
+  tableValues: [],
+  slope: 1,
+  intercept: 0,
+  amplitude: 1,
+  exponent: 1,
+  offset: 0
+};
+exports.default = FeComponentTransferFunction;
+var FeFuncR = function (_FeComponentTransferF) {
+  function FeFuncR() {
+    var _this2;
+    (0, _classCallCheck2.default)(this, FeFuncR);
+    for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+      args[_key2] = arguments[_key2];
+    }
+    _this2 = _callSuper(this, FeFuncR, (0, _toConsumableArray2.default)(args));
+    _this2.channel = 'R';
+    return _this2;
+  }
+  (0, _inherits2.default)(FeFuncR, _FeComponentTransferF);
+  return (0, _createClass2.default)(FeFuncR);
+}(FeComponentTransferFunction);
+FeFuncR.displayName = 'FeFuncR';
+exports.FeFuncR = FeFuncR;
+var FeFuncG = function (_FeComponentTransferF2) {
+  function FeFuncG() {
+    var _this3;
+    (0, _classCallCheck2.default)(this, FeFuncG);
+    for (var _len3 = arguments.length, args = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
+      args[_key3] = arguments[_key3];
+    }
+    _this3 = _callSuper(this, FeFuncG, (0, _toConsumableArray2.default)(args));
+    _this3.channel = 'G';
+    return _this3;
+  }
+  (0, _inherits2.default)(FeFuncG, _FeComponentTransferF2);
+  return (0, _createClass2.default)(FeFuncG);
+}(FeComponentTransferFunction);
+FeFuncG.displayName = 'FeFuncG';
+exports.FeFuncG = FeFuncG;
+var FeFuncB = function (_FeComponentTransferF3) {
+  function FeFuncB() {
+    var _this4;
+    (0, _classCallCheck2.default)(this, FeFuncB);
+    for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
+      args[_key4] = arguments[_key4];
+    }
+    _this4 = _callSuper(this, FeFuncB, (0, _toConsumableArray2.default)(args));
+    _this4.channel = 'B';
+    return _this4;
+  }
+  (0, _inherits2.default)(FeFuncB, _FeComponentTransferF3);
+  return (0, _createClass2.default)(FeFuncB);
+}(FeComponentTransferFunction);
+FeFuncB.displayName = 'FeFuncB';
+exports.FeFuncB = FeFuncB;
+var FeFuncA = function (_FeComponentTransferF4) {
+  function FeFuncA() {
+    var _this5;
+    (0, _classCallCheck2.default)(this, FeFuncA);
+    for (var _len5 = arguments.length, args = new Array(_len5), _key5 = 0; _key5 < _len5; _key5++) {
+      args[_key5] = arguments[_key5];
+    }
+    _this5 = _callSuper(this, FeFuncA, (0, _toConsumableArray2.default)(args));
+    _this5.channel = 'A';
+    return _this5;
+  }
+  (0, _inherits2.default)(FeFuncA, _FeComponentTransferF4);
+  return (0, _createClass2.default)(FeFuncA);
+}(FeComponentTransferFunction);
+FeFuncA.displayName = 'FeFuncA';
+exports.FeFuncA = FeFuncA;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfdXRpbCIsInJlcXVpcmUiLCJfRmlsdGVyUHJpbWl0aXZlIiwiX2ludGVyb3BSZXF1aXJlRGVmYXVsdCIsImUiLCJfX2VzTW9kdWxlIiwiZGVmYXVsdCIsIkZlQ29tcG9uZW50VHJhbnNmZXJGdW5jdGlvbiIsIl9GaWx0ZXJQcmltaXRpdmUkZGVmYSIsIl90aGlzIiwiX2NsYXNzQ2FsbENoZWNrMiIsIl9sZW4iLCJhcmd1bWVudHMiLCJsZW5ndGgiLCJhcmdzIiwiQXJyYXkiLCJfa2V5IiwiX2NhbGxTdXBlciIsIl90b0NvbnN1bWFibGVBcnJheTIiLCJjaGFubmVsIiwiX2luaGVyaXRzMiIsIl9jcmVhdGVDbGFzczIiLCJrZXkiLCJ2YWx1ZSIsInJlbmRlciIsIndhcm5VbmltcGxlbWVudGVkRmlsdGVyIiwiZGVmYXVsdFByb3BzIiwidHlwZSIsInRhYmxlVmFsdWVzIiwic2xvcGUiLCJpbnRlcmNlcHQiLCJhbXBsaXR1ZGUiLCJleHBvbmVudCIsIm9mZnNldCIsImV4cG9ydHMiLCJGZUZ1bmNSIiwiX0ZlQ29tcG9uZW50VHJhbnNmZXJGIiwiX3RoaXMyIiwiX2xlbjIiLCJfa2V5MiIsImRpc3BsYXlOYW1lIiwiRmVGdW5jRyIsIl9GZUNvbXBvbmVudFRyYW5zZmVyRjIiLCJfdGhpczMiLCJfbGVuMyIsIl9rZXkzIiwiRmVGdW5jQiIsIl9GZUNvbXBvbmVudFRyYW5zZmVyRjMiLCJfdGhpczQiLCJfbGVuNCIsIl9rZXk0IiwiRmVGdW5jQSIsIl9GZUNvbXBvbmVudFRyYW5zZmVyRjQiLCJfdGhpczUiLCJfbGVuNSIsIl9rZXk1Il0sInNvdXJjZXMiOlsiLi4vLi4vLi4vLi4vc3JjL2VsZW1lbnRzL2ZpbHRlcnMvRmVDb21wb25lbnRUcmFuc2ZlckZ1bmN0aW9uLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7O0FBRUEsSUFBQUEsS0FBQSxHQUFBQyxPQUFBO0FBQ0EsSUFBQUMsZ0JBQUEsR0FBQUMsc0JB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

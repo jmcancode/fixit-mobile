@@ -1,0 +1,68 @@
+be3b8891bc45004c638a0b5b862e9e7b
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.useFocusEffect = useFocusEffect;
+var React = _interopRequireWildcard(require("react"));
+var _useNavigation = require("./useNavigation.js");
+var cache;
+function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, default: e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
+function useFocusEffect(effect) {
+  var navigation = (0, _useNavigation.useNavigation)();
+  if (arguments[1] !== undefined) {
+    var message = "You passed a second argument to 'useFocusEffect', but it only accepts one argument. " + "If you want to pass a dependency array, you can use 'React.useCallback':\n\n" + 'useFocusEffect(\n' + '  React.useCallback(() => {\n' + '    // Your code here\n' + '  }, [depA, depB])\n' + ');\n\n' + 'See usage guide: https://reactnavigation.org/docs/use-focus-effect';
+    console.error(message);
+  }
+  React.useEffect(function () {
+    var isFocused = false;
+    var cleanup;
+    var callback = function callback() {
+      var destroy = effect();
+      if (destroy === undefined || typeof destroy === 'function') {
+        return destroy;
+      }
+      if ("test" !== 'production') {
+        var _message = 'An effect function must not return anything besides a function, which is used for clean-up.';
+        if (destroy === null) {
+          _message += " You returned 'null'. If your effect does not require clean-up, return 'undefined' (or nothing).";
+        } else if (typeof destroy.then === 'function') {
+          _message += "\n\nIt looks like you wrote 'useFocusEffect(async () => ...)' or returned a Promise. " + 'Instead, write the async function inside your effect ' + 'and call it immediately:\n\n' + 'useFocusEffect(\n' + '  React.useCallback(() => {\n' + '    async function fetchData() {\n' + '      // You can await here\n' + '      const response = await MyAPI.getData(someId);\n' + '      // ...\n' + '    }\n\n' + '    fetchData();\n' + '  }, [someId])\n' + ');\n\n' + 'See usage guide: https://reactnavigation.org/docs/use-focus-effect';
+        } else {
+          _message += ` You returned '${JSON.stringify(destroy)}'.`;
+        }
+        console.error(_message);
+      }
+    };
+    if (navigation.isFocused()) {
+      cleanup = callback();
+      isFocused = true;
+    }
+    var unsubscribeFocus = navigation.addListener('focus', function () {
+      if (isFocused) {
+        return;
+      }
+      if (cleanup !== undefined) {
+        cleanup();
+      }
+      cleanup = callback();
+      isFocused = true;
+    });
+    var unsubscribeBlur = navigation.addListener('blur', function () {
+      if (cleanup !== undefined) {
+        cleanup();
+      }
+      cleanup = undefined;
+      isFocused = false;
+    });
+    return function () {
+      if (cleanup !== undefined) {
+        cleanup();
+      }
+      unsubscribeFocus();
+      unsubscribeBlur();
+    };
+  }, [effect, navigation]);
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJSZWFjdCIsIl9pbnRlcm9wUmVxdWlyZVdpbGRjYXJkIiwicmVxdWlyZSIsIl91c2VOYXZpZ2F0aW9uIiwiY2FjaGUiLCJlIiwidCIsIl9fZXNNb2R1bGUiLCJyIiwiYyIsImEiLCJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsIm4iLCJfX3Byb3RvX18iLCJkZWZhdWx0IiwiV2Vha01hcCIsImhhcyIsImdldCIsInNldCIsImhhc093blByb3BlcnR5IiwiY2FsbCIsImdldE93blByb3BlcnR5RGVzY3JpcHRvciIsInVzZUZvY3VzRWZmZWN0IiwiZWZmZWN0IiwibmF2aWdhdGlvbiIsInVzZU5hdmlnYXRpb24iLCJhcmd1bWVudHMiLCJ1bmRlZmluZWQiLCJtZXNzYWdlIiwiY29uc29sZSIsImVycm9yIiwidXNlRWZmZWN0IiwiaXNGb2N1c2VkIiwiY2xlYW51cCIsImNhbGxiYWNrIiwiZGVzdHJveSIsInRoZW4iLCJKU09OIiwic3RyaW5naWZ5IiwidW5zdWJzY3JpYmVGb2N1cyIsImFkZExpc3RlbmVyIiwidW5zdWJzY3JpYmVCbHVyIl0sInNvdXJjZXMiOlsiLi4vLi4vc3JjL3VzZUZvY3VzRWZmZWN0LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6W251bGxdLCJtYXBwaW5ncyI6Ijs7Ozs7O0FBQUEsSUFBQUEsS0FBQSxHQUFBQyx1QkFBQSxDQUFBQyxPQUFBO0FBRUEsSUFBQUMsY0FBQSxHQUFBRCxPQUFBO0FBQStDLElBQUFFLEtBQUE7QUFBQSxTQUFBSCx3QkFBQUksQ0FBQSxFQUFBQyxDQUFBLFNBQUFBLENBQUEsSUFBQUQsQ0FBQSxJQUFBQSxDQUFBLENBQUFFLFVBQUEsU0FBQUYsQ0FBQSxNQUFBRyxDQUFBLEVBQUFDLENBQUEsRUFBQUMsQ0FBQSxHQUFBQyxNQUFBLENBQUFDLGNBQUEsRUFBQUMsQ0FBQSxLQUFBQyxTQUFBLFFBQUFDLE9BQUEsRUFBQVYsQ0FBQSxRQUFBTSxNQUFBLENBQUFOLENBQUEsTUFBQUEsQ0FBQSxTQUFBUSxDQUFBLE1BQUFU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

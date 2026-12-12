@@ -1,0 +1,115 @@
+diff --git a/node_modules/react-native-screens/ios/bottom-tabs/RNSBottomTabsHostComponentView.mm b/node_modules/react-native-screens/ios/bottom-tabs/RNSBottomTabsHostComponentView.mm
+index e5b111d..b658bec 100644
+--- a/node_modules/react-native-screens/ios/bottom-tabs/RNSBottomTabsHostComponentView.mm
++++ b/node_modules/react-native-screens/ios/bottom-tabs/RNSBottomTabsHostComponentView.mm
+@@ -49,6 +49,11 @@ namespace react = facebook::react;
+   NSMutableArray<RNSBottomTabsScreenComponentView *> *_reactSubviews;
+   BOOL _hasModifiedReactSubviewsInCurrentTransaction;
+   BOOL _needsTabBarAppearanceUpdate;
++
++  // iPhone Duo tab bar settle pass, see settleTabBarIfNeeded.
++  CGSize _tabBarSettledForSize;
++  UIEdgeInsets _tabBarSettledForInsets;
++  NSUInteger _tabBarSettleGeneration;
+ }
+ 
+ - (instancetype)initWithFrame:(CGRect)frame
+@@ -134,6 +139,20 @@ namespace react = facebook::react;
+       if (parentView.reactViewController) {
+         [parentView.reactViewController addChildViewController:controller];
+         [self addSubview:controller.view];
++        // Backported from react-native-screens 4.26 (RNSTabsHostComponentView,
++        // setupViewConstraintsForController). Pin the tab bar controller's view
++        // to this host so it follows the host when the window resizes: iPhone
++        // Duo folding and unfolding, rotation, Split View. Without it the view
++        // keeps the size it was created at, so on an unfolded Duo the tabs and
++        // their screens stay 466 pt wide and the bar never reaches the status
++        // column.
++        controller.view.translatesAutoresizingMaskIntoConstraints = NO;
++        [NSLayoutConstraint activateConstraints:@[
++          [controller.view.topAnchor constraintEqualToAnchor:self.topAnchor],
++          [controller.view.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
++          [controller.view.leadingAnchor constraintEqualToAnchor:self.leadingAnchor],
++          [controller.view.trailingAnchor constraintEqualToAnchor:self.trailingAnchor]
++        ]];
+         [controller didMoveToParentViewController:parentView.reactViewController];
+         break;
+       }
+@@ -143,6 +162,77 @@ namespace react = facebook::react;
+   }
+ }
+ 
++- (void)layoutSubviews
++{
++  [super layoutSubviews];
++  [self settleTabBarIfNeeded];
++}
++
++- (void)safeAreaInsetsDidChange
++{
++  [super safeAreaInsetsDidChange];
++  [self settleTabBarIfNeeded];
++}
++
++// iPhone Duo puts the tab bar in its status column (the strip down one side
++// with the clock), but UIKit only gets it right when the bar is laid out
++// after the controller's view has its final size. When the size arrives later
++// (the app opened on the unfolded display, or the window resized under a tab
++// bar controller nested in a stack), the bar ends up off screen. Hiding it and
++// showing it again a beat later gives UIKit that second layout pass. Same
++// sequence and timing as TenTen Texas (hidden at mount, shown after 400 ms).
++// It runs again whenever the size or the window's safe area changes (fold,
++// unfold, the status column appearing after launch). Only windows with a
++// status column or a regular width run it; other iPhones never see the bar
++// flicker.
++- (void)settleTabBarIfNeeded
++{
++  CGSize size = self.bounds.size;
++  if (_controller == nil || self.window == nil || size.width <= 0 || size.height <= 0) {
++    return;
++  }
++  UIEdgeInsets insets = self.window.safeAreaInsets;
++  if (CGSizeEqualToSize(size, _tabBarSettledForSize) &&
++      UIEdgeInsetsEqualToEdgeInsets(insets, _tabBarSettledForInsets)) {
++    return;
++  }
++  _tabBarSettledForSize = size;
++  _tabBarSettledForInsets = insets;
++
++  CGFloat wideSide = MAX(insets.left, insets.right);
++  CGFloat narrowSide = MIN(insets.left, insets.right);
++  BOOL hasStatusColumn = wideSide >= 60 && narrowSide < 30;
++  BOOL isRegularWidth = self.traitCollection.horizontalSizeClass == UIUserInterfaceSizeClassRegular;
++  if (!hasStatusColumn && !isRegularWidth) {
++    return;
++  }
++
++  NSUInteger generation = ++_tabBarSettleGeneration;
++  [self setControllerTabBarHidden:YES];
++  __weak RNSBottomTabsHostComponentView *weakSelf = self;
++  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
++    RNSBottomTabsHostComponentView *strongSelf = weakSelf;
++    if (strongSelf == nil || strongSelf->_tabBarSettleGeneration != generation) {
++      return;
++    }
++    [strongSelf setControllerTabBarHidden:NO];
++  });
++}
++
++- (void)setControllerTabBarHidden:(BOOL)hidden
++{
++  if (_controller == nil) {
++    return;
++  }
++#if RNS_IPHONE_OS_VERSION_AVAILABLE(18_0)
++  if (@available(iOS 18.0, *)) {
++    [_controller setTabBarHidden:hidden animated:NO];
++    return;
++  }
++#endif // Check for iOS >= 18
++  _controller.tabBar.hidden = hidden;
++}
++
+ #pragma mark - RNSScreenContainerDelegate
+ 
+ - (void)updateContainer

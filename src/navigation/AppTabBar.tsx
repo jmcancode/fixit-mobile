@@ -21,17 +21,18 @@ import {haptic} from '@/lib/haptics';
 import {BAR, barInset, iosBarGap, useTabBarState} from './tabBarScroll';
 
 /**
- * The app's tab bar.
+ * The JS tab bar. iOS uses the native tab bar instead (AppTabs,
+ * nativeTabs.tsx); this one draws Android, and iOS only when USE_NATIVE_TABS
+ * is off.
  *
- * - iPhone: a floating capsule with a bubble behind the current tab, in the
- *   style of iOS 26. It shrinks to icons while you scroll down and grows
- *   back when you scroll up.
- * - Android: the same flat bar as before, edge to edge. It shrinks the same
- *   way: labels fold away and the bar gets shorter.
- * - Wide windows (the open iPhone Duo, iPads, unfolded foldables): the rail
- *   down the left side from React Navigation, unchanged. It doesn't shrink.
+ * - Android: the flat bar, edge to edge. It shrinks while you scroll down:
+ *   labels fold away and the bar gets shorter.
+ * - iPhone fallback: a floating capsule with a bubble behind the current
+ *   tab. It shrinks to icons while you scroll down.
+ * - Wide windows (unfolded foldables, tablets): the rail down the left side
+ *   from React Navigation. It doesn't shrink.
  *
- * It's always the same navigator, so folding the Duo keeps every screen.
+ * It's always the same navigator, so folding keeps every screen.
  */
 export function AppTabBar(props: BottomTabBarProps) {
   const {wide} = useLayout();

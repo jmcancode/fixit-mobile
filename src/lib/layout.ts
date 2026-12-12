@@ -1,4 +1,6 @@
+import {useContext} from 'react';
 import {useWindowDimensions, ViewStyle} from 'react-native';
+import {SafeAreaInsetsContext} from 'react-native-safe-area-context';
 
 /**
  * Layout follows the window size, never the device model or orientation.
@@ -25,6 +27,40 @@ export function isWide(width: number, height: number): boolean {
 export function useLayout() {
   const {width, height} = useWindowDimensions();
   return {width, height, wide: isWide(width, height)};
+}
+
+/**
+ * iPhone Duo's status column: an 84 pt strip down one side that holds the
+ * camera, the clock and the system's own bars, the native tab bar included.
+ * It shows up as a side safe-area inset on that side only. Face ID iPhones in
+ * landscape report about 59 pt on BOTH sides, which is clearance for the
+ * Dynamic Island, not a column. Same rule as TenTen Texas and MoBros.
+ */
+export type StatusColumn = 'left' | 'right' | null;
+
+const STATUS_COLUMN_MIN = 60;
+
+export function statusColumnFor(
+  insets?: {left?: number; right?: number} | null,
+): StatusColumn {
+  const left = insets?.left ?? 0;
+  const right = insets?.right ?? 0;
+  if (right >= STATUS_COLUMN_MIN && left < STATUS_COLUMN_MIN / 2) {
+    return 'right';
+  }
+  if (left >= STATUS_COLUMN_MIN && right < STATUS_COLUMN_MIN / 2) {
+    return 'left';
+  }
+  return null;
+}
+
+/**
+ * Which side of the window holds the Duo's status column right now, if any.
+ * Re-renders on fold, unfold and rotation. Reads the insets context directly
+ * so it is safe outside a SafeAreaProvider (tests): no provider, no column.
+ */
+export function useStatusColumn(): StatusColumn {
+  return statusColumnFor(useContext(SafeAreaInsetsContext));
 }
 
 /**
